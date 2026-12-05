@@ -652,7 +652,8 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
   </div>
 </section>
 
-<section class="band contact" id="contacto">
+<!-- Sección oculta hasta publicar en Cloudflare: quita «hidden» para mostrarla. -->
+<section class="band contact" id="contacto" hidden>
   <div class="wrap">
     <div class="rv">
       <h2>¿Tienes algo entre manos? Cuéntamelo</h2>
@@ -877,6 +878,11 @@ const ba=document.getElementById('ba'),bax=document.getElementById('bax');
 bax.addEventListener('input',()=>ba.style.setProperty('--x',bax.value+'%'));
 /* planes: preseleccionar forma de pago */
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('fp').value=a.dataset.plan}));
+/* contacto oculto: los botones que iban al formulario abren un correo */
+if(document.getElementById('contacto').hidden){
+  const mt='mailto:gerardo.huizar.castro@gmail.com?subject='+encodeURIComponent('Presupuesto web');
+  document.querySelectorAll('a[href="#contacto"]').forEach(a=>{a.href=mt});
+}
 /* compartir */
 const copyBtn=document.getElementById('copyBtn'),copyOk=document.getElementById('copyOk');
 copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shareTxt').textContent;
