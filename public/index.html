@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Páginas que se mueven</title>
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2")}
+/* VOICE occasion: a studio's poster-like landing page, confident and playful
+   IDEA a gallery of working websites: each example is a live browser window driven by your scroll
+   PICTURE hero: five fanned browser windows that spread with scroll; then five pinned demo windows
+   COLOUR white / night ink, cobalt #2b44ff dominant fields, coral #ff5a4e support, sun #ffd23f accent
+   TYPE Unbounded 800 display + Inter text
+   LAYOUT title across the top, windows beneath full width; demos: notes left, window right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f1f);--ink:light-dark(#121429,#f2f3ff);--mute:light-dark(#50536e,#a9acc9);--soft:light-dark(#eef0ff,#171a33);--line:light-dark(#d8dbf3,#2b2f55);--blue:#2b44ff;--coral:#ff5a4e;--sun:#ffd23f;--win:light-dark(#ffffff,#1c1f3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,78px);font-weight:800}
+h2{font-size:clamp(30px,4.4vw,50px);font-weight:800}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:sticky;top:0;z-index:50;height:60px;display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--blue);box-shadow:6px 6px 0 var(--sun)}
+nav .lk{text-decoration:none;color:var(--mute);font-weight:600}
+nav .lk:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1a30d9}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .lead{font-size:18px;color:var(--mute);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fan{position:relative;height:clamp(240px,34vw,420px);margin-top:clamp(28px,4vw,48px);background:var(--blue);border-radius:28px 28px 0 0;overflow:hidden}
+.fan a{position:absolute;bottom:-30px;width:clamp(150px,24vw,300px);aspect-ratio:4/3.4;border-radius:14px;background:var(--win);box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px -12px rgba(0,0,30,.45);overflow:hidden;text-decoration:none;transition:filter .2s}
+.fan a:hover{filter:brightness(1.06)}
+.fan .wb{height:22px;display:flex;gap:5px;align-items:center;padding:0 9px;background:light-dark(#e9ebf7,#2a2e52)}
+.wb b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.wb b:first-child{background:var(--coral)}.wb b:nth-child(2){background:var(--sun)}
+.fan svg{display:block;width:100%;height:calc(100% - 22px)}
+.fan span{position:absolute;left:10px;bottom:40px;font:700 14px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.intro p{color:var(--mute);font-size:17px;max-width:56ch}
+.demo{position:relative;height:250vh}
+.stick{position:sticky;top:60px;height:calc(100svh - 60px);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.7fr);gap:clamp(20px,3vw,48px);align-items:center;padding:20px max(5vw,16px);max-width:1340px;margin:0 auto}
+.note .tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--blue);font-weight:700;font-size:14px;margin-bottom:14px}
+:root[data-theme=dark] .note .tag{color:#9eaaff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note .tag{color:#9eaaff}}
+.note h3{font-size:clamp(24px,2.6vw,34px);font-weight:800;margin-bottom:12px}
+.note p{color:var(--mute)}
+.note ul{margin:14px 0 0;padding-left:18px;color:var(--mute)}
+.meter{height:6px;border-radius:9px;background:var(--line);margin-top:20px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--coral)}
+.win{height:min(100%,640px);display:flex;flex-direction:column;border-radius:16px;background:var(--win);box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(10,14,60,.5);overflow:hidden}
+.win .wb{height:36px;flex:none;display:flex;gap:7px;align-items:center;padding:0 14px;background:light-dark(#eceef9,#23274a)}
+.win .wb b{width:11px;height:11px}
+.url{margin-left:12px;flex:1;max-width:320px;height:22px;border-radius:7px;background:var(--bg);color:var(--mute);font-size:13px;line-height:22px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{position:relative;flex:1;overflow:hidden}
+.view>svg{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;color:#fff}
+.pill{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:#fff;color:#111;font-weight:700;font-size:14px}
+/* 1 café */
+#cafe .ov{left:7%;top:12%;max-width:80%}
+#cafe .ov h4{font:800 clamp(26px,4vw,48px)/1.02 Unbounded,sans-serif;margin:0;color:#fff;text-shadow:0 2px 14px rgba(60,20,0,.35)}
+#cafe .ov p{margin-top:8px;font-weight:600;text-shadow:0 1px 6px rgba(60,20,0,.5)}
+.ej{margin-left:auto;padding-left:10px;font-size:13px;font-weight:700;color:var(--coral);white-space:nowrap}
+/* futsal */
+#futsal .view{background:#ff7a2f;perspective:900px}
+#futsal .sb{position:absolute;left:50%;top:5%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:12px;background:#111827;color:#fff;font-weight:700;white-space:nowrap;z-index:2;font-size:clamp(13px,1.6vw,16px)}
+#futsal .sb b{font:800 clamp(20px,2.6vw,28px) Unbounded,sans-serif;font-variant-numeric:tabular-nums;transition:color .3s}
+#futsal .sb b.hit{color:var(--sun)}
+#futsal .sb i{width:12px;height:12px;border-radius:3px;flex:none}
+#futsal .tt{position:absolute;left:5%;bottom:5%;color:#fff;z-index:2}
+#futsal .tt strong{display:block;font:800 clamp(18px,2.6vw,28px)/1.05 Unbounded,sans-serif}
+#futsal .tt span{font-weight:600;font-size:14px}
+#futsal .court{position:absolute;left:8%;right:8%;top:22%;bottom:18%;transform-origin:50% 60%}
+#futsal .court svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 10px rgba(80,30,0,.35))}
+/* moto */
+#moto .view{background:#cfe6ff}
+#moto .hd{position:absolute;left:5%;top:5%;z-index:2;color:#1a1c24}
+#moto .hd b{display:block;font:800 clamp(20px,3vw,32px)/1 Unbounded,sans-serif}
+#moto .hd b span{color:#e63b2e}
+#moto .hd small{font-weight:600;font-size:14px}
+#moto .prod{position:absolute;right:5%;top:5%;width:min(46%,250px);height:118px;z-index:2}
+#moto .prod div{position:absolute;inset:0;padding:12px 14px;border-radius:12px;background:#fff;color:#1a1c24;box-shadow:0 10px 22px -12px rgba(0,0,0,.4);border-left:5px solid #e63b2e;opacity:0;transform:translateX(30px);transition:opacity .35s,transform .35s}
+#moto .prod div.on{opacity:1;transform:none}
+#moto .prod em{font-style:normal;font-size:13px;font-weight:700;color:#e63b2e}
+#moto .prod strong{display:block;font-size:16px;line-height:1.2;margin:2px 0}
+#moto .prod span{font:800 18px Unbounded,sans-serif;white-space:nowrap}
+#moto .smp{position:absolute;right:5%;bottom:3%;z-index:2;font-size:13px;color:#fff}
+/* 2 producto */
+#pulso .view{transition:background-color .5s}
+#pulso .hp{position:absolute;left:50%;top:50%;width:min(62%,360px);aspect-ratio:1;transform:translate(-50%,-56%)}
+#pulso .cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 16px}
+#pulso .cap div{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
+#pulso .cap div.on{opacity:1;transform:none}
+#pulso .cap strong{display:block;font:800 clamp(22px,3.4vw,40px)/1.05 Unbounded,sans-serif;color:#fff}
+#pulso .cap span{color:rgba(255,255,255,.85);font-weight:600}
+#pulso .brand{position:absolute;left:5%;top:5%;color:#fff;font:800 20px Unbounded,sans-serif}
+#pulso .dots{position:absolute;right:5%;top:6%;display:flex;gap:6px}
+#pulso .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}
+#pulso .dots i.on{background:#fff}
+/* 3 galería */
+#lumbre .view{background:#f6efe6;color:#2a1d14}
+#lumbre .hd{position:absolute;left:5%;right:5%;top:5%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+#lumbre .hd b{font:800 clamp(18px,2.4vw,26px) Unbounded,sans-serif}
+#lumbre .hd span{font-weight:600;color:#7a5a44}
+#lumbre .track{position:absolute;left:0;top:22%;bottom:8%;display:flex;gap:18px;padding:0 5%;will-change:transform}
+#lumbre .card{flex:none;width:clamp(190px,26vw,300px);height:100%;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 24px -14px rgba(60,30,10,.5)}
+#lumbre .card svg{flex:1;display:block;width:100%}
+#lumbre .card p{padding:10px 14px;font-weight:700}
+#lumbre .card small{display:block;font-weight:400;color:#7a5a44;font-size:13px}
+/* 4 huerto */
+#huerto .view{background:linear-gradient(#e9f7df,#cfeec0)}
+#huerto .nums{position:absolute;left:5%;right:5%;top:5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;color:#0f3d1e}
+#huerto .nums b{display:block;font:800 clamp(20px,3.4vw,38px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#huerto .nums span{font-size:13px;font-weight:600}
+#huerto .smp{position:absolute;right:5%;bottom:4%;font-size:13px;color:#2d6a3e}
+/* rifa */
+#rifa{background:linear-gradient(#9fd3ff,#e6f4ff 70%);display:flex;flex-direction:column;gap:10px;padding:4% 5%;color:#14213d}
+#rifa .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+#rifa .hd b{display:block;font:800 clamp(18px,2.6vw,28px)/1.05 Unbounded,sans-serif}
+#rifa .hd small{font-weight:600;font-size:14px}
+#rifa .prem{font-size:13px;font-weight:700;background:#fff;border-radius:10px;padding:6px 10px;line-height:1.4}
+#rifa .road{flex:1;min-height:80px;position:relative}
+#rifa .road svg{position:absolute;inset:0;width:100%;height:100%}
+#rifa .legs{display:flex;gap:6px;flex-wrap:wrap}
+#rifa .legs span{flex:1 1 0;min-width:0;text-align:center;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.55);font-size:13px;font-weight:700;color:#6b7799;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .3s,color .3s}
+#rifa .legs span.done{background:#fff;color:#14213d}
+#rifa .legs span.on{background:#14213d;color:#fff}
+#rifa .sc{transition:opacity .45s}
+#rifa .meta{background:#fff;border-radius:12px;padding:10px 12px}
+#rifa .meta div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+#rifa .meta strong{font:800 clamp(16px,2vw,20px) Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rifa .gauge{height:12px;border-radius:9px;background:#e3e8f4;margin-top:8px;overflow:hidden}
+#rifa .gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5a4e,#ffc21a)}
+#rifa .tix{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#rifa .tix span{height:26px;border-radius:5px;background:#fff;border:1.5px dashed #9aa7c7;display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#6b7799;transition:background .25s,color .25s}
+#rifa .tix span.v{background:#ff5a4e;border-color:#ff5a4e;color:#fff}
+#rifa .smp{font-size:13px;text-align:right;margin-top:-4px}
+@media(max-width:600px){#rifa .prem{display:none}#rifa .tix{grid-template-columns:repeat(6,minmax(0,1fr))}#rifa .tix span{height:22px}#rifa .tix span:nth-child(n+19){display:none}#rifa .legs span{font-size:12px;padding:4px 6px}}
+/* 5 aire */
+#aire .view{background:#1d1530}
+#aire .reveal{position:absolute;inset:0;clip-path:circle(0% at 50% 50%)}
+#aire .word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;font:800 clamp(30px,7vw,84px)/1 Unbounded,sans-serif;color:#fff;mix-blend-mode:difference;pointer-events:none}
+#aire .word span{display:inline-block}
+#aire .ov{left:0;right:0;bottom:9%;text-align:center;color:#3b2450;opacity:0;padding:0 16px}
+#aire .ov p{font-weight:700;font-size:clamp(16px,2vw,20px)}
+/* tipos */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.types article{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px 22px}
+.types svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--soft);margin-bottom:16px}
+.types h3{font-size:19px;margin-bottom:6px}
+.types p{color:var(--mute)}
+@media(max-width:900px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.types article:last-child{grid-column:1/-1}}
+@media(max-width:600px){.types{grid-template-columns:minmax(0,1fr)}}
+/* ya tienes web */
+.renew{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.ba{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(10,14,60,.5);--x:50%;user-select:none}
+.ba .nw,.ba .old{position:absolute;inset:0}
+.ba .old{clip-path:inset(0 calc(100% - var(--x)) 0 0);background:#d4d0c8;color:#000;font-family:"Times New Roman",serif;padding:4% 5%}
+.ba .old h4{margin:0 0 6px;font-size:clamp(18px,2.6vw,28px);color:#000080;text-align:center}
+.ba .old .mq{background:#ffff80;border:2px outset #fff;padding:4px 8px;font-size:14px;margin-bottom:10px;white-space:nowrap;overflow:hidden}
+.ba .old table{width:100%;border:2px outset #fff;border-collapse:separate;font-size:14px}
+.ba .old td{border:1px inset #aaa;padding:6px;vertical-align:top;background:#ece9e0}
+.ba .old a{color:#0000ee}
+.ba .nw{background:linear-gradient(135deg,#2b44ff,#6a7bff);color:#fff;padding:6% 7%;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ba .nw b{font:800 clamp(20px,3.4vw,38px)/1.05 Unbounded,sans-serif;max-width:14ch}
+.ba .nw span{font-weight:600;opacity:.9;max-width:32ch}
+.ba .nw i{align-self:flex-start;font-style:normal;background:var(--sun);color:#121429;font-weight:700;padding:8px 16px;border-radius:999px;font-size:14px}
+.ba .hd2{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}
+.ba .hd2::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#121429;font:800 18px/44px Inter,sans-serif;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ba .lb{position:absolute;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:700 13px Inter,sans-serif;pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible+.hd2::after{outline:3px solid var(--sun)}
+.svc{display:grid;gap:16px}
+.svc article{border:1.5px solid var(--line);border-radius:18px;padding:20px 22px}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--mute)}
+/* trato */
+.trato{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.sub{color:var(--mute);font-size:17px;max-width:56ch;margin-top:14px}
+.gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.gains h3{font-size:18px;margin-bottom:6px}
+.gains div:nth-child(1) h3{color:var(--blue)}
+.gains div:nth-child(2) h3{color:var(--coral)}
+.gains p{color:var(--mute)}
+.nopub{margin-top:22px;padding:14px 18px;border-radius:14px;background:var(--soft);max-width:62ch}
+.venn{width:100%;max-width:460px;justify-self:center;height:auto}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:32px}
+.prices div{background:var(--bg);padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prices span{font-weight:600}
+.prices b{font:800 18px Unbounded,sans-serif;white-space:nowrap;color:var(--blue)}
+.care{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1.5px solid var(--line);background:var(--bg);border-radius:22px;padding:22px 24px}
+.care>div{flex:1 1 420px}
+.care .badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);margin-bottom:10px}
+.care h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.care p{color:var(--mute)}
+.fine{margin-top:16px;color:var(--mute);font-size:14px}
+.share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.msg{background:var(--soft);border-radius:20px;padding:22px 24px;display:grid;gap:14px;justify-items:start}
+.msg p{font-size:17px}
+#copyOk{font-weight:600;color:var(--mute);min-height:1.5em}
+@media(max-width:900px){.trato,.share{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gains,.prices{grid-template-columns:minmax(0,1fr)}}
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px;align-items:stretch}
+.plan{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;padding:26px 24px;background:var(--bg)}
+.plan .badge{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);margin-bottom:14px}
+.plan h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.plan .pitch{color:var(--mute);margin-bottom:16px}
+.plan ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.plan li{position:relative;padding-left:28px}
+.plan li::before{content:"✓";position:absolute;left:0;top:0;font-weight:800;color:var(--blue)}
+.plan .ideal{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.plan .btn{margin-top:16px;width:100%}
+.plan.hl{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plan.hl .badge{background:var(--sun);color:#121429}
+.plan.hl .pitch,.plan.hl .ideal{color:rgba(255,255,255,.88);border-color:rgba(255,255,255,.3)}
+.plan.hl li::before{color:var(--sun)}
+.plan.hl .btn{background:#fff;color:#121429}
+.plan:not(.hl) .badge{color:var(--ink)}
+.cheap{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--mute);font-weight:600}
+.cheap span{display:flex;align-items:center;gap:8px}
+.cheap span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--coral)}
+.after{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:a}
+.after li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;counter-increment:a}
+.after li::before{content:counter(a);width:32px;height:32px;border-radius:50%;background:#fff;color:var(--blue);font-weight:800;display:grid;place-items:center}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.renew{grid-template-columns:minmax(0,1fr)}}
+/* resto */
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:20px;overflow:hidden;margin-top:36px}
+.inc div{background:var(--bg);padding:26px}
+.inc h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.inc h3 i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--blue)}
+.inc div:nth-child(3n+2) h3 i{background:var(--coral)}
+.inc div:nth-child(3n) h3 i{background:var(--sun)}
+.inc p{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:var(--line)}
+.steps .ln{position:absolute;left:0;top:27px;height:3px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0)}
+.steps div{position:relative}
+.steps em{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:3px solid var(--blue);font-style:normal;margin-bottom:16px}
+.steps em svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.steps p{color:var(--mute)}
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact .lead{font-size:18px;opacity:.9;margin-top:16px;max-width:42ch}
+.contact dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.contact dt{opacity:.75}.contact dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.contact dd a{color:#fff}
+.ok a{color:var(--blue);font-weight:700}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.ok{display:none;padding:12px 14px;border-radius:10px;background:var(--soft);font-weight:600}
+.ok.on{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
+.gdpr{font-size:13px;color:var(--mute);line-height:1.5}
+.gdpr a,.chk a{color:var(--blue)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form{position:relative}
+.btn[disabled]{opacity:.6;cursor:wait}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){nav .lk{display:none}.hero .top,.intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
+@media(max-width:800px){.stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:14px;gap:14px}.note ul,.note p.more{display:none}.note h3{font-size:22px;margin-bottom:6px}.note .tag{margin-bottom:8px}.meter{margin-top:10px}.win{height:100%}}
+@media(max-width:600px){.inc,.steps,.two{grid-template-columns:minmax(0,1fr)}#huerto .nums span{font-size:12px}.fan a{width:44vw}}
+@media(max-width:600px){#moto .prod{height:104px}#moto .prod strong{font-size:14px}#moto .prod span{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}#pulso .cap div,#pulso .view,#moto .prod div{transition:none}.steam{animation:none!important}}
+@keyframes steam{0%{transform:translateY(0);opacity:.0}30%{opacity:.8}100%{transform:translateY(-26px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav>
+  <a class="logo" href="#top"><i></i>Lienzo Web</a>
+  <a class="lk" href="#trato">El trato</a>
+  <a class="lk" href="#tipos">Servicios</a>
+  <a class="lk" href="#ejemplos">Ejemplos</a>
+    <a class="lk" href="#proceso">Proceso</a>
+  <a class="lk" href="#planes">Precios</a>
+  <a class="btn" href="#contacto">Pide presupuesto</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Tu web, a precio de estudiante</h1>
+      <div>
+        <p class="lead">Soy estudiante de informática y creo webs modernas a precios muy económicos. Tú consigues tu web; yo, proyectos reales para mi portfolio. Pensado para emprendedores, estudiantes y proyectos que están empezando.</p>
+        <div class="cta"><a class="btn" href="#contacto">Quiero mi web</a><a class="btn alt" href="#trato">Cómo funciona el trato</a></div>
+      </div>
+    </div>
+    <div class="fan" id="fan" aria-label="Cinco ejemplos de páginas"></div>
+  </div>
+</header>
+
+<section class="band" id="trato">
+  <div class="wrap trato">
+    <div class="rv">
+      <h2>Un trato en el que ganamos los dos</h2>
+      <p class="sub">Estoy empezando y quiero construir un portfolio con proyectos reales. Tú necesitas una web sin gastar una fortuna. Encajamos.</p>
+      <div class="gains">
+        <div><h3>Tú ganas</h3><p>Una web profesional, hecha a tu medida, a un precio que puedes pagar.</p></div>
+        <div><h3>Yo gano</h3><p>Un proyecto real para mi portfolio y, si quedas contento, una carta de recomendación.</p></div>
+      </div>
+      <p class="nopub"><strong>Tu web no me hace publicidad.</strong> No lleva mi nombre, logos, firmas ni enlaces a Lienzo Web: es 100 % tuya. Solo la muestro en mi propio portfolio.</p>
+    </div>
+    <svg class="venn rv" viewBox="0 0 380 240" role="img" aria-label="Tú y yo ganamos: tu web en el centro">
+      <circle cx="140" cy="120" r="104" fill="var(--blue)" opacity=".92"/>
+      <circle cx="240" cy="120" r="104" fill="var(--coral)" opacity=".85"/>
+      <path d="M190 29 A104 104 0 0 1 190 211 A104 104 0 0 1 190 29Z" fill="var(--sun)"/>
+      <text x="88" y="114" fill="#fff" font-family="Unbounded,sans-serif" font-weight="800" font-size="24" text-anchor="middle">Tú</text>
+      <text x="88" y="140" fill="#fff" font-family="Inter,sans-serif" font-weight="600" font-size="14" text-anchor="middle">tu web</text>
+      <text x="292" y="114" fill="#fff" font-family="Unbounded,sans-serif" font-weight="800" font-size="24" text-anchor="middle">Yo</text>
+      <text x="292" y="140" fill="#fff" font-family="Inter,sans-serif" font-weight="600" font-size="14" text-anchor="middle">portfolio</text>
+      <text x="190" y="116" fill="#121429" font-family="Inter,sans-serif" font-weight="800" font-size="15" text-anchor="middle">Ganamos</text>
+      <text x="190" y="136" fill="#121429" font-family="Inter,sans-serif" font-weight="800" font-size="15" text-anchor="middle">los dos</text>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="tipos" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>Hago webs de todo tipo</h2>
+      <p>Da igual si estás empezando un negocio, un proyecto de clase o una idea propia. Te ayudo a elegir lo que de verdad necesitas, sin venderte cosas que no vas a usar.</p>
+    </div>
+    <div class="types">
+      <article class="rv"><svg data-w="landing" viewBox="0 0 200 120"></svg><h3>Página de presentación</h3><p>Una sola página para lanzar tu idea, tu producto o tu campaña, con un botón bien visible para que te escriban.</p></article>
+      <article class="rv"><svg data-w="empresa" viewBox="0 0 200 120"></svg><h3>Web de empresa</h3><p>Quiénes son, qué hacen, galería, ubicación y contacto. Todo lo que tu cliente busca, a un clic.</p></article>
+      <article class="rv"><svg data-w="tienda" viewBox="0 0 200 120"></svg><h3>Tienda online</h3><p>Catálogo, carrito y pagos con tarjeta, transferencia o pago móvil. Tú vendes, la web cobra.</p></article>
+      <article class="rv"><svg data-w="citas" viewBox="0 0 200 120"></svg><h3>Reservas y citas</h3><p>Tus clientes eligen día y hora y a ti te llega el aviso. Adiós a las llamadas para cuadrar citas.</p></article>
+      <article class="rv"><svg data-w="menu" viewBox="0 0 200 120"></svg><h3>Catálogo o menú digital</h3><p>Productos o platos con precios que cambias en un momento, y un QR para compartirlo donde quieras.</p></article>
+      <article class="rv"><svg data-w="porta" viewBox="0 0 200 120"></svg><h3>Portfolio</h3><p>Muestra tus trabajos, fotos o proyectos con una galería que haga justicia a lo que haces.</p></article>
+      <article class="rv"><svg data-w="blog" viewBox="0 0 200 120"></svg><h3>Web personal o CV</h3><p>Tu currículum, tus proyectos y tus redes en una web propia. Ideal para buscar prácticas o trabajo.</p></article>
+      <article class="rv"><svg data-w="evento" viewBox="0 0 200 120"></svg><h3>Eventos e inscripciones</h3><p>Torneos, cursos, rifas o encuentros con inscripciones, calendario y resultados.</p></article>
+      <article class="rv"><svg data-w="panel" viewBox="0 0 200 120"></svg><h3>Sistemas a medida</h3><p>Paneles de gestión, inventarios o registros hechos a tu forma de trabajar, no al revés.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ejemplos">
+  <div class="wrap intro rv">
+    <h2>¿Quieres que tu web llame la atención? Le doy movimiento</h2>
+    <p>Cualquier web de las de arriba puede llevar animaciones. Aquí tienes ocho ejemplos funcionando para que veas lo que puedo hacer con tu negocio, tu proyecto o tu idea. Baja despacio y mira cómo reaccionan. Los negocios, productos, precios y cifras son ficticios: están aquí solo para mostrar los efectos.</p>
+  </div>
+</section>
+
+<section class="demo" data-s="cafe" id="ej-cafe">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Parallax por capas</span>
+      <h3>Una cafetería de especialidad</h3>
+      <p>Las montañas se mueven a distintas velocidades y el sol sale mientras bajas. Perfecto para contar de dónde viene lo que vendes.</p>
+      <ul><li>Ideal para marcas con origen o historia</li><li>Ilustración a medida, ligera y nítida</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">cafealtura.com</span></div>
+      <div class="view" id="cafe"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="ov"><h4>Café Altura</h4><p>Café de especialidad tostado en las montañas</p><span class="pill">Ver la tienda</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" data-s="futsal" id="ej-futsal">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Cancha 3D y marcador en vivo</span>
+      <h3>Un torneo de fútbol sala</h3>
+      <p>La cancha se inclina en perspectiva, el balón viaja de pase en pase con tu scroll y el marcador cambia con cada gol.</p>
+      <ul><li>Para torneos, ligas, clubes y escuelas deportivas</li><li>Calendario, posiciones e inscripción de equipos</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">copafutsalbarrio.com</span></div>
+      <div class="view" id="futsal">
+        <div class="sb"><i style="background:#fff"></i>Halcones <b id="sh">0</b>–<b id="st">0</b> Toros<i style="background:#ffd23f"></i></div>
+        <div class="court"><svg viewBox="0 0 400 220" aria-hidden="true"></svg></div>
+        <div class="tt"><strong>Copa Futsal Barrio</strong><span>Final, sábado 19:00 h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" data-s="pulso" id="ej-pulso">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Producto fijo con historia</span>
+      <h3>El lanzamiento de un producto</h3>
+      <p>El producto se queda al centro, gira, se abre en piezas y el fondo cambia de color mientras cada beneficio aparece en su momento.</p>
+      <ul><li>Perfecto para preventas y lanzamientos</li><li>Un mensaje a la vez, sin saturar</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">pulso-audio.com</span></div>
+      <div class="view" id="pulso">
+        <span class="brand">Pulso</span><div class="dots"><i class="on"></i><i></i><i></i></div>
+        <svg class="hp" viewBox="0 0 300 300" aria-hidden="true">
+          <ellipse cx="150" cy="268" rx="95" ry="10" fill="rgba(0,0,0,.18)"/>
+          <path id="band" d="M66 170 C66 52 234 52 234 170" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+          <path d="M78 150 C82 76 218 76 222 150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
+          <g id="cupL"><rect x="34" y="140" width="62" height="104" rx="28" fill="#fff"/><rect x="34" y="140" width="22" height="104" rx="11" fill="#e3e4ee"/><rect x="88" y="152" width="18" height="80" rx="9" fill="#2b2f4a"/></g>
+          <g id="cupR"><rect x="204" y="140" width="62" height="104" rx="28" fill="#fff"/><rect x="244" y="140" width="22" height="104" rx="11" fill="#e3e4ee"/><rect x="194" y="152" width="18" height="80" rx="9" fill="#2b2f4a"/></g>
+        </svg>
+        <div class="cap">
+          <div class="on"><strong>40 horas de música</strong><span>Una carga te dura toda la semana</span></div>
+          <div><strong>Silencio a tu medida</strong><span>Cancelación de ruido en tres niveles</span></div>
+          <div><strong>Lista en 10 minutos</strong><span>Carga rápida para 5 horas más</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" data-s="moto" id="ej-moto">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Parallax lateral en movimiento</span>
+      <h3>Un taller de motos y repuestos</h3>
+      <p>La moto avanza por la ciudad mientras bajas: el fondo corre en capas, las ruedas giran y aparecen productos y servicios en el camino.</p>
+      <ul><li>Para talleres, tiendas y servicios a domicilio</li><li>Catálogo con precios y botón de WhatsApp</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">motobox.com</span></div>
+      <div class="view" id="moto">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+        <div class="hd"><b>Moto<span>box</span></b><small>Taller, mantenimiento y repuestos</small></div>
+        <div class="prod">
+          <div class="on"><em>Servicio</em><strong>Puesta a punto completa</strong><span>129 €</span></div>
+          <div><em>Producto</em><strong>Aceite Motobox 10W-40, 1 L</strong><span>12,90 €</span></div>
+          <div><em>Servicio</em><strong>Cambio y revisión de frenos</strong><span>79 €</span></div>
+          <div><em>Producto</em><strong>Casco Ruta R1 certificado</strong><span>189 €</span></div>
+        </div>
+        <span class="smp">Productos y precios de ejemplo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" data-s="lumbre" id="ej-lumbre">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Galería horizontal</span>
+      <h3>Un portafolio de arquitectura</h3>
+      <p>Tú bajas y la galería avanza de lado. Una forma muy atractiva de mostrar proyectos, productos o un menú sin que nadie tenga que buscar flechas.</p>
+      <ul><li>Para portafolios, catálogos y menús</li><li>Funciona igual en el teléfono</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">casalumbre.studio/proyectos</span></div>
+      <div class="view" id="lumbre"><div class="hd"><b>Casa Lumbre</b><span>Proyectos 2024 a 2026</span></div><div class="track"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" data-s="huerto" id="ej-huerto">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Trazo y contadores</span>
+      <h3>Una causa o proyecto social</h3>
+      <p>La ruta se dibuja con tu scroll, los árboles crecen en cada parada y las cifras suben en vivo. Tus logros, contados para que nadie los olvide.</p>
+      <ul><li>Para ONG, colectas y proyectos con impacto</li><li>Datos que se actualizan fácilmente</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">huertovivo.org</span></div>
+      <div class="view" id="huerto">
+        <div class="nums"><div><b id="n1">0</b><span>árboles plantados</span></div><div><b id="n2">0</b><span>voluntarios</span></div><div><b id="n3">0</b><span>hectáreas</span></div></div>
+        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax meet"></svg>
+        <span class="smp">Cifras de ejemplo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" data-s="rifa" id="ej-rifa">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Meta de recaudación animada</span>
+      <h3>Una rifa para un viaje escolar</h3>
+      <p>Cada tramo de la meta paga una parte del viaje: primero el autobús, luego el avión y al final el crucero. La barra se llena y los boletos vendidos se marcan solos.</p>
+      <ul><li>Para rifas, colectas y viajes de grupo</li><li>Boletos, premios y fecha del sorteo en un solo lugar</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">rifafindecurso.com</span></div>
+      <div class="view" id="rifa">
+        <div class="hd"><div><b>Rifa viaje de fin de curso</b><small>Colegio Los Pinos: Barcelona, Roma y crucero</small></div><span class="prem">1.º Bicicleta · 2.º Tableta · 3.º Lote de regalos</span></div>
+        <div class="road"><svg viewBox="0 0 800 170" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
+        <div class="legs"><span class="on">Autobús al aeropuerto</span><span>Vuelo a Roma</span><span>Crucero</span></div>
+        <div class="meta"><div><span>Recaudado</span><strong id="rm">0 €</strong><span id="rb">0 de 1.200 boletos</span></div><div class="gauge"><i id="rg"></i></div></div>
+        <div class="tix"></div>
+        <span class="smp">Colegio, premios y cifras de ejemplo · Boleto a 5 € · Sorteo el 14 de marzo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" data-s="aire" id="ej-aire">
+  <div class="stick">
+    <div class="note">
+      <span class="tag">Revelado con máscara</span>
+      <h3>Un estudio de yoga</h3>
+      <p>Las letras se abren como una respiración y un círculo revela el paisaje. Una entrada con mucha personalidad para servicios, eventos o marcas personales.</p>
+      <ul><li>Para bienestar, eventos y marcas personales</li><li>Transiciones suaves, sin vídeos pesados</li></ul>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">estudioaire.com</span></div>
+      <div class="view" id="aire">
+        <div class="reveal"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#f7a8b8"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4e8"/><stop offset="1" stop-color="#7d6bc9"/></linearGradient></defs>
+          <rect width="800" height="500" fill="url(#sk)"/>
+          <circle id="asun" cx="400" cy="300" r="90" fill="#fff4dc"/>
+          <path d="M0 300 Q200 260 400 300 T800 300 V500 H0Z" fill="url(#sea)"/>
+          <path d="M0 340 Q200 315 400 345 T800 340" fill="none" stroke="#e7dcff" stroke-width="3" opacity=".7"/>
+          <path d="M0 390 Q220 365 420 395 T800 385" fill="none" stroke="#e7dcff" stroke-width="3" opacity=".5"/>
+          <g transform="translate(400 300)" fill="#3b2450"><circle cx="0" cy="-74" r="11"/><path d="M-4 -62 L4 -62 L6 -22 L-6 -22Z"/><path d="M-2 -58 L-46 -86 L-42 -92 L0 -66Z"/><path d="M2 -58 L46 -86 L42 -92 L0 -66Z"/><path d="M-6 -24 L-34 0 L-6 0Z"/><path d="M4 -24 L34 -2 L36 4 L0 -16Z"/><rect x="-60" y="0" width="120" height="6" rx="3" fill="#5d3f7a"/></g>
+        </svg></div>
+        <div class="word" aria-label="Respira"></div>
+        <div class="ov"><p>Clases al amanecer, en grupo o privadas</p><span class="pill" style="background:#3b2450;color:#fff">Reserva tu primera clase</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="incluye">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>Te la entrego lista para funcionar</h2>
+      <p>Nada de entregarte un diseño bonito y desaparecer. Te dejo la web funcionando, con todo lo necesario para que te encuentren y te escriban.</p>
+    </div>
+    <div class="inc rv">
+      <div><h3><i></i>Diseño a tu medida</h3><p>Colores, letras e ilustraciones pensados para tu marca. Nada de plantillas que tiene medio internet.</p></div>
+      <div><h3><i></i>Animaciones si las quieres</h3><p>Parallax, galerías, contadores y revelados como los de los ejemplos, solo donde sumen, no por poner.</p></div>
+      <div><h3><i></i>Se ve bien en cualquier pantalla</h3><p>Cada sección se adapta a teléfonos, tabletas y computadoras.</p></div>
+      <div><h3><i></i>Contacto directo</h3><p>Formulario, botón de WhatsApp y mapa. Que escribirte sea facilísimo.</p></div>
+      <div><h3><i></i>Lista para Google y publicada</h3><p>La preparo para que Google la entienda y cargue rápido, te ayudo con tu dominio .es o .com y la dejo en línea.</p></div>
+      <div><h3><i></i>Textos legales y cookies</h3><p>Te facilito una propuesta de aviso legal, política de privacidad y aviso de cookies según el RGPD; tú la revisas y la aceptas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="proceso" style="background:var(--soft)">
+  <div class="wrap">
+    <h2 class="rv">Así trabajamos, sin complicarte la vida</h2>
+    <div class="steps" id="steps"><i class="ln"></i>
+      <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></em><h3>Hablamos</h3><p>Un café o una videollamada: me cuentas tu idea, a quién va dirigida y qué quieres conseguir.</p></div>
+      <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></em><h3>Diseño</h3><p>Te muestro una propuesta y la vamos ajustando juntos hasta que te encante.</p></div>
+      <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4"/><path d="M16 8l5 4-5 4"/><path d="M13 5l-2 14"/></svg></em><h3>Construyo</h3><p>Programo tu web, meto tus textos y fotos y la pruebo en todas las pantallas.</p></div>
+      <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 6 5 11l-5 3-5-3c-1-5 1-9 5-11z"/><circle cx="12" cy="10" r="2"/><path d="M8 17l-2 4M16 17l2 4"/></svg></em><h3>Lanzamos</h3><p>La publico y te enseño a cambiar lo básico por tu cuenta. Y si me necesitas, aquí sigo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="renovar">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>¿Ya tienes web? También te echo una mano</h2>
+      <p>No hace falta empezar de cero. Si tu web se ha quedado anticuada, la renuevo. Y si te la hice yo, le añado o cambio lo que necesites.</p>
+    </div>
+    <div class="renew">
+      <div class="ba rv" id="ba">
+        <div class="nw"><b>Panadería La Espiga</b><span>Pan de masa madre recién hecho cada mañana. Haz tu pedido y pasa a recogerlo.</span><i>Hacer pedido</i></div>
+        <div class="old"><h4>Bienvenidos a la Web Oficial de Panaderia La Espiga</h4><div class="mq">*** NUEVO *** Ahora tambien hacemos tartas por encargo !!! Llamenos</div><table><tr><td><a href="#renovar">Inicio</a><br><a href="#renovar">Productos</a><br><a href="#renovar">Contacto</a></td><td>Somos una panaderia familiar. Haga click en los enlaces de la izquierda para ver nuestros productos. Esta pagina se ve mejor con resolucion 800x600.</td></tr></table></div>
+        <input type="range" id="bax" min="0" max="100" value="50" aria-label="Comparar web antigua y web renovada">
+        <span class="hd2"></span>
+        <span class="lb" style="left:10px">Antes</span><span class="lb" style="right:10px">Después</span>
+      </div>
+      <div class="svc">
+        <article class="rv"><h3>Renuevo tu web actual</h3><p>Parto de la web que ya tienes y la convierto en una nueva y moderna: tu mismo contenido, con mejor diseño, adaptada a teléfonos y más rápida. Arrastra la barra de la imagen para ver la diferencia.</p></article>
+        <article class="rv"><h3>Cambios y secciones nuevas</h3><p>Si tu web la hice yo, te añado secciones nuevas o modifico las que ya tienes: una tienda, un blog, una galería, un formulario o lo que se te ocurra.</p></article>
+        <p class="rv" style="color:var(--mute);font-size:14px">La panadería del ejemplo es ficticia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planes" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>Precios de estudiante, y tú eliges cómo pagar</h2>
+      <p>Todos los precios son finales: no se suma IVA. Antes de empezar te doy un presupuesto cerrado para tu proyecto, sin compromiso.</p>
+    </div>
+    <div class="prices rv">
+      <div><span>Web personal o CV</span><b>desde 120 €</b></div>
+      <div><span>Página de presentación</span><b>desde 150 €</b></div>
+      <div><span>Portfolio</span><b>desde 150 €</b></div>
+      <div><span>Catálogo o menú digital</span><b>desde 200 €</b></div>
+      <div><span>Renovar tu web actual</span><b>desde 200 €</b></div>
+      <div><span>Eventos e inscripciones</span><b>desde 300 €</b></div>
+      <div><span>Web de empresa</span><b>desde 350 €</b></div>
+      <div><span>Reservas y citas</span><b>desde 400 €</b></div>
+      <div><span>Tienda online</span><b>desde 600 €</b></div>
+      <div><span>Sistema a medida</span><b>desde 800 €</b></div>
+      <div><span>Cambios y secciones nuevas</span><b>desde 50 €</b></div>
+      <div><span>Dominio y alojamiento*</span><b>aprox. 60–120 € al año</b></div>
+    </div>
+    <div class="plans">
+      <article class="plan hl rv">
+        <span class="badge">Un solo pago</span>
+        <h3>Pago único</h3>
+        <p class="pitch">Sabes lo que quieres y prefieres pagar una sola vez.</p>
+        <ul><li>Definimos lo que necesitas y te doy un precio cerrado</li><li>Pagas el 30 % al empezar y el resto al recibir la web</li><li>Al completar el pago te entrego todo el código</li><li>La web es 100 % tuya y ahí termina mi compromiso</li></ul>
+        <p class="ideal"><strong>Ideal si</strong> tienes la idea clara y quieres ser dueño de tu web desde el principio.</p>
+        <a class="btn" href="#contacto" data-plan="Pago único">Quiero esta opción</a>
+      </article>
+      <article class="plan rv">
+        <span class="badge">Para ayer</span>
+        <h3>Trabajo urgente</h3>
+        <p class="pitch">Tienes una fecha límite encima y necesitas la web ya.</p>
+        <ul><li>Me dices qué necesitas y para cuándo</li><li>Calculo las horas de trabajo con un 30 % de recargo por urgencia</li><li>Un precio único y fijo, sin sorpresas</li><li>Pagas el 50 % al empezar y el resto al entregar</li></ul>
+        <p class="ideal"><strong>Ideal si</strong> tienes un lanzamiento, un evento o una entrega a la vuelta de la esquina.</p>
+        <a class="btn alt" href="#contacto" data-plan="Trabajo urgente">Quiero esta opción</a>
+      </article>
+    </div>
+    <div class="care rv">
+      <div><span class="badge">Después de entregarla</span><h3>Mantenimiento, desde 50 € al mes</h3><p>Me encargo de que tu web siga funcionando: gestión del dominio y el alojamiento, copias de seguridad, actualizaciones y un cambio pequeño al mes. Sin permanencia: lo dejas cuando quieras.</p></div>
+      <a class="btn" href="#contacto" data-plan="Mantenimiento mensual">Me interesa</a>
+    </div>
+    <p class="fine rv">Precios orientativos para proyectos sencillos; cada proyecto se presupuesta antes de empezar. *El dominio y el alojamiento los pagas aparte, directamente a su proveedor; el importe es una referencia y depende del proveedor que elijas.</p>
+  </div>
+</section>
+
+<section class="band" id="comparte">
+  <div class="wrap share rv">
+    <div>
+      <h2>Ayúdame a correr la voz</h2>
+      <p class="sub">¿Conoces a alguien que quiera lanzar su negocio, su proyecto o su web personal? Compártele esta oportunidad: tu amigo consigue su web a precio de estudiante y yo sumo un proyecto más a mi portfolio.</p>
+    </div>
+    <div class="msg">
+      <p id="shareTxt">Conozco a un estudiante de informática que hace webs a precio de estudiante para emprendedores y proyectos que empiezan. Tú consigues tu web y él suma un proyecto a su portfolio. Escríbele a gerardo.huizar.castro@gmail.com</p>
+      <button class="btn" type="button" id="copyBtn">Copiar mensaje</button>
+      <span id="copyOk" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div class="rv">
+      <h2>¿Tienes algo entre manos? Cuéntamelo</h2>
+      <p class="lead">Una web nueva, renovar la que ya tienes o hacerle cambios: escríbeme y te preparo una propuesta con presupuesto, sin compromiso.</p>
+      <ol class="after"><li>Me cuentas tu idea con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
+      <dl><dt>Correo</dt><dd><a href="mailto:gerardo.huizar.castro@gmail.com">gerardo.huizar.castro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, a cualquier hora</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX">github.com/GerardoHMX</a></dd></dl>
+    </div>
+    <form id="f" class="rv" novalidate>
+      <div class="two">
+        <label for="fn">Nombre<input id="fn" name="nombre" autocomplete="name" maxlength="80" required></label>
+        <label for="fe">Correo<input id="fe" name="correo" type="email" maxlength="120" autocomplete="email" required></label>
+      </div>
+      <label for="ft">¿Qué necesitas?<select id="ft" name="necesidad"><optgroup label="Una web nueva"><option>Página de presentación</option><option>Web de empresa</option><option>Tienda online</option><option>Reservas y citas</option><option>Catálogo o menú digital</option><option>Portfolio</option><option>Web personal o CV</option><option>Eventos e inscripciones</option><option>Sistema a medida</option></optgroup><optgroup label="Ya tengo web"><option>Renovar mi web actual</option><option>Cambios o secciones nuevas en una web que me hiciste tú</option></optgroup><option>Aún no lo sé, necesito consejo</option></select></label>
+      <div class="two">
+        <label for="fp">¿Cómo prefieres pagar?<select id="fp" name="pago"><option>Pago único</option><option>Trabajo urgente</option><option>Mantenimiento mensual</option><option>Aún no lo sé</option></select></label>
+        <label for="fx">¿Con animaciones?<select id="fx" name="animaciones"><option>Sin animaciones, algo sencillo</option><option>Sí, me gustaron los ejemplos</option><option>Aún no lo sé, necesito consejo</option></select></label>
+      </div>
+      <label for="fw">Tu web actual, si tienes<input id="fw" name="web_actual" type="url" maxlength="200" inputmode="url" placeholder="https://"></label>
+      <label for="fm">Cuéntame tu idea<textarea id="fm" name="mensaje" maxlength="2000"></textarea></label>
+      <label class="chk" for="fc"><input id="fc" name="consentimiento" type="checkbox" value="si" required><span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que use mis datos solo para responder a mi consulta.</span></label>
+      <div class="trap" aria-hidden="true"><label for="fh">Website</label><input id="fh" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="renderedAt" id="fr">
+      <button class="btn" type="submit" id="fs">Pedir presupuesto</button>
+      <p class="ok" id="ok" role="status"></p>
+      <p class="gdpr">Responsable: titular de Lienzo Web (ver <a href="aviso-legal.html">aviso legal</a>). Finalidad: responder a tu consulta y enviarte un presupuesto. No cedo tus datos a terceros. Puedes acceder a ellos, corregirlos o borrarlos escribiéndome. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <span>Lienzo Web · Webs a precio de estudiante</span>
+  <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="https://github.com/GerardoHMX">GitHub</a></span>
+  <span>Los negocios de los ejemplos son ficticios.</span>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const NS='http://www.w3.org/2000/svg';
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* hero fan */
+const fanData=[['Café Altura','#ff9a5a','#7a3b1e','ej-cafe'],['Copa Futsal','#ff7a2f','#2563c9','ej-futsal'],['Pulso','#ff5a4e','#2b44ff','ej-pulso'],['Motobox','#8ec5ff','#e63b2e','ej-moto'],['Casa Lumbre','#f6efe6','#c0643a','ej-lumbre'],['Huerto Vivo','#cfeec0','#2d8a4e','ej-huerto'],['Rifa fin de curso','#9fd3ff','#ffc21a','ej-rifa'],['Estudio Aire','#f7a8b8','#3b2450','ej-aire']];
+const fan=document.getElementById('fan');
+fan.innerHTML=fanData.map((d,i)=>`<a href="#${d[3]}" data-i="${i}"><div class="wb"><b></b><b></b><b></b></div><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="${d[1]}"/><circle cx="${60+i*28}" cy="80" r="34" fill="#fff" opacity=".55"/><path d="M0 170 Q75 ${120+i*8} 150 160 T300 150 V220 H0Z" fill="${d[2]}"/><rect x="18" y="20" width="110" height="12" rx="6" fill="#fff" opacity=".9"/><rect x="18" y="40" width="70" height="8" rx="4" fill="#fff" opacity=".6"/></svg><span>${d[0]}</span></a>`).join('');
+const fanCards=[...fan.children];
+document.querySelectorAll('.win .wb').forEach(w=>w.insertAdjacentHTML('beforeend','<span class="ej">Ejemplo ficticio</span>'));
+
+/* scene 1: café parallax */
+const cafeSvg=document.querySelector('#cafe svg');
+const ridge=(base,amp,n)=>{let d=`M-40 760 L-40 ${base}`;let px=-40,py=base;for(let i=1;i<=n;i++){const x=-40+i*880/n,y=base-amp*(.3+rnd()*.7)*(i%2?1:.45);d+=` Q${(px+x)/2} ${py-(i%2?amp*.15:0)} ${x} ${y}`;px=x;py=y}return d+' L840 760Z'};
+const layers=[[250,90,7,'#f4b48a',22],[300,110,6,'#d9875c',55],[350,100,5,'#a85a36',95],[410,80,6,'#5e2f1a',150]];
+let cafeHTML=`<defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd49a"/></linearGradient></defs><rect width="800" height="500" fill="url(#csky)"/><circle id="csun" cx="560" cy="300" r="60" fill="#fff1c9"/>`;
+layers.forEach((l,i)=>{cafeHTML+=`<g class="ly" data-k="${l[4]}"><path d="${ridge(l[0],l[1],l[2])}" fill="${l[3]}"/>`;
+  if(i===3){for(let x=-20;x<840;x+=46){const y=l[0]+40+rnd()*30;cafeHTML+=`<g transform="translate(${x} ${y})"><circle r="20" fill="#2f5a2a"/><circle cx="-8" cy="-6" r="12" fill="#3f7a35"/><circle cx="6" cy="4" r="3.5" fill="#c8312a"/><circle cx="-4" cy="9" r="3.5" fill="#c8312a"/></g>`}}
+  cafeHTML+='</g>'});
+cafeSvg.innerHTML=cafeHTML;
+const cafeLy=[...cafeSvg.querySelectorAll('.ly')],csun=cafeSvg.querySelector('#csun'),cafeOv=document.querySelector('#cafe .ov');
+
+/* scene 2 */
+const pView=document.getElementById('pulso'),hp=pView.querySelector('.hp'),cupL=pView.querySelector('#cupL'),cupR=pView.querySelector('#cupR');
+const caps=[...pView.querySelectorAll('.cap div')],pdots=[...pView.querySelectorAll('.dots i')];
+const pCols=[[255,90,78],[43,68,255],[22,24,48]];
+let pStage=-1;
+
+/* scene 3 */
+const houses=[['Casa Brisa','Menorca','#f2b38a','#2f6b4f'],['Casa Duna','Cádiz','#9ccbe8','#d9a066'],['Casa Patio','Granada','#ffd27a','#b8462e'],['Casa Niebla','Asturias','#c9d7d0','#40584e'],['Casa Lago','Annecy','#b8c6ff','#5a4632'],['Casa Roca','Oporto','#ffb29e','#6b6b6b']];
+const track=document.querySelector('#lumbre .track'),lView=document.getElementById('lumbre');
+track.innerHTML=houses.map((h,i)=>`<div class="card"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMax slice"><rect width="300" height="260" fill="${h[2]}"/><circle cx="${70+i*30}" cy="60" r="26" fill="#fff" opacity=".6"/><g class="par"><rect x="-40" y="196" width="400" height="80" fill="#e8dccb"/><rect x="70" y="${96+i%2*14}" width="${150+i%3*14}" height="${100-i%2*14}" fill="#fbf7f1"/><rect x="60" y="${88+i%2*14}" width="${170+i%3*14}" height="12" fill="${h[3]}"/><rect x="${90}" y="${126+i%2*8}" width="44" height="38" fill="#ffcf6b"/><rect x="${150}" y="${126+i%2*8}" width="44" height="70" fill="#3d2b22"/><rect x="152" y="${128+i%2*8}" width="4" height="66" fill="#ffcf6b" opacity=".7"/><circle cx="${250+i%2*8}" cy="150" r="30" fill="${h[3]}"/><rect x="${247+i%2*8}" y="170" width="6" height="28" fill="#5a3d2b"/></g></svg><p>${h[0]}<small>${h[1]}</small></p></div>`).join('');
+const pars=[...track.querySelectorAll('.par')];
+
+/* scene 4 */
+const hSvg=document.querySelector('#huerto svg');
+hSvg.innerHTML=`<path d="M20 400 Q200 360 400 390 T800 380 V420 H0Z" fill="#9fd889"/><path id="route0" d="M60 360 C180 360 170 210 290 220 S430 360 530 300 S650 170 740 190" fill="none" stroke="#2d8a4e" stroke-opacity=".2" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/><path id="route" d="M60 360 C180 360 170 210 290 220 S430 360 530 300 S650 170 740 190" fill="none" stroke="#1f7a40" stroke-width="10" stroke-linecap="round"/><g id="trees"></g>`;
+const route=hSvg.querySelector('#route'),rLen=route.getTotalLength();
+route.style.strokeDasharray=rLen;route.style.strokeDashoffset=rLen;
+const stops=[0,.33,.66,1],tg=hSvg.querySelector('#trees');
+tg.innerHTML=stops.map(t=>{const pt=route.getPointAtLength(rLen*t);return `<g transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})"><circle r="13" fill="#fff" stroke="#1f7a40" stroke-width="5"/><g class="tr" style="transform-origin:0 -14px;transform:scale(0)"><rect x="-3" y="-40" width="6" height="28" fill="#6b4a2b"/><circle cx="0" cy="-52" r="22" fill="#2d8a4e"/><circle cx="-10" cy="-60" r="11" fill="#45a862"/></g></g>`}).join('');
+const trees=[...tg.querySelectorAll('.tr')];
+const n1=document.getElementById('n1'),n2=document.getElementById('n2'),n3=document.getElementById('n3');
+const fmt=new Intl.NumberFormat('es-ES');
+
+/* scene 5 */
+const word=document.querySelector('#aire .word');
+word.innerHTML=[...'RESPIRA'].map(c=>`<span>${c}</span>`).join('');
+const letters=[...word.children],reveal=document.querySelector('#aire .reveal'),aOv=document.querySelector('#aire .ov'),asun=document.getElementById('asun');
+
+/* futsal */
+const fsv=document.querySelector('#futsal svg'),court=document.querySelector('#futsal .court');
+const homeP=[[24,110],[232,64],[272,140],[320,92]],awayP=[[376,110],[120,70],[180,160],[250,112]];
+const pl=(a,c)=>a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#111827" stroke-width="2.5"/>`).join('');
+fsv.innerHTML=`<rect x="10" y="10" width="380" height="200" fill="#2563c9" stroke="#fff" stroke-width="3"/><rect x="10" y="10" width="380" height="200" fill="none" stroke="#1d4fa8" stroke-width="10" transform="translate(0 0)" opacity="0"/><line x1="200" y1="10" x2="200" y2="210" stroke="#fff" stroke-width="3"/><circle cx="200" cy="110" r="30" fill="none" stroke="#fff" stroke-width="3"/><path d="M10 50 Q80 50 80 110 Q80 170 10 170" fill="none" stroke="#fff" stroke-width="3"/><path d="M390 50 Q320 50 320 110 Q320 170 390 170" fill="none" stroke="#fff" stroke-width="3"/><rect x="0" y="90" width="10" height="40" fill="#fff" opacity=".35" stroke="#fff" stroke-width="2"/><rect x="390" y="90" width="10" height="40" fill="#fff" opacity=".35" stroke="#fff" stroke-width="2"/>${pl(homeP,'#ffffff')}${pl(awayP,'#ffd23f')}<circle id="ball" r="6" fill="#fff" stroke="#111827" stroke-width="2.5" cx="200" cy="110"/>`;
+const ball=fsv.querySelector('#ball'),sh=document.getElementById('sh'),stE=document.getElementById('st');
+const K=[[0,200,110],[.12,232,64],[.25,272,140],[.4,392,108],[.46,200,110],[.56,120,70],[.65,8,112],[.71,200,110],[.8,272,140],[.9,392,100],[1,392,100]];
+let lastH=0,lastT=0;
+const hit=el=>{el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),700)};
+
+/* moto */
+const msv=document.querySelector('#moto svg');
+let far='',mid='',near='';
+for(let x=0;x<2600;){const w=50+rnd()*40,h=80+rnd()*120;far+=`<rect x="${x.toFixed(0)}" y="${(410-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#a8c8ee"/>`;x+=w+4}
+for(let x=20;x<2600;){const w=90+rnd()*60,h=120+rnd()*140;
+  if(x>860&&x<1000){mid+=`<g transform="translate(${x.toFixed(0)} 0)"><rect y="250" width="190" height="160" fill="#1a1c24"/><rect y="236" width="190" height="34" fill="#e63b2e"/><text x="95" y="260" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="20" fill="#fff">MOTOBOX</text><rect x="20" y="296" width="150" height="114" fill="#ffe39a"/><rect x="20" y="296" width="150" height="14" fill="#c9c2ad"/></g>`;x+=210;continue}
+  let win='';for(let wy=410-h+16;wy<390;wy+=28)for(let wx=12;wx<w-18;wx+=26)win+=`<rect x="${(x+wx).toFixed(0)}" y="${wy.toFixed(0)}" width="14" height="16" fill="${rnd()>.6?'#ffe39a':'#6c7a9c'}"/>`;
+  mid+=`<rect x="${x.toFixed(0)}" y="${(410-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#4f5d7e"/>${win}`;x+=w+14+rnd()*30}
+near=`<rect x="0" y="398" width="2600" height="14" fill="#8c93a3"/><rect x="0" y="410" width="2600" height="100" fill="#2b2d35"/>`;
+for(let x=0;x<2600;x+=90)near+=`<rect x="${x}" y="456" width="44" height="6" fill="#f2f2f2"/>`;
+const wheel=(cx,id)=>`<g transform="translate(${cx} 110)"><circle r="42" fill="#1b1b1f"/><circle r="28" fill="none" stroke="#cfd2dc" stroke-width="4"/><g id="${id}">${[0,72,144,216,288].map(a=>`<line x1="0" y1="0" x2="0" y2="-27" stroke="#cfd2dc" stroke-width="3" transform="rotate(${a})"/>`).join('')}</g><circle r="6" fill="#e63b2e"/></g>`;
+msv.innerHTML=`<defs><linearGradient id="msk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ff"/><stop offset="1" stop-color="#e3f0ff"/></linearGradient></defs><rect width="800" height="500" fill="url(#msk)"/><g class="ml" data-k=".2">${far}</g><g class="ml" data-k=".55">${mid}</g><g class="ml" data-k="1">${near}</g>
+<g id="bike" transform="translate(270 288)"><ellipse cx="115" cy="152" rx="150" ry="8" fill="rgba(0,0,0,.3)"/><path d="M60 100 L-20 88" stroke="#b9b9c4" stroke-width="10" stroke-linecap="round"/><line x1="0" y1="110" x2="95" y2="92" stroke="#2a2a30" stroke-width="11" stroke-linecap="round"/>${wheel(0,'w1')}${wheel(230,'w2')}<line x1="178" y1="28" x2="230" y2="110" stroke="#9aa0ad" stroke-width="9" stroke-linecap="round"/><rect x="72" y="60" width="82" height="48" rx="9" fill="#3a3a44"/><rect x="84" y="70" width="30" height="24" rx="5" fill="#5a5a66"/><path d="M90 40 Q130 8 178 32 L168 62 L96 62Z" fill="#e63b2e"/><path d="M110 26 Q132 16 160 24" stroke="#ff8a7f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 44 Q50 30 96 40 L96 54 L26 58Z" fill="#1b1b1f"/><path d="M22 48 L-22 38 L26 56Z" fill="#e63b2e"/><line x1="166" y1="12" x2="196" y2="6" stroke="#1b1b1f" stroke-width="6" stroke-linecap="round"/><circle cx="202" cy="36" r="11" fill="#ffe9a6" stroke="#1b1b1f" stroke-width="3"/></g>`;
+const mLy=[...msv.querySelectorAll('.ml')],bike=msv.querySelector('#bike'),w1=msv.querySelector('#w1'),w2=msv.querySelector('#w2');
+const prods=[...document.querySelectorAll('#moto .prod div')];let mStage=-1;
+
+/* rifa: autocar, avión y crucero */
+const rsv=document.querySelector('#rifa svg');
+const bw=cx=>`<g transform="translate(${cx} 128)"><circle r="11" fill="#22252e"/><g class="bwr"><line x1="-7" y1="0" x2="7" y2="0" stroke="#cfd2dc" stroke-width="3"/><line x1="0" y1="-7" x2="0" y2="7" stroke="#cfd2dc" stroke-width="3"/></g></g>`;
+const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><circle cx="0" cy="0" r="16"/><circle cx="18" cy="-8" r="20"/><circle cx="40" cy="0" r="15"/><rect x="0" y="0" width="40" height="15"/></g>`;
+rsv.innerHTML=`<g opacity=".9">${cloud(150,30,1)}${cloud(430,20,.8)}${cloud(650,45,.9)}</g>
+<g class="sc" id="sLand"><path d="M0 120 Q200 95 400 115 T800 110 V170 H0Z" fill="#8fd17a"/><rect x="0" y="134" width="800" height="22" fill="#4a4f5c"/><line x1="0" y1="145" x2="800" y2="145" stroke="#fff" stroke-width="3" stroke-dasharray="20 18"/>
+<g transform="translate(18 62)"><rect width="78" height="72" fill="#f2e6d0"/><path d="M-6 0 L39 -26 L84 0Z" fill="#c0392b"/><rect x="30" y="40" width="18" height="32" fill="#7a4a2a"/><rect x="8" y="14" width="16" height="14" fill="#9fd3ff"/><rect x="54" y="14" width="16" height="14" fill="#9fd3ff"/></g>
+<g transform="translate(690 70)"><rect width="100" height="64" fill="#dfe6f0"/><rect y="0" width="100" height="10" fill="#2b44ff"/><rect x="40" y="-34" width="12" height="34" fill="#b8c2d6"/><rect x="32" y="-46" width="28" height="14" rx="3" fill="#2b44ff"/>${[0,1,2,3].map(i=>`<rect x="${8+i*23}" y="20" width="16" height="30" fill="#9fd3ff"/>`).join('')}</g></g>
+<g class="sc" id="sSky" opacity="0"><path d="M0 150 Q200 140 400 150 T800 148 V170 H0Z" fill="#b9dca9" opacity=".6"/><g transform="translate(700 104)" fill="#e9d8b8"><rect width="70" height="40"/><path d="M8 0 Q35 -40 62 0Z"/><rect x="30" y="-50" width="10" height="14"/></g></g>
+<g class="sc" id="sSea" opacity="0"><rect x="0" y="118" width="800" height="52" fill="#2f86c9"/><path d="M0 126 Q20 120 40 126 T80 126 T120 126 T160 126 T200 126 T240 126 T280 126 T320 126 T360 126 T400 126 T440 126 T480 126 T520 126 T560 126 T600 126 T640 126 T680 126 T720 126 T760 126 T800 126" fill="none" stroke="#bfe3ff" stroke-width="2.5"/><path d="M640 122 Q700 60 790 122Z" fill="#c9a874"/>${[[676,96],[700,84],[724,92],[748,100],[712,104]].map(([x,y])=>`<rect x="${x}" y="${y}" width="16" height="14" fill="#fff"/>`).join('')}<circle cx="708" cy="80" r="8" fill="#2b44ff"/></g>
+<g id="vBus"><rect x="0" y="86" width="120" height="44" rx="10" fill="#ffc21a"/><rect x="0" y="114" width="120" height="6" fill="#14213d"/>${[0,1,2,3].map(i=>`<rect x="${10+i*22}" y="94" width="17" height="15" rx="3" fill="#cfeaff"/>`).join('')}<rect x="98" y="94" width="16" height="22" rx="3" fill="#cfeaff"/><rect x="114" y="112" width="8" height="8" rx="2" fill="#fff1b3"/><text x="44" y="127" font-size="9" font-weight="700" fill="#14213d" text-anchor="middle" font-family="Inter,sans-serif">ESCOLAR</text>${bw(24)}${bw(96)}</g>
+<g id="vPlane" opacity="0"><path d="M30 -6 L-18 -40 L-30 -40 L-4 -6Z" fill="#c9d3e6"/><ellipse cx="0" cy="0" rx="62" ry="12" fill="#fff"/><path d="M-50 -4 L-66 -30 L-54 -30 L-36 -6Z" fill="#ff5a4e"/><rect x="-56" y="2" width="106" height="4" fill="#ff5a4e"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${-28+i*12}" cy="-3" r="2.6" fill="#2b44ff"/>`).join('')}<path d="M54 -6 Q64 -2 60 4" fill="#2b44ff"/><path d="M24 4 L-20 30 L-32 30 L-4 4Z" fill="#dfe5f2"/></g>
+<g id="vShip" opacity="0"><path d="M0 0 L150 0 L132 26 L12 26Z" fill="#14213d"/><rect x="0" y="-4" width="150" height="6" fill="#ff5a4e"/><rect x="18" y="-22" width="110" height="18" fill="#fff"/><rect x="36" y="-38" width="74" height="16" fill="#fff"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${28+i*13}" cy="-13" r="2.6" fill="#2b44ff"/>`).join('')}<rect x="58" y="-54" width="12" height="16" fill="#ff5a4e"/><rect x="78" y="-54" width="12" height="16" fill="#ff5a4e"/></g>`;
+const vBus=rsv.querySelector('#vBus'),vPlane=rsv.querySelector('#vPlane'),vShip=rsv.querySelector('#vShip'),bwr=[...rsv.querySelectorAll('.bwr')];
+const scn=[rsv.querySelector('#sLand'),rsv.querySelector('#sSky'),rsv.querySelector('#sSea')],veh=[vBus,vPlane,vShip];
+const legs=[...document.querySelectorAll('#rifa .legs span')];
+const tix=document.querySelector('#rifa .tix');
+tix.innerHTML=Array.from({length:30},(_,i)=>`<span>${String(i*40+13).padStart(4,'0')}</span>`).join('');
+const tCells=[...tix.children],tOrder=tCells.map((_,i)=>i).sort(()=>rnd()-.5);
+const rm=document.getElementById('rm'),rb=document.getElementById('rb'),rg=document.getElementById('rg');
+const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+let rSold=-1,rStage=-1;
+
+const scenes={
+  rifa(p){const q=clamp(p/.9),f=q*.92,sold=Math.round(f*1200),st=Math.min(2,Math.floor(q*3)),t=clamp(q*3-st);
+    if(st!==rStage){rStage=st;scn.forEach((g,i)=>g.style.opacity=i===st?1:(st===1&&i===0?.0:0));veh.forEach((v,i)=>v.setAttribute('opacity',i===st?1:0));legs.forEach((l,i)=>{l.classList.toggle('on',i===st);l.classList.toggle('done',i<st)})}
+    if(st===0){vBus.setAttribute('transform',`translate(${lerp(100,560,t).toFixed(1)} ${(Math.sin(p*80)).toFixed(2)})`);bwr.forEach(w=>w.setAttribute('transform',`rotate(${(p*1800).toFixed(0)})`))}
+    else if(st===1){vPlane.setAttribute('transform',`translate(${lerp(80,640,t).toFixed(1)} ${(112-Math.sin(t*Math.PI)*70).toFixed(1)}) rotate(${(Math.cos(t*Math.PI)*-12).toFixed(1)})`)}
+    else{vShip.setAttribute('transform',`translate(${lerp(30,470,t).toFixed(1)} ${(118+Math.sin(p*60)*1.5).toFixed(2)})`)}
+    rm.textContent=money.format(sold*5);rb.textContent=`${fmt.format(sold)} de 1.200 boletos`;rg.style.width=(q*92).toFixed(1)+'%';
+    const n=Math.round(f*30);if(n!==rSold){rSold=n;tOrder.forEach((c,i)=>tCells[c].classList.toggle('v',i<n))}},
+  futsal(p){court.style.transform=`rotateX(${lerp(55,18,clamp(p/.35)).toFixed(1)}deg)`;
+    let i=1;while(i<K.length-1&&K[i][0]<p)i++;const a=K[i-1],b=K[i],t=clamp((p-a[0])/Math.max(.001,b[0]-a[0]));
+    ball.setAttribute('cx',lerp(a[1],b[1],t).toFixed(1));ball.setAttribute('cy',lerp(a[2],b[2],t).toFixed(1));
+    const h=(p>=.4)+(p>=.9),tt=+(p>=.65);
+    if(h!==lastH){sh.textContent=h;if(h>lastH)hit(sh);lastH=h}if(tt!==lastT){stE.textContent=tt;if(tt>lastT)hit(stE);lastT=tt}},
+  moto(p){mLy.forEach(g=>g.setAttribute('transform',`translate(${(-p*+g.dataset.k*1600).toFixed(1)} 0)`));
+    const a=(p*2160).toFixed(1);w1.setAttribute('transform',`rotate(${a})`);w2.setAttribute('transform',`rotate(${a})`);
+    bike.setAttribute('transform',`translate(270 ${(288+Math.sin(p*90)*1.5).toFixed(2)})`);
+    const s=Math.min(prods.length-1,Math.floor(p*prods.length));if(s!==mStage){mStage=s;prods.forEach((d,i)=>d.classList.toggle('on',i===s))}},
+  cafe(p){cafeLy.forEach(g=>{g.setAttribute('transform',`translate(0 ${((p-.2)*+g.dataset.k).toFixed(1)})`)});
+    csun.setAttribute('cy',lerp(330,110,p).toFixed(1));
+    cafeOv.style.transform=`translateY(${(p*-50).toFixed(1)}px)`;},
+  pulso(p){const s=Math.min(2,Math.floor(p*3));
+    if(s!==pStage){pStage=s;caps.forEach((c,i)=>c.classList.toggle('on',i===s));pdots.forEach((d,i)=>d.classList.toggle('on',i===s))}
+    const seg=p*2,a=pCols[Math.min(1,Math.floor(seg))],b=pCols[Math.min(2,Math.floor(seg)+1)],t=seg>=2?1:seg%1;
+    pView.style.background=`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`;
+    hp.style.transform=`translate(-50%,-56%) rotate(${((p-.5)*-24).toFixed(1)}deg) scale(${(.85+Math.sin(p*Math.PI)*.2).toFixed(3)})`;
+    const open=clamp((p-.6)/.3)*40;cupL.setAttribute('transform',`translate(${-open} ${open*.4})`);cupR.setAttribute('transform',`translate(${open} ${open*.4})`);},
+  lumbre(p){const max=Math.max(0,track.scrollWidth-lView.clientWidth);
+    track.style.transform=`translateX(${(-p*max).toFixed(1)}px)`;
+    pars.forEach(g=>g.setAttribute('transform',`translate(${(p*-30).toFixed(1)} 0)`));},
+  huerto(p){const q=clamp(p/.8);route.style.strokeDashoffset=(rLen*(1-q)).toFixed(1);
+    trees.forEach((t,i)=>{t.style.transform=`scale(${clamp((p-stops[i]*.8)/.15).toFixed(3)})`});
+    const c=clamp(p/.95);
+    n1.textContent=fmt.format(Math.round(c*12480));n2.textContent=fmt.format(Math.round(c*860));n3.textContent=(c*45).toFixed(1);},
+  aire(p){const mid=(letters.length-1)/2,sp=clamp(p/.5);
+    letters.forEach((l,i)=>{l.style.transform=`translateX(${((i-mid)*sp*28).toFixed(1)}px)`});
+    word.style.opacity=(1-clamp((p-.55)/.25)).toFixed(3);
+    reveal.style.clipPath=`circle(${(clamp((p-.1)/.6)*80).toFixed(1)}% at 50% 50%)`;
+    asun.setAttribute('cy',lerp(330,210,p).toFixed(1));
+    const o=clamp((p-.6)/.2);aOv.style.opacity=o;aOv.style.transform=`translateY(${((1-o)*20).toFixed(1)}px)`;}
+};
+
+const demos=[...document.querySelectorAll('.demo')].map(d=>({d,st:d.querySelector('.stick'),m:d.querySelector('.meter i'),fn:scenes[d.dataset.s]}));
+const bar=document.getElementById('bar'),hero=document.getElementById('top'),stepsEl=document.getElementById('steps'),ln=stepsEl.querySelector('.ln');
+let queued=false;
+const tick=()=>{queued=false;const vh=innerHeight,top=60;
+  const doc=document.documentElement;bar.style.transform=`scaleX(${clamp(scrollY/Math.max(1,doc.scrollHeight-vh)).toFixed(4)})`;
+  const hp2=clamp(scrollY/Math.max(1,hero.offsetHeight)),n=fanCards.length,w=fan.clientWidth;
+  fanCards.forEach((c,i)=>{const off=i-(n-1)/2,cw=c.offsetWidth,spread=(w-cw)/(n-1)*(.62+hp2*.38);
+    const x=w/2-cw/2+off*spread,y=Math.abs(off)*18-hp2*(40+(2-Math.abs(off))*26),r=off*(6-hp2*5);
+    c.style.transform=`translate(${(x-c.offsetLeft).toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)`;c.style.zIndex=10-Math.abs(Math.round(off))});
+  for(const o of demos){const r=o.d.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
+    const p=clamp((top-r.top)/Math.max(1,r.height-o.st.offsetHeight));o.m.style.width=(p*100).toFixed(1)+'%';o.fn(p)}
+  const sr=stepsEl.getBoundingClientRect();ln.style.transform=`scaleX(${clamp((vh*.85-sr.top)/(sr.height+vh*.3)).toFixed(3)})`;};
+const req=()=>{if(!queued){queued=true;requestAnimationFrame(tick)}};
+addEventListener('scroll',req,{passive:true});
+const ro=new ResizeObserver(req);ro.observe(document.body);
+fanCards.forEach(c=>{c.style.left='0'});
+demos.forEach(o=>o.fn(0));
+tick();
+
+/* tipos: miniaturas */
+const L='var(--line)',B='var(--blue)',C='var(--coral)',S='var(--sun)',W='var(--bg)';
+const r=(x,y,w,h,f,rx=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
+const top=r(10,8,180,10,W,3)+r(14,11,24,4,B,2)+r(150,11,36,4,L,2);
+const wf={
+  landing:top+r(10,24,180,88,B,6)+r(24,40,96,10,W)+r(24,56,70,6,W)+r(24,74,44,14,S,7)+`<circle cx="152" cy="68" r="26" fill="${C}"/>`,
+  empresa:top+r(10,24,180,34,C,6)+r(22,36,80,8,W)+[0,1,2].map(i=>r(10+i*61,64,58,48,W,6)+r(18+i*61,72,20,20,B,4)+r(18+i*61,98,40,4,L,2)).join(''),
+  tienda:top+`<circle cx="180" cy="13" r="4" fill="${C}"/>`+[0,1,2,3].map(i=>r(10+i*45,26,41,86,W,6)+r(15+i*45,31,31,40,i%2?S:B,4)+r(15+i*45,78,24,4,L,2)+r(15+i*45,88,18,6,C,2)+r(15+i*45,100,31,8,B,4)).join(''),
+  citas:top+r(10,24,120,88,W,6)+Array.from({length:20},(_,i)=>r(16+(i%5)*22,32+Math.floor(i/5)*19,18,15,i===7?B:i===13?C:'var(--soft)',3)).join('')+r(136,24,54,88,W,6)+[0,1,2,3].map(i=>r(142,32+i*19,42,13,i===1?B:L,6)).join(''),
+  menu:top+r(10,24,180,88,W,6)+[0,1,2,3,4].map(i=>r(20,32+i*16,70,5,i?L:C,2)+`<line x1="96" y1="${34.5+i*16}" x2="160" y2="${34.5+i*16}" stroke="${L}" stroke-dasharray="2 3"/>`+r(164,31+i*16,18,7,B,2)).join(''),
+  porta:top+r(10,24,70,52,B,6)+r(84,24,52,34,S,6)+r(140,24,50,60,C,6)+r(84,62,52,50,C,6)+r(10,80,70,32,S,6)+r(140,88,50,24,B,6),
+  blog:top+[0,1].map(i=>r(10,24+i*45,180,41,W,6)+r(16,30+i*45,46,29,i?S:C,4)+r(70,32+i*45,90,6,'var(--ink)',2)+r(70,44+i*45,110,4,L,2)+r(70,52+i*45,80,4,L,2)).join(''),
+  evento:top+r(10,24,96,88,C,6)+r(20,36,60,8,W)+r(20,50,40,6,W)+`<circle cx="106" cy="68" r="7" fill="var(--soft)"/>`+r(20,88,56,14,S,7)+r(114,24,76,88,W,6)+[0,1,2].map(i=>r(122,32+i*18,60,12,'var(--soft)',4)).join('')+r(122,88,60,14,B,7),
+  panel:r(10,8,40,104,B,6)+[0,1,2,3].map(i=>r(18,20+i*14,24,5,W,2)).join('')+r(56,8,134,50,W,6)+[18,30,22,38,28,44].map((h,i)=>r(66+i*20,50-h,12,h,i===5?C:S,2)).join('')+r(56,62,134,50,W,6)+[0,1,2].map(i=>r(64,70+i*13,118,7,i?L:B,2)).join('')
+};
+document.querySelectorAll('svg[data-w]').forEach(s=>{s.innerHTML=wf[s.dataset.w]||''});
+
+/* reveals */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
+else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+
+/* antes y después */
+const ba=document.getElementById('ba'),bax=document.getElementById('bax');
+bax.addEventListener('input',()=>ba.style.setProperty('--x',bax.value+'%'));
+/* planes: preseleccionar forma de pago */
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('fp').value=a.dataset.plan}));
+/* compartir */
+const copyBtn=document.getElementById('copyBtn'),copyOk=document.getElementById('copyOk');
+copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shareTxt').textContent;
+  try{await navigator.clipboard.writeText(t);copyOk.textContent='Mensaje copiado. ¡Gracias por compartir!'}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('shareTxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copyOk.textContent='Texto seleccionado: cópialo con Ctrl+C o mantén pulsado en el teléfono.'}});
+/* form: envía a /api/contacto (worker de Cloudflare); si no responde, ofrece el correo */
+const ENDPOINT='/api/contacto',MAIL='gerardo.huizar.castro@gmail.com';
+const f=document.getElementById('f'),ok=document.getElementById('ok'),fs=document.getElementById('fs'),fr=document.getElementById('fr');
+const $v=id=>document.getElementById(id).value.trim();
+fr.value=Date.now();
+const say=(msg,link)=>{ok.textContent=msg;if(link){const a=document.createElement('a');a.href=link;a.textContent='Enviar por correo';ok.append(' ',a)}ok.classList.add('on')};
+f.addEventListener('submit',async e=>{e.preventDefault();const name=$v('fn'),mail=$v('fe');
+  if(!name||!/^\S+@\S+\.\S+$/.test(mail)){say('Necesito tu nombre y un correo válido para poder contestarte.');(name?f.querySelector('#fe'):f.querySelector('#fn')).focus();return}
+  if(!document.getElementById('fc').checked){say('Marca la casilla de privacidad para poder enviar tu consulta.');document.getElementById('fc').focus();return}
+  fs.disabled=true;fs.textContent='Enviando…';
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
+  try{const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(f),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){f.reset();fr.value=Date.now();say(`¡Gracias, ${name}! Tu mensaje ya me ha llegado. Te contestaré a ${mail} lo antes posible.`)}
+    else if(r.status===422){say('Revisa los datos del formulario: hay algún campo incompleto o no válido.')}
+    else throw new Error('envío '+r.status)}
+  catch(err){const body=`Nombre: ${name}\nCorreo: ${mail}\nNecesito: ${$v('ft')}\nForma de pago: ${$v('fp')}\nAnimaciones: ${$v('fx')}\nWeb actual: ${$v('fw')||'No tengo'}\n\n${$v('fm')}`;
+    say('No he podido enviarlo desde aquí. Puedes mandármelo desde tu correo con un clic:',`mailto:${MAIL}?subject=${encodeURIComponent('Presupuesto web: '+$v('ft'))}&body=${encodeURIComponent(body)}`)}
+  finally{clearTimeout(timer);fs.disabled=false;fs.textContent='Pedir presupuesto'}});
+}
+</script>
+</body>
+</html>

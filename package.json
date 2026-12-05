@@ -1,0 +1,15 @@
+{
+  "name": "lienzo-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/",
+    "check-legal": "node -e \"const fs=require('fs');const f=fs.readdirSync('public').filter(n=>n.endsWith('.html')&&fs.readFileSync('public/'+n,'utf8').includes('class=\\\"todo\\\"'));if(f.length){console.error('Faltan datos legales (nombre/NIF) en: '+f.join(', '));process.exit(1)}\"",
+    "predeploy": "npm test && npm run check-legal",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

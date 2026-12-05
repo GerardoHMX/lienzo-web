@@ -1,0 +1,64 @@
+# Lienzo Web
+
+Landing de Lienzo Web: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y lo envía por correo.
+
+## Estructura
+
+```
+public/index.html            La web (HTML, CSS y JS en un solo archivo)
+worker/index.js              Solo atiende /api/*; el resto lo sirve Cloudflare desde public/
+worker/contacto/handler.js   Recibe, valida y envía (Resend o Cloudflare Email)
+worker/contacto/validate.js  Validación y opciones permitidas (deben coincidir con el formulario)
+worker/contacto/email.js     Asunto, texto y HTML del correo
+test/contacto.test.js        Pruebas (npm test)
+wrangler.jsonc               Configuración de Cloudflare
+```
+
+## Requisitos
+
+Node 22 o superior (wrangler 4 no funciona con Node 20). Con nvm: `nvm use` (lee `.nvmrc`).
+
+```
+npm install
+npm test
+```
+
+## Probar en local
+
+1. `cp .dev.vars.example .dev.vars` y pon tus correos y tu clave de Resend.
+2. `npm run dev` y abre http://localhost:8787
+
+Sin `RESEND_API_KEY` el formulario responde 503 y la web ofrece al visitante enviarlo desde su propio correo.
+
+## Páginas legales
+
+`public/aviso-legal.html`, `public/privacidad.html` y `public/cookies.html`. El nombre y el NIF del titular están marcados como pendientes (`<mark class="todo">`): `npm run deploy` se detiene mientras quede alguno (`npm run check-legal`).
+
+Las tipografías (Inter y Unbounded, licencia OFL) están en `public/fonts/`: la web no carga nada de Google ni de otros servicios externos, por eso no necesita aviso de cookies.
+
+## Publicar en Cloudflare
+
+```
+npx wrangler login
+npx wrangler secret put CONTACTO_DESTINO   # gerardo...@gmail.com,otro@gmail.com
+npx wrangler secret put RESEND_API_KEY
+npm run deploy
+```
+
+Los destinatarios van como secreto, no en `wrangler.jsonc`, para que no queden publicados en el repositorio. Cada dirección recibe un correo independiente: si una falla, las demás llegan igual. Al pulsar «Responder» contestas directamente a quien escribió (`reply_to`).
+
+Al principio la web queda en `https://lienzo-web.<tu-subdominio>.workers.dev`. Cuando tengas dominio, añádelo en Cloudflare (Workers → tu worker → Dominios) y verifica ese dominio en Resend.
+
+### Resend
+
+- Crea la cuenta en resend.com y una API key.
+- **Sin dominio verificado** solo se puede enviar desde `onboarding@resend.dev` y **solo al correo con el que creaste la cuenta de Resend**. El resto de destinatarios fallará hasta que verifiques un dominio.
+- Con dominio verificado, añade en `wrangler.jsonc`: `"vars": { "RESEND_FROM": "Lienzo Web <contacto@tudominio.es>" }`.
+
+### Alternativa: Cloudflare Email
+
+Requiere un dominio en Cloudflare con Email Routing y los destinos verificados. Añade el binding `send_email` con nombre `CONTACTO_EMAIL` y la variable `CONTACTO_REMITENTE` (una dirección de ese dominio). Se usa solo si no hay `RESEND_API_KEY`.
+
+## Cambiar las opciones del formulario
+
+Las opciones de los `<select id="ft">`, `#fp` y `#fx` de `public/index.html` deben ser exactamente las de `OPTIONS` en `worker/contacto/validate.js`. `npm test` comprueba que coinciden.
