@@ -1,0 +1,23 @@
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f1f);--ink:light-dark(#121429,#f2f3ff);--mute:light-dark(#50536e,#a9acc9);--soft:light-dark(#eef0ff,#171a33);--line:light-dark(#d8dbf3,#2b2f55);--blue:#2b44ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:800 18px Unbounded,Inter,sans-serif;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px}
+.logo i{width:20px;height:20px;border-radius:6px;background:var(--blue);box-shadow:5px 5px 0 #ffd23f}
+main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 64px}
+h1{font:800 clamp(28px,5vw,40px)/1.1 Unbounded,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;margin:36px 0 8px}
+p,li{color:var(--ink)}
+.upd{color:var(--mute);margin:0 0 28px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;padding:18px 20px;background:var(--soft);border-radius:14px}
+dt{color:var(--mute)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+a{color:var(--blue)}
+:root[data-theme=dark] a{color:#9eaaff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#9eaaff}}
+mark.todo{background:#ffd23f;color:#121429;padding:0 6px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);display:flex;gap:8px 20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+@media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}}

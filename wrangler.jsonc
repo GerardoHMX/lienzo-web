@@ -1,0 +1,22 @@
+{
+  "name": "lienzo-web",
+  "compatibility_date": "2026-09-01",
+
+  // Solo /api/* pasa por el worker (formulario de contacto).
+  // El resto de la web la sirve Cloudflare directamente desde public/.
+  "main": "./worker/index.js",
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+
+  // Los destinatarios NO van aquí para no publicarlos en el repositorio.
+  // Se guardan como secretos:
+  //   npx wrangler secret put CONTACTO_DESTINO   -> "correo1@gmail.com,correo2@gmail.com"
+  //   npx wrangler secret put RESEND_API_KEY
+  //
+  // Remitente con dominio verificado en Resend (opcional), añadiendo:
+  // "vars": { "RESEND_FROM": "Lienzo Web <contacto@tudominio.es>" }
+}
