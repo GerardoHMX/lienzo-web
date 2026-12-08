@@ -40,7 +40,7 @@ Las tipografías (Inter y Unbounded, licencia OFL) están en `public/fonts/`: la
 
 ```
 npx wrangler login
-npx wrangler secret put CONTACTO_DESTINO   # gerardo...@gmail.com,otro@gmail.com
+npx wrangler secret put CONTACTO_DESTINO   # correo_publico@gmail.com,correo_oculto@gmail.com (cada uno recibe su propia copia)
 npx wrangler secret put RESEND_API_KEY
 npm run deploy
 ```

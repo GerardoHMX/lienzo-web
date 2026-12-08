@@ -49,6 +49,9 @@ nav{position:sticky;top:0;z-index:50;height:60px;display:flex;align-items:center
 .tg:hover{background:var(--soft)}
 .tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tg[data-mode=dark] .moon,.tg:not([data-mode=dark]) .sun{display:none}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.lnk svg,.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn svg{margin-right:8px}
 nav .lk{text-decoration:none;color:var(--mute);font-weight:600}
 nav .lk:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
@@ -312,7 +315,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
   <a class="lk" href="#ejemplos">Ejemplos</a>
     <a class="lk" href="#proceso">Proceso</a>
   <a class="lk" href="#planes">Precios</a>
-  <span class="tgs"><button class="tg" type="button" data-act="lang" data-i18n-skip>EN</button><button class="tg" type="button" data-act="theme" data-i18n-skip aria-label="Activar modo noche"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span>
+  <span class="tgs"><button class="tg" type="button" data-act="share" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="tg" type="button" data-act="lang" data-i18n-skip>EN</button><button class="tg" type="button" data-act="theme" data-i18n-skip aria-label="Activar modo noche"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span>
   <a class="btn" href="#contacto">Pide presupuesto</a>
 </nav>
 
@@ -660,8 +663,8 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <p class="sub">¿Conoces a alguien que quiera lanzar su negocio, su proyecto o su web personal? Compártele esta oportunidad: tu amigo consigue su web a precio de estudiante y yo sumo un proyecto más a mi portfolio.</p>
     </div>
     <div class="msg">
-      <p id="shareTxt">Conozco a un estudiante de informática que hace webs a precio de estudiante para emprendedores y proyectos que empiezan. Tú consigues tu web y él suma un proyecto a su portfolio. Escríbele a gerardo.huizar.castro@gmail.com</p>
-      <button class="btn" type="button" id="copyBtn">Copiar mensaje</button>
+      <p id="shareTxt">Conozco a un estudiante de informática que hace webs a precio de estudiante para emprendedores y proyectos que empiezan. Tú consigues tu web y él suma un proyecto a su portfolio. Escríbele a familiahuizarcastro@gmail.com</p>
+      <div class="cta" style="margin-top:0"><button class="btn" type="button" id="copyBtn">Copiar mensaje</button><button class="btn alt" type="button" data-act="share" data-share-text="#shareTxt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
       <span id="copyOk" role="status"></span>
     </div>
   </div>
@@ -674,7 +677,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <h2>¿Tienes algo entre manos? Cuéntamelo</h2>
       <p class="lead">Una web nueva, renovar la que ya tienes o hacerle cambios: escríbeme y te preparo una propuesta con presupuesto, sin compromiso.</p>
       <ol class="after"><li>Me cuentas tu idea con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
-      <dl><dt>Correo</dt><dd><a href="mailto:gerardo.huizar.castro@gmail.com">gerardo.huizar.castro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, a cualquier hora</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX">github.com/GerardoHMX</a></dd></dl>
+      <dl><dt>Correo</dt><dd><a href="mailto:familiahuizarcastro@gmail.com">familiahuizarcastro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, a cualquier hora</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
     </div>
     <form id="f" class="rv" novalidate>
       <div class="two">
@@ -700,7 +703,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 
 <footer class="band" style="padding-block:28px">
   <span>Webs a precio de estudiante</span>
-  <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="https://github.com/GerardoHMX">GitHub</a></span>
+  <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">GitHub</a> · <button class="lnk" type="button" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></span>
   <span>Los negocios de los ejemplos son ficticios.</span>
 </footer>
 
@@ -894,17 +897,20 @@ bax.addEventListener('input',()=>ba.style.setProperty('--x',bax.value+'%'));
 /* planes: preseleccionar forma de pago */
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('fp').value=a.dataset.plan}));
 /* contacto oculto: los botones que iban al formulario abren un correo */
-if(document.getElementById('contacto').hidden){
-  const mt='mailto:gerardo.huizar.castro@gmail.com?subject='+encodeURIComponent('Presupuesto web');
-  document.querySelectorAll('a[href="#contacto"]').forEach(a=>{a.href=mt});
-}
+const mailLinks=document.getElementById('contacto').hidden?[...document.querySelectorAll('a[href="#contacto"]')]:[];
+const setMailto=()=>mailLinks.forEach(a=>{
+  const plan=a.dataset.plan,subj=T('Presupuesto web','Website quote')+(plan?': '+LW.t(plan):'');
+  const body=T(`Hola:\n\nMe gustaría pedir un presupuesto${plan?' con la opción «'+plan+'»':''}.\n\n¿Qué tipo de web necesito?: \n¿Para cuándo la necesito?: \nMi web actual (si tengo): \n\nCuéntame tu idea:\n\n\nGracias.`,
+    `Hello,\n\nI'd like to request a quote${plan?' for the "'+LW.t(plan)+'" option':''}.\n\nWhat type of website do I need?: \nWhen do I need it by?: \nMy current website (if any): \n\nMy idea:\n\n\nThanks.`);
+  a.href=`mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;a.target='_blank';a.rel='noopener'});
 /* compartir */
 const copyBtn=document.getElementById('copyBtn'),copyOk=document.getElementById('copyOk');
 copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shareTxt').textContent;
   try{await navigator.clipboard.writeText(t);copyOk.textContent=T('Mensaje copiado. ¡Gracias por compartir!','Message copied. Thanks for sharing!')}
   catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('shareTxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copyOk.textContent=T('Texto seleccionado: cópialo con Ctrl+C o mantén pulsado en el teléfono.','Text selected: copy it with Ctrl+C, or long-press on your phone.')}});
 /* form: envía a /api/contacto (worker de Cloudflare); si no responde, ofrece el correo */
-const ENDPOINT='/api/contacto',MAIL='gerardo.huizar.castro@gmail.com';
+const ENDPOINT='/api/contacto',MAIL='familiahuizarcastro@gmail.com';
+setMailto();
 const f=document.getElementById('f'),ok=document.getElementById('ok'),fs=document.getElementById('fs'),fr=document.getElementById('fr');
 const $v=id=>document.getElementById(id).value.trim();
 fr.value=Date.now();
@@ -923,7 +929,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const name=$v('fn'),mai
     say(T('No he podido enviarlo desde aquí. Puedes mandármelo desde tu correo con un clic:','I couldn\'t send it from here. You can send it from your own email in one click:'),`mailto:${MAIL}?subject=${encodeURIComponent('Presupuesto web: '+$v('ft'))}&body=${encodeURIComponent(body)}`)}
   finally{clearTimeout(timer);fs.disabled=false;fs.textContent=T('Pedir presupuesto','Request a quote')}});
 /* idioma: refrescar textos generados por código */
-LW.onLang(()=>{setFmt();buildWord();copyOk.textContent='';ok.textContent='';ok.classList.remove('on');demos.forEach(o=>o.fn(o.p||0));req()});
+LW.onLang(()=>{setFmt();setMailto();buildWord();copyOk.textContent='';ok.textContent='';ok.classList.remove('on');demos.forEach(o=>o.fn(o.p||0));req()});
 }
 </script>
 </body>
