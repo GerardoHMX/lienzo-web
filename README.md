@@ -1,6 +1,6 @@
-# Lienzo Web
+# Webs a precio de estudiante
 
-Landing de Lienzo Web: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y lo envía por correo.
+Landing de Webs a precio de estudiante: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y lo envía por correo.
 
 ## Estructura
 
@@ -53,7 +53,7 @@ Al principio la web queda en `https://lienzo-web.<tu-subdominio>.workers.dev`. C
 
 - Crea la cuenta en resend.com y una API key.
 - **Sin dominio verificado** solo se puede enviar desde `onboarding@resend.dev` y **solo al correo con el que creaste la cuenta de Resend**. El resto de destinatarios fallará hasta que verifiques un dominio.
-- Con dominio verificado, añade en `wrangler.jsonc`: `"vars": { "RESEND_FROM": "Lienzo Web <contacto@tudominio.es>" }`.
+- Con dominio verificado, añade en `wrangler.jsonc`: `"vars": { "RESEND_FROM": "Webs a precio de estudiante <contacto@tudominio.es>" }`.
 
 ### Alternativa: Cloudflare Email
 
