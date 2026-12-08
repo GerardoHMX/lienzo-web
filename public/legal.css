@@ -14,6 +14,10 @@ header{border-bottom:1px solid var(--line);padding:14px max(5vw,16px);display:fl
 .tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tg[data-mode=dark] .moon,.tg:not([data-mode=dark]) .sun{display:none}
 .tgs a{margin-right:4px}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}
+.lnk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .lnk{color:#9eaaff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#9eaaff}}
 @media(max-width:560px){.logo span{display:none}}
 main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 64px}
 h1{font:800 clamp(28px,5vw,40px)/1.1 Unbounded,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}

@@ -12,6 +12,7 @@ window.LW_EN = {
   "Activar modo noche": "Switch to dark mode",
   "Activar modo día": "Switch to light mode",
   "Volver a la web": "Back to the site",
+  "Compartir": "Share",
 
   /* hero */
   "Tu web, a precio de estudiante": "Your website, at a student price",
@@ -241,7 +242,7 @@ window.LW_EN = {
   /* compartir */
   "Ayúdame a correr la voz": "Help me spread the word",
   "¿Conoces a alguien que quiera lanzar su negocio, su proyecto o su web personal? Compártele esta oportunidad: tu amigo consigue su web a precio de estudiante y yo sumo un proyecto más a mi portfolio.": "Know someone who wants to launch their business, project or personal website? Share this opportunity: your friend gets a website at a student price and I add one more project to my portfolio.",
-  "Conozco a un estudiante de informática que hace webs a precio de estudiante para emprendedores y proyectos que empiezan. Tú consigues tu web y él suma un proyecto a su portfolio. Escríbele a gerardo.huizar.castro@gmail.com": "I know a computer science student who builds websites at student prices for entrepreneurs and new projects. You get your website and he adds a project to his portfolio. Email him at gerardo.huizar.castro@gmail.com",
+  "Conozco a un estudiante de informática que hace webs a precio de estudiante para emprendedores y proyectos que empiezan. Tú consigues tu web y él suma un proyecto a su portfolio. Escríbele a familiahuizarcastro@gmail.com": "I know a computer science student who builds websites at student prices for entrepreneurs and new projects. You get your website and he adds a project to his portfolio. Email him at familiahuizarcastro@gmail.com",
   "Copiar mensaje": "Copy message",
 
   /* contacto */

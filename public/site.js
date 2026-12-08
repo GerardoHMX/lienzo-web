@@ -123,12 +123,66 @@
   };
   const setTheme = th => { d.dataset.theme = th; put(TK, th); syncControls() };
 
+  /* ---------- compartir ----------
+     Usa el menú nativo del teléfono (navigator.share) si existe; si no, un menú propio.
+     Los enlaces a redes solo se abren al pulsarlos: al cargar la página no se contacta con nadie. */
+  const T = (es, en) => lang === 'en' ? en : es;
+  const siteUrl = () => { const u = new URL('./', location.href); u.search = lang === 'en' ? '?lang=en' : ''; u.hash = ''; return u.href };
+  const shareData = btn => {
+    const sel = btn.dataset.shareText, el = sel && document.querySelector(sel);
+    return {
+      title: t('Webs a precio de estudiante'),
+      text: el ? el.textContent.trim() : T('Webs modernas a precio de estudiante, hechas por un estudiante de informática.', 'Modern websites at student prices, built by a computer science student.'),
+      url: siteUrl()
+    };
+  };
+  let menu = null;
+  const closeMenu = () => { if (menu) { menu.remove(); menu = null } };
+  const copy = async (txt, btn) => {
+    try { await navigator.clipboard.writeText(txt); btn.textContent = T('¡Enlace copiado!', 'Link copied!') }
+    catch (e) { prompt(T('Copia el enlace:', 'Copy the link:'), txt) }
+  };
+  const openMenu = (btn, d) => {
+    closeMenu();
+    const e = encodeURIComponent, msg = d.text + ' ' + d.url;
+    const items = [
+      ['WhatsApp', 'https://wa.me/?text=' + e(msg)],
+      [T('Correo', 'Email'), 'mailto:?subject=' + e(d.title) + '&body=' + e(msg)]
+    ];
+    menu = document.createElement('div');
+    menu.className = 'shm'; menu.setAttribute('role', 'menu'); menu.dataset.i18nSkip = '';
+    menu.innerHTML = items.map(([n, h]) => `<a role="menuitem" href="${h}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('') +
+      `<button type="button" role="menuitem">${T('Copiar enlace', 'Copy link')}</button>`;
+    menu.querySelector('button').addEventListener('click', ev => { ev.stopPropagation(); copy(d.url, ev.currentTarget) });
+    menu.addEventListener('click', ev => { if (ev.target.closest('a')) setTimeout(closeMenu, 0) });
+    document.body.append(menu);
+    const r = btn.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
+    const left = Math.min(Math.max(8, r.right - mw), innerWidth - mw - 8);
+    const top = r.bottom + 8 + mh > innerHeight && r.top - 8 - mh > 0 ? r.top - 8 - mh : r.bottom + 8;
+    menu.style.left = left + 'px'; menu.style.top = top + 'px';
+    menu.querySelector('a').focus();
+  };
+  const share = async btn => {
+    const d = shareData(btn);
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share(d) } catch (e) { if (e.name !== 'AbortError') openMenu(btn, d) }
+    } else openMenu(btn, d);
+  };
+  const css = document.createElement('style');
+  css.textContent = '.shm{position:fixed;z-index:100;min-width:200px;display:grid;padding:6px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(10,14,60,.45)}' +
+    '.shm a,.shm button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-radius:9px;background:none;color:inherit;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}' +
+    '.shm a:hover,.shm button:hover,.shm a:focus-visible,.shm button:focus-visible{background:var(--soft);outline:none}';
+  document.head.append(css);
+
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]');
-    if (!b) return;
+    if (!b) { if (menu && !e.target.closest('.shm')) closeMenu(); return }
     if (b.dataset.act === 'theme') setTheme(isDark() ? 'light' : 'dark');
     else if (b.dataset.act === 'lang') setLang(lang === 'es' ? 'en' : 'es');
+    else if (b.dataset.act === 'share') { if (menu) closeMenu(); else share(b) }
   });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu) closeMenu() });
+  addEventListener('scroll', () => { if (menu) closeMenu() }, { passive: true });
   sysDark.addEventListener('change', syncControls);
   document.addEventListener('DOMContentLoaded', apply);
 
