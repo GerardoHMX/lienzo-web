@@ -105,7 +105,7 @@ async function sendWithResend(env, to, data, content) {
         body: JSON.stringify({
             /* Sin dominio verificado solo vale onboarding@resend.dev
                y solo hacia el correo dueño de la cuenta de Resend. */
-            from: env.RESEND_FROM || 'Lienzo Web <onboarding@resend.dev>',
+            from: env.RESEND_FROM || 'Webs a precio de estudiante <onboarding@resend.dev>',
             to: [to],
             reply_to: data.correo,
             subject: content.subject,
@@ -128,7 +128,7 @@ async function sendWithCloudflare(env, to, data, content) {
     }
 
     const raw = buildMime({
-        from: `Lienzo Web <${from}>`,
+        from: `Webs a precio de estudiante <${from}>`,
         to,
         replyTo: data.correo,
         subject: content.subject,

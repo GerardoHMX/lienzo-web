@@ -20,7 +20,7 @@ export function buildEmailContent(data) {
     const subject = `Nuevo presupuesto: ${data.nombre} — ${data.necesidad}`;
 
     const text = [
-        'Nueva solicitud de presupuesto desde Lienzo Web',
+        'Nueva solicitud de presupuesto desde la web',
         '',
         ...rows.map(([label, value]) => `${label}: ${value}`),
         '',

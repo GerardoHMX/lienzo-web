@@ -6,8 +6,15 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
 header{border-bottom:1px solid var(--line);padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font:800 18px Unbounded,Inter,sans-serif;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px}
-.logo i{width:20px;height:20px;border-radius:6px;background:var(--blue);box-shadow:5px 5px 0 #ffd23f}
+.logo{font:800 15px Unbounded,Inter,sans-serif;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px}
+.logo img{display:block;width:48px;height:40px}
+.tgs{display:flex;align-items:center;gap:8px}
+.tg{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer}
+.tg:hover{background:var(--soft)}
+.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tg[data-mode=dark] .moon,.tg:not([data-mode=dark]) .sun{display:none}
+.tgs a{margin-right:4px}
+@media(max-width:560px){.logo span{display:none}}
 main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 64px}
 h1{font:800 clamp(28px,5vw,40px)/1.1 Unbounded,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
 h2{font-size:20px;margin:36px 0 8px}
@@ -16,8 +23,8 @@ p,li{color:var(--ink)}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;padding:18px 20px;background:var(--soft);border-radius:14px}
 dt{color:var(--mute)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 a{color:var(--blue)}
-:root[data-theme=dark] a{color:#9eaaff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#9eaaff}}
+:root[data-theme=dark] a:not(.logo){color:#9eaaff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a:not(.logo){color:#9eaaff}}
 mark.todo{background:#ffd23f;color:#121429;padding:0 6px;border-radius:4px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);display:flex;gap:8px 20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}}

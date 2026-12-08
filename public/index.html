@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Páginas que se mueven</title>
+<title>Webs a precio de estudiante</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#2b44ff">
+<script src="site.js"></script>
+<script src="i18n-en.js" defer></script>
 <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -34,8 +42,13 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 nav{position:sticky;top:0;z-index:50;height:60px;display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo i{width:22px;height:22px;border-radius:6px;background:var(--blue);box-shadow:6px 6px 0 var(--sun)}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo img{display:block;width:48px;height:40px}
+.tgs{display:flex;align-items:center;gap:8px}
+.tg{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer}
+.tg:hover{background:var(--soft)}
+.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tg[data-mode=dark] .moon,.tg:not([data-mode=dark]) .sun{display:none}
 nav .lk{text-decoration:none;color:var(--mute);font-weight:600}
 nav .lk:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
@@ -53,7 +66,6 @@ nav .lk:hover{color:var(--ink)}
 .wb b{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .wb b:first-child{background:var(--coral)}.wb b:nth-child(2){background:var(--sun)}
 .fan svg{display:block;width:100%;height:calc(100% - 22px)}
-.fan span{position:absolute;left:10px;bottom:40px;font:700 14px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
 .intro p{color:var(--mute);font-size:17px;max-width:56ch}
 .demo{position:relative;height:250vh}
@@ -281,6 +293,8 @@ form{position:relative}
 footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .js .rv.in{opacity:1;transform:none}
+@media(max-width:1180px){nav .lk{display:none}}
+@media(max-width:560px){nav{gap:8px}.logo span{display:none}nav .btn{padding:0 14px;font-size:14px}}
 @media(max-width:900px){nav .lk{display:none}.hero .top,.intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
 @media(max-width:800px){.stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:14px;gap:14px}.note ul,.note p.more{display:none}.note h3{font-size:22px;margin-bottom:6px}.note .tag{margin-bottom:8px}.meter{margin-top:10px}.win{height:100%}}
 @media(max-width:600px){.inc,.steps,.two{grid-template-columns:minmax(0,1fr)}#huerto .nums span{font-size:12px}.fan a{width:44vw}}
@@ -292,12 +306,13 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 <body>
 <div class="bar" id="bar"></div>
 <nav>
-  <a class="logo" href="#top"><i></i>Lienzo Web</a>
+  <a class="logo" href="#top" aria-label="Webs a precio de estudiante"><img src="img/logo.png" alt="" width="48" height="40"><span>Webs a precio de estudiante</span></a>
   <a class="lk" href="#trato">El trato</a>
   <a class="lk" href="#tipos">Servicios</a>
   <a class="lk" href="#ejemplos">Ejemplos</a>
     <a class="lk" href="#proceso">Proceso</a>
   <a class="lk" href="#planes">Precios</a>
+  <span class="tgs"><button class="tg" type="button" data-act="lang" data-i18n-skip>EN</button><button class="tg" type="button" data-act="theme" data-i18n-skip aria-label="Activar modo noche"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span>
   <a class="btn" href="#contacto">Pide presupuesto</a>
 </nav>
 
@@ -310,7 +325,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <div class="cta"><a class="btn" href="#contacto">Quiero mi web</a><a class="btn alt" href="#trato">Cómo funciona el trato</a></div>
       </div>
     </div>
-    <div class="fan" id="fan" aria-label="Cinco ejemplos de páginas"></div>
+    <div class="fan" id="fan" aria-label="Ejemplos de webs animadas"></div>
   </div>
 </header>
 
@@ -323,7 +338,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <div><h3>Tú ganas</h3><p>Una web profesional, hecha a tu medida, a un precio que puedes pagar.</p></div>
         <div><h3>Yo gano</h3><p>Un proyecto real para mi portfolio y, si quedas contento, una carta de recomendación.</p></div>
       </div>
-      <p class="nopub"><strong>Tu web no me hace publicidad.</strong> No lleva mi nombre, logos, firmas ni enlaces a Lienzo Web: es 100 % tuya. Solo la muestro en mi propio portfolio.</p>
+      <p class="nopub"><strong>Tu web no me hace publicidad.</strong> No lleva mi nombre, logos, firmas ni enlaces a esta web: es 100 % tuya. Solo la muestro en mi propio portfolio.</p>
     </div>
     <svg class="venn rv" viewBox="0 0 380 240" role="img" aria-label="Tú y yo ganamos: tu web en el centro">
       <circle cx="140" cy="120" r="104" fill="var(--blue)" opacity=".92"/>
@@ -504,7 +519,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <div class="hd"><div><b>Rifa viaje de fin de curso</b><small>Colegio Los Pinos: Barcelona, Roma y crucero</small></div><span class="prem">1.º Bicicleta · 2.º Tableta · 3.º Lote de regalos</span></div>
         <div class="road"><svg viewBox="0 0 800 170" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
         <div class="legs"><span class="on">Autobús al aeropuerto</span><span>Vuelo a Roma</span><span>Crucero</span></div>
-        <div class="meta"><div><span>Recaudado</span><strong id="rm">0 €</strong><span id="rb">0 de 1.200 boletos</span></div><div class="gauge"><i id="rg"></i></div></div>
+        <div class="meta"><div><span>Recaudado</span><strong id="rm" data-i18n-skip>0 €</strong><span id="rb" data-i18n-skip>0 de 1.200 boletos</span></div><div class="gauge"><i id="rg"></i></div></div>
         <div class="tix"></div>
         <span class="smp">Colegio, premios y cifras de ejemplo · Boleto a 5 € · Sorteo el 14 de marzo</span>
       </div>
@@ -678,13 +693,13 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <input type="hidden" name="renderedAt" id="fr">
       <button class="btn" type="submit" id="fs">Pedir presupuesto</button>
       <p class="ok" id="ok" role="status"></p>
-      <p class="gdpr">Responsable: titular de Lienzo Web (ver <a href="aviso-legal.html">aviso legal</a>). Finalidad: responder a tu consulta y enviarte un presupuesto. No cedo tus datos a terceros. Puedes acceder a ellos, corregirlos o borrarlos escribiéndome. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+      <p class="gdpr">Responsable: titular de esta web (ver <a href="aviso-legal.html">aviso legal</a>). Finalidad: responder a tu consulta y enviarte un presupuesto. No cedo tus datos a terceros. Puedes acceder a ellos, corregirlos o borrarlos escribiéndome. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
     </form>
   </div>
 </section>
 
 <footer class="band" style="padding-block:28px">
-  <span>Lienzo Web · Webs a precio de estudiante</span>
+  <span>Webs a precio de estudiante</span>
   <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="https://github.com/GerardoHMX">GitHub</a></span>
   <span>Los negocios de los ejemplos son ficticios.</span>
 </footer>
@@ -700,7 +715,7 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 /* hero fan */
 const fanData=[['Café Altura','#ff9a5a','#7a3b1e','ej-cafe'],['Copa Futsal','#ff7a2f','#2563c9','ej-futsal'],['Pulso','#ff5a4e','#2b44ff','ej-pulso'],['Motobox','#8ec5ff','#e63b2e','ej-moto'],['Casa Lumbre','#f6efe6','#c0643a','ej-lumbre'],['Huerto Vivo','#cfeec0','#2d8a4e','ej-huerto'],['Rifa fin de curso','#9fd3ff','#ffc21a','ej-rifa'],['Estudio Aire','#f7a8b8','#3b2450','ej-aire']];
 const fan=document.getElementById('fan');
-fan.innerHTML=fanData.map((d,i)=>`<a href="#${d[3]}" data-i="${i}"><div class="wb"><b></b><b></b><b></b></div><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="${d[1]}"/><circle cx="${60+i*28}" cy="80" r="34" fill="#fff" opacity=".55"/><path d="M0 170 Q75 ${120+i*8} 150 160 T300 150 V220 H0Z" fill="${d[2]}"/><rect x="18" y="20" width="110" height="12" rx="6" fill="#fff" opacity=".9"/><rect x="18" y="40" width="70" height="8" rx="4" fill="#fff" opacity=".6"/></svg><span>${d[0]}</span></a>`).join('');
+fan.innerHTML=fanData.map((d,i)=>`<a href="#${d[3]}" data-i="${i}" aria-label="${document.querySelector('#'+d[3]+' .note h3').textContent}"><div class="wb"><b></b><b></b><b></b></div><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="${d[1]}"/><circle cx="${60+i*28}" cy="80" r="34" fill="#fff" opacity=".55"/><path d="M0 170 Q75 ${120+i*8} 150 160 T300 150 V220 H0Z" fill="${d[2]}"/><rect x="18" y="20" width="110" height="12" rx="6" fill="#fff" opacity=".9"/><rect x="18" y="40" width="70" height="8" rx="4" fill="#fff" opacity=".6"/></svg></a>`).join('');
 const fanCards=[...fan.children];
 document.querySelectorAll('.win .wb').forEach(w=>w.insertAdjacentHTML('beforeend','<span class="ej">Ejemplo ficticio</span>'));
 
@@ -736,12 +751,13 @@ const stops=[0,.33,.66,1],tg=hSvg.querySelector('#trees');
 tg.innerHTML=stops.map(t=>{const pt=route.getPointAtLength(rLen*t);return `<g transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})"><circle r="13" fill="#fff" stroke="#1f7a40" stroke-width="5"/><g class="tr" style="transform-origin:0 -14px;transform:scale(0)"><rect x="-3" y="-40" width="6" height="28" fill="#6b4a2b"/><circle cx="0" cy="-52" r="22" fill="#2d8a4e"/><circle cx="-10" cy="-60" r="11" fill="#45a862"/></g></g>`}).join('');
 const trees=[...tg.querySelectorAll('.tr')];
 const n1=document.getElementById('n1'),n2=document.getElementById('n2'),n3=document.getElementById('n3');
-const fmt=new Intl.NumberFormat('es-ES');
+const T=LW.T;let fmt,money;
+const setFmt=()=>{const loc=LW.lang()==='en'?'en-GB':'es-ES';fmt=new Intl.NumberFormat(loc);money=new Intl.NumberFormat(loc,{style:'currency',currency:'EUR',maximumFractionDigits:0})};setFmt();
 
 /* scene 5 */
 const word=document.querySelector('#aire .word');
-word.innerHTML=[...'RESPIRA'].map(c=>`<span>${c}</span>`).join('');
-const letters=[...word.children],reveal=document.querySelector('#aire .reveal'),aOv=document.querySelector('#aire .ov'),asun=document.getElementById('asun');
+const buildWord=()=>{word.innerHTML=[...T('RESPIRA','BREATHE')].map(c=>`<span>${c}</span>`).join('');letters=[...word.children]};let letters;buildWord();
+const reveal=document.querySelector('#aire .reveal'),aOv=document.querySelector('#aire .ov'),asun=document.getElementById('asun');
 
 /* futsal */
 const fsv=document.querySelector('#futsal svg'),court=document.querySelector('#futsal .court');
@@ -789,7 +805,6 @@ const tix=document.querySelector('#rifa .tix');
 tix.innerHTML=Array.from({length:30},(_,i)=>`<span>${String(i*40+13).padStart(4,'0')}</span>`).join('');
 const tCells=[...tix.children],tOrder=tCells.map((_,i)=>i).sort(()=>rnd()-.5);
 const rm=document.getElementById('rm'),rb=document.getElementById('rb'),rg=document.getElementById('rg');
-const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 let rSold=-1,rStage=-1;
 
 const scenes={
@@ -798,7 +813,7 @@ const scenes={
     if(st===0){vBus.setAttribute('transform',`translate(${lerp(100,560,t).toFixed(1)} ${(Math.sin(p*80)).toFixed(2)})`);bwr.forEach(w=>w.setAttribute('transform',`rotate(${(p*1800).toFixed(0)})`))}
     else if(st===1){vPlane.setAttribute('transform',`translate(${lerp(80,640,t).toFixed(1)} ${(112-Math.sin(t*Math.PI)*70).toFixed(1)}) rotate(${(Math.cos(t*Math.PI)*-12).toFixed(1)})`)}
     else{vShip.setAttribute('transform',`translate(${lerp(30,470,t).toFixed(1)} ${(118+Math.sin(p*60)*1.5).toFixed(2)})`)}
-    rm.textContent=money.format(sold*5);rb.textContent=`${fmt.format(sold)} de 1.200 boletos`;rg.style.width=(q*92).toFixed(1)+'%';
+    rm.textContent=money.format(sold*5);rb.textContent=T(`${fmt.format(sold)} de 1.200 boletos`,`${fmt.format(sold)} of ${fmt.format(1200)} tickets`);rg.style.width=(q*92).toFixed(1)+'%';
     const n=Math.round(f*30);if(n!==rSold){rSold=n;tOrder.forEach((c,i)=>tCells[c].classList.toggle('v',i<n))}},
   futsal(p){court.style.transform=`rotateX(${lerp(55,18,clamp(p/.35)).toFixed(1)}deg)`;
     let i=1;while(i<K.length-1&&K[i][0]<p)i++;const a=K[i-1],b=K[i],t=clamp((p-a[0])/Math.max(.001,b[0]-a[0]));
@@ -843,7 +858,7 @@ const tick=()=>{queued=false;const vh=innerHeight,top=60;
     const x=w/2-cw/2+off*spread,y=Math.abs(off)*18-hp2*(40+(2-Math.abs(off))*26),r=off*(6-hp2*5);
     c.style.transform=`translate(${(x-c.offsetLeft).toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)`;c.style.zIndex=10-Math.abs(Math.round(off))});
   for(const o of demos){const r=o.d.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
-    const p=clamp((top-r.top)/Math.max(1,r.height-o.st.offsetHeight));o.m.style.width=(p*100).toFixed(1)+'%';o.fn(p)}
+    const p=clamp((top-r.top)/Math.max(1,r.height-o.st.offsetHeight));o.p=p;o.m.style.width=(p*100).toFixed(1)+'%';o.fn(p)}
   const sr=stepsEl.getBoundingClientRect();ln.style.transform=`scaleX(${clamp((vh*.85-sr.top)/(sr.height+vh*.3)).toFixed(3)})`;};
 const req=()=>{if(!queued){queued=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',req,{passive:true});
@@ -886,27 +901,29 @@ if(document.getElementById('contacto').hidden){
 /* compartir */
 const copyBtn=document.getElementById('copyBtn'),copyOk=document.getElementById('copyOk');
 copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shareTxt').textContent;
-  try{await navigator.clipboard.writeText(t);copyOk.textContent='Mensaje copiado. ¡Gracias por compartir!'}
-  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('shareTxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copyOk.textContent='Texto seleccionado: cópialo con Ctrl+C o mantén pulsado en el teléfono.'}});
+  try{await navigator.clipboard.writeText(t);copyOk.textContent=T('Mensaje copiado. ¡Gracias por compartir!','Message copied. Thanks for sharing!')}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('shareTxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copyOk.textContent=T('Texto seleccionado: cópialo con Ctrl+C o mantén pulsado en el teléfono.','Text selected: copy it with Ctrl+C, or long-press on your phone.')}});
 /* form: envía a /api/contacto (worker de Cloudflare); si no responde, ofrece el correo */
 const ENDPOINT='/api/contacto',MAIL='gerardo.huizar.castro@gmail.com';
 const f=document.getElementById('f'),ok=document.getElementById('ok'),fs=document.getElementById('fs'),fr=document.getElementById('fr');
 const $v=id=>document.getElementById(id).value.trim();
 fr.value=Date.now();
-const say=(msg,link)=>{ok.textContent=msg;if(link){const a=document.createElement('a');a.href=link;a.textContent='Enviar por correo';ok.append(' ',a)}ok.classList.add('on')};
+const say=(msg,link)=>{ok.textContent=msg;if(link){const a=document.createElement('a');a.href=link;a.textContent=T('Enviar por correo','Send by email');ok.append(' ',a)}ok.classList.add('on')};
 f.addEventListener('submit',async e=>{e.preventDefault();const name=$v('fn'),mail=$v('fe');
-  if(!name||!/^\S+@\S+\.\S+$/.test(mail)){say('Necesito tu nombre y un correo válido para poder contestarte.');(name?f.querySelector('#fe'):f.querySelector('#fn')).focus();return}
-  if(!document.getElementById('fc').checked){say('Marca la casilla de privacidad para poder enviar tu consulta.');document.getElementById('fc').focus();return}
-  fs.disabled=true;fs.textContent='Enviando…';
+  if(!name||!/^\S+@\S+\.\S+$/.test(mail)){say(T('Necesito tu nombre y un correo válido para poder contestarte.','I need your name and a valid email address so I can reply.'));(name?f.querySelector('#fe'):f.querySelector('#fn')).focus();return}
+  if(!document.getElementById('fc').checked){say(T('Marca la casilla de privacidad para poder enviar tu consulta.','Please tick the privacy box so you can send your enquiry.'));document.getElementById('fc').focus();return}
+  fs.disabled=true;fs.textContent=T('Enviando…','Sending…');
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
   try{const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(f),signal:ctl.signal});
     const j=await r.json().catch(()=>({}));
-    if(r.ok&&j.ok){f.reset();fr.value=Date.now();say(`¡Gracias, ${name}! Tu mensaje ya me ha llegado. Te contestaré a ${mail} lo antes posible.`)}
-    else if(r.status===422){say('Revisa los datos del formulario: hay algún campo incompleto o no válido.')}
+    if(r.ok&&j.ok){f.reset();fr.value=Date.now();say(T(`¡Gracias, ${name}! Tu mensaje ya me ha llegado. Te contestaré a ${mail} lo antes posible.`,`Thanks, ${name}! Your message has arrived. I'll reply to ${mail} as soon as I can.`))}
+    else if(r.status===422){say(T('Revisa los datos del formulario: hay algún campo incompleto o no válido.','Please check the form: a field is missing or not valid.'))}
     else throw new Error('envío '+r.status)}
   catch(err){const body=`Nombre: ${name}\nCorreo: ${mail}\nNecesito: ${$v('ft')}\nForma de pago: ${$v('fp')}\nAnimaciones: ${$v('fx')}\nWeb actual: ${$v('fw')||'No tengo'}\n\n${$v('fm')}`;
-    say('No he podido enviarlo desde aquí. Puedes mandármelo desde tu correo con un clic:',`mailto:${MAIL}?subject=${encodeURIComponent('Presupuesto web: '+$v('ft'))}&body=${encodeURIComponent(body)}`)}
-  finally{clearTimeout(timer);fs.disabled=false;fs.textContent='Pedir presupuesto'}});
+    say(T('No he podido enviarlo desde aquí. Puedes mandármelo desde tu correo con un clic:','I couldn\'t send it from here. You can send it from your own email in one click:'),`mailto:${MAIL}?subject=${encodeURIComponent('Presupuesto web: '+$v('ft'))}&body=${encodeURIComponent(body)}`)}
+  finally{clearTimeout(timer);fs.disabled=false;fs.textContent=T('Pedir presupuesto','Request a quote')}});
+/* idioma: refrescar textos generados por código */
+LW.onLang(()=>{setFmt();buildWord();copyOk.textContent='';ok.textContent='';ok.classList.remove('on');demos.forEach(o=>o.fn(o.p||0));req()});
 }
 </script>
 </body>
