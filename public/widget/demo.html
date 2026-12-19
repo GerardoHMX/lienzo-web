@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demostración del widget</title>
+<style>
+body{margin:0;padding:32px max(5vw,16px);font:16px/1.5 system-ui,sans-serif;background:#fff;color:#121429}
+body.dark{background:#101223;color:#fff}
+body.color{background:#ffd23f linear-gradient(120deg,#ff9d8a,#ffd23f,#8fd3ff,#a8e08f) fixed}
+form{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+label{display:grid;gap:4px;font-weight:600}
+select,button{font:inherit;min-height:44px;padding:0 12px}
+button{align-self:end}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>Demostración del widget</h1>
+<p>Elige las opciones, pulsa Probar y copia la etiqueta en tu sitio.</p>
+<form>
+<label>Diseño<select name="theme"><option value="glass">Cristal</option><option value="white">Blanco</option><option value="black">Negro</option></select></label>
+<label>Idioma<select name="lang"><option value="auto">Automático</option><option value="es">Español</option><option value="en">Inglés</option></select></label>
+<label>Posición<select name="position"><option value="bottom-right">Derecha</option><option value="bottom-left">Izquierda</option></select></label>
+<label>Fondo de prueba<select name="fondo"><option value="color">Color</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+<button>Probar</button>
+</form>
+<pre id="tag"></pre>
+<h2>Eventos</h2>
+<pre id="log" aria-live="polite">Esperando 5 segundos…</pre>
+<script>
+const q = new URLSearchParams(location.search);
+for (const s of document.querySelectorAll('select')) {
+  if ([...s.options].some(o => o.value === q.get(s.name))) s.value = q.get(s.name);
+}
+const f = document.forms[0].elements;
+document.body.className = f.fondo.value;
+document.addEventListener('lienzo-widget', e => {
+  document.getElementById('log').textContent += '\n' + JSON.stringify(e.detail);
+});
+const s = document.createElement('script');
+s.src = new URL('v1.js', location.href);
+let tag = `<script src="${s.src}" data-theme="${f.theme.value}"`;
+s.dataset.theme = f.theme.value;
+for (const [name, base] of [['lang', 'auto'], ['position', 'bottom-right']]) {
+  if (f[name].value !== base) { s.dataset[name] = f[name].value; tag += ` data-${name}="${f[name].value}"`; }
+}
+document.getElementById('tag').textContent = tag + ' defer></' + 'script>';
+document.body.append(s);
+</script>
+</body>
+</html>

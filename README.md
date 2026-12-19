@@ -6,6 +6,8 @@ Landing de Webs a precio de estudiante: página estática en `public/` y un work
 
 ```
 public/index.html            La web (HTML, CSS y JS en un solo archivo)
+public/widget/v1.js          Widget promocional para los demás sitios
+public/widget/demo.html      Página para probarlo y generar su etiqueta
 worker/index.js              Solo atiende /api/*; el resto lo sirve Cloudflare desde public/
 worker/contacto/handler.js   Recibe, valida y envía (Resend o Cloudflare Email)
 worker/contacto/validate.js  Validación y opciones permitidas (deben coincidir con el formulario)
@@ -29,6 +31,18 @@ npm test
 2. `npm run dev` y abre http://localhost:8787
 
 Sin `RESEND_API_KEY` el formulario responde 503 y la web ofrece al visitante enviarlo desde su propio correo.
+
+## Widget promocional
+
+Se instala con una etiqueta y cada sitio elige su diseño con `data-theme`: `glass` (cristal), `white` o `black`.
+
+```html
+<script src="https://gerardohmx.github.io/lienzo-web/widget/v1.js" data-theme="glass" defer></script>
+```
+
+Aparece a los 5 segundos en cada carga y dura 15. El resto de opciones (idioma, posición, tiempos) está al principio de `v1.js`. No se muestra en apps instaladas.
+
+Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardohmx.github.io` en `script-src`, `img-src` y `font-src`.
 
 ## Páginas legales
 
