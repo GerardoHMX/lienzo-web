@@ -237,6 +237,7 @@ nav .lk:hover{color:var(--ink)}
 .venn{width:100%;max-width:460px;justify-self:center;height:auto}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:32px}
 .prices div{background:var(--bg);padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.prices div:last-child{grid-column:1/-1}
 .prices span{font-weight:600}
 .prices b{font:800 18px Unbounded,sans-serif;white-space:nowrap;color:var(--blue)}
 .care{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1.5px solid var(--line);background:var(--bg);border-radius:22px;padding:22px 24px}
@@ -244,6 +245,17 @@ nav .lk:hover{color:var(--ink)}
 .care .badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);margin-bottom:10px}
 .care h3{font-size:22px;font-weight:800;margin-bottom:6px}
 .care p{color:var(--mute)}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:60px;padding:14px 4px;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:600 24px/1 Unbounded,sans-serif;color:light-dark(var(--blue),#9eaaff)}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.faq p{max-width:70ch;padding:0 4px 20px;color:var(--mute)}
+.faq p+p{margin-top:-8px}
+.faq ul{max-width:70ch;margin:-8px 0 12px;padding:0 4px 0 24px;display:grid;gap:8px;color:var(--mute)}
+.faq strong{color:var(--ink)}
 .fine{margin-top:16px;color:var(--mute);font-size:14px}
 .share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .msg{background:var(--soft);border-radius:20px;padding:22px 24px;display:grid;gap:14px;justify-items:start}
@@ -599,7 +611,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
     <h2 class="rv">Así trabajamos, sin complicarte la vida</h2>
     <div class="steps" id="steps"><i class="ln"></i>
       <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></em><h3>Hablamos</h3><p>Un café o una videollamada: me cuentas tu idea, a quién va dirigida y qué quieres conseguir.</p></div>
-      <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></em><h3>Diseño</h3><p>Te muestro dos opciones, eliges una y la vamos ajustando juntos hasta que te encante.</p></div>
+      <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></em><h3>Diseño</h3><p>Te muestro dos opciones, eliges una y la ajustamos juntos, con dos rondas de cambios incluidas.</p></div>
       <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4"/><path d="M16 8l5 4-5 4"/><path d="M13 5l-2 14"/></svg></em><h3>Construyo</h3><p>Programo tu web, meto tus textos y fotos y la pruebo en todas las pantallas.</p></div>
       <div class="rv"><em><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 6 5 11l-5 3-5-3c-1-5 1-9 5-11z"/><circle cx="12" cy="10" r="2"/><path d="M8 17l-2 4M16 17l2 4"/></svg></em><h3>Lanzamos</h3><p>La publico y te enseño a cambiar lo básico por tu cuenta. Y si me necesitas, aquí sigo.</p></div>
     </div>
@@ -647,16 +659,25 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <div><span>Tienda online</span><b>desde 600 €</b></div>
       <div><span>Sistema a medida</span><b>desde 800 €</b></div>
       <div><span>Cambios y secciones nuevas</span><b>desde 50 €</b></div>
-      <div><span>Dominio y alojamiento*</span><b>aprox. 60–120 € al año</b></div>
+      <div><span>Dominio propio (opcional)*</span><b>10–20 € al año</b></div>
+      <div><span>Alojamiento*</span><b>gratis en webs sencillas</b></div>
     </div>
     <div class="plans">
       <article class="plan hl rv">
         <span class="badge">Un solo pago</span>
         <h3>Pago único</h3>
         <p class="pitch">Sabes lo que quieres y prefieres pagar una sola vez.</p>
-        <ul><li>Definimos lo que necesitas y te doy un precio cerrado</li><li>Pagas el 30 % al empezar y el resto al recibir la web</li><li>Al completar el pago te entrego todo el código</li><li>La web es 100 % tuya y ahí termina mi compromiso</li></ul>
+        <ul><li>Definimos lo que necesitas y te doy un precio cerrado</li><li>Pagas el 30 % al empezar y el resto al recibir la web</li><li>Al completar el pago te entrego todo el código</li><li>La web es 100 % tuya, con 3 meses de garantía</li></ul>
         <p class="ideal"><strong>Ideal si</strong> tienes la idea clara y quieres ser dueño de tu web desde el principio.</p>
         <a class="btn" href="#contacto" data-plan="Pago único">Quiero esta opción</a>
+      </article>
+      <article class="plan rv" id="plazos">
+        <span class="badge">Pago a plazos</span>
+        <h3>A tu ritmo</h3>
+        <p class="pitch">¿No puedes pagarlo todo ahora? Que el dinero no frene tu idea.</p>
+        <ul><li>Tú propones los plazos, con un máximo de 6 meses</li><li>Sin intereses: pagas lo mismo, pero poco a poco</li><li>Usas tu web mientras la vas pagando</li><li>El código es mío hasta el último pago; después, 100 % tuyo</li></ul>
+        <p class="ideal"><strong>Ideal si</strong> estás empezando y vas justo de dinero. Tú consigues tu web y yo, con suerte, gano un amigo.</p>
+        <a class="btn alt" href="#contacto" data-plan="Pago a plazos">Quiero esta opción</a>
       </article>
       <article class="plan rv">
         <span class="badge">Para ayer</span>
@@ -666,12 +687,50 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <p class="ideal"><strong>Ideal si</strong> tienes un lanzamiento, un evento o una entrega a la vuelta de la esquina.</p>
         <a class="btn alt" href="#contacto" data-plan="Trabajo urgente">Quiero esta opción</a>
       </article>
+      <article class="plan rv" id="gratis">
+        <span class="badge">Proyectos especiales</span>
+        <h3>Gratis</h3>
+        <p class="pitch">¿Tu proyecto ayuda a otros o quieres que forme parte de él? Cuéntame tu idea.</p>
+        <ul><li>Para asociaciones y proyectos benéficos</li><li>O si me invitas a formar parte de tu emprendimiento</li><li>Hablamos y acordamos por escrito qué aporta cada uno</li><li>Elijo unos pocos proyectos, según el tiempo que tenga</li></ul>
+        <p class="ideal"><strong>Ideal si</strong> tienes una buena causa o buscas a alguien que se sume a tu proyecto con la parte web. El dominio y el alojamiento de pago, si hacen falta, van aparte.</p>
+        <a class="btn alt" href="#contacto" data-plan="Colaboración gratuita">Cuéntame tu proyecto</a>
+      </article>
     </div>
-    <div class="care rv">
+    <div class="care rv" id="mantenimiento">
       <div><span class="badge">Después de entregarla</span><h3>Mantenimiento, desde 50 € al mes</h3><p>Me encargo de que tu web siga funcionando: gestión del dominio y el alojamiento, copias de seguridad, actualizaciones y un cambio pequeño al mes. Sin permanencia: lo dejas cuando quieras.</p></div>
       <a class="btn" href="#contacto" data-plan="Mantenimiento mensual">Me interesa</a>
     </div>
     <p class="fine rv">Precios orientativos para proyectos sencillos; cada proyecto se presupuesta antes de empezar. *El dominio y el alojamiento los pagas aparte, directamente a su proveedor; el importe es una referencia y depende del proveedor que elijas.</p>
+  </div>
+</section>
+
+<section class="band" id="preguntas">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>Preguntas frecuentes</h2>
+      <p>Lo que conviene saber antes de empezar.</p>
+    </div>
+    <div class="faq rv">
+      <details><summary>¿Cómo sabes qué necesita mi web?</summary><p>Casi todas las webs comparten una estructura básica: una portada que deja claro qué ofreces, una sección con tus servicios o productos, algo sobre ti, una forma de contacto y los textos legales. Partimos de esa base y hablamos de tu idea, a quién va dirigida y qué quieres conseguir. Con eso te recomiendo qué añadir, como una galería, reservas o una tienda, sin venderte cosas que no vas a usar.</p></details>
+      <details><summary>¿Cuántas propuestas de diseño me presentas?</summary><p>Te presento dos opciones de diseño como punto de partida. Eliges la que más te guste y sobre ella hacemos hasta dos rondas de ajustes, incluidas en el precio. Si necesitas más, te digo antes cuánto costaría. Hablamos del diseño general de la web: la distribución, los colores, las letras y el estilo. Cambiar textos o imágenes es otra cosa y no cuenta como una propuesta nueva.</p></details>
+      <details><summary>¿Cuánto tardas en tener lista mi web?</summary><p>Cada web pasa por cuatro etapas: el diseño, el contenido (textos e imágenes), el desarrollo de las funciones y un periodo de pruebas antes de publicarla. El tiempo total depende sobre todo de lo definida que tengas la idea y de lo pronto que me pases la información. Con todo claro desde el principio, se avanza mucho más rápido. En el presupuesto te indico un plazo estimado para tu proyecto.</p></details>
+      <details><summary>¿Qué tengo que darte para empezar?</summary><p>Tu idea, tus textos, tus fotos y tu logo, si ya los tienes. Si te falta algo, no pasa nada: puedo proponerte textos, imágenes o un logo. Ten en cuenta que eso alarga el plazo y puede aumentar el precio; si es así, te lo digo antes de empezar para que decidas.</p></details>
+      <details><summary>¿Cuánto me va a costar y qué incluye el precio?</summary><p>En <a href="#planes">Precios</a> tienes desde cuánto cuesta cada tipo de web. Antes de empezar te doy un presupuesto cerrado y sin compromiso, y no se suma IVA.</p></details>
+      <details><summary>¿Cómo y cuándo se paga?</summary><p>Con pago único, el 30 % al empezar y el resto al recibir la web. Si es un trabajo urgente, el 50 % al empezar y el resto al entregar. Puedes pagar en efectivo, por transferencia o por Bizum.</p><p>¿No puedes pagarlo todo de una vez? Mira la opción <a href="#plazos">A tu ritmo</a>.</p></details>
+      <details><summary>¿Cómo funciona pagar a tu ritmo y qué pasa si dejo de pagar?</summary><p>Es una opción para quien no puede pagarlo todo de una vez. Funciona así:</p><ul><li><strong>Primer pago:</strong> haces uno al empezar, aunque sea pequeño.</li><li><strong>Plazos:</strong> tú propones cuánto y cuándo pagas el resto, con un máximo de 6 meses. Lo dejamos por escrito en el presupuesto.</li><li><strong>Alojamiento:</strong> tu web está en mi cuenta hasta el último pago. Después te paso la web y todo el código.</li><li><strong>Si dejas de pagar:</strong> cuando pasan 30 días sin recibir un pago acordado, retiro la web. Te aviso antes de hacerlo.</li></ul><p>Si ves que te vas a retrasar, dímelo cuanto antes y buscamos una solución.</p></details>
+      <details><summary>¿Tengo que pagar un dominio?</summary><p>El dominio es tu dirección en internet, como tunegocio.es. Se paga cada año, directamente al proveedor, y un .es o un .com suele costar entre 10 y 20 € al año. Queda a tu nombre, y yo te ayudo a elegirlo y a configurarlo.</p></details>
+      <details><summary>¿Puedo publicar mi web sin comprar un dominio?</summary><p>Sí. La publico con una dirección gratuita del proveedor de alojamiento, del tipo tunegocio.proveedor.com. Funciona igual y es buena opción para empezar o probar una idea. Un dominio propio da más confianza y es más fácil de recordar; puedes añadirlo más adelante sin rehacer la web.</p></details>
+      <details><summary>¿Y el alojamiento, cuánto cuesta?</summary><p>Muchas veces, nada. El alojamiento es el servicio que mantiene tu web en línea, y una página de presentación, un portfolio, un CV o un catálogo sencillo suelen funcionar con un plan gratuito: solo pagarías el dominio, si quieres uno propio. Una tienda online, un sistema de reservas o una web a medida pueden necesitar un alojamiento de pago. En esos casos, dominio y alojamiento juntos suelen costar entre 60 y 120 € al año, es decir, de 5 a 10 € al mes. Lo pagas directamente al proveedor, y antes de empezar te digo qué necesita tu web.</p></details>
+      <details><summary>¿La web será mía?</summary><p>Sí, 100 % tuya. Al completar el pago te entrego todo el código, y no lleva mi nombre, firmas ni enlaces. Solo la muestro en mi propio portfolio.</p></details>
+      <details><summary>¿Podré cambiar cosas yo después?</summary><p>Sí, y te enseño a hacerlo. Según lo que vayas a cambiar y lo cómodo que te sientas, preparo tu web con una de estas opciones:</p><ul><li><strong>Google Sheets:</strong> cambias precios, productos u horarios en una hoja de cálculo y la web se actualiza con esos datos. Es la más sencilla.</li><li><strong>Panel privado (headless CMS):</strong> cambias textos, fotos y secciones desde una página con usuario y contraseña, sin tocar el código ni estropear el diseño.</li><li><strong>Firebase:</strong> una base de datos de Google para información que cambia al momento, como reservas, pedidos o existencias.</li><li><strong>Archivo JSON:</strong> un archivo de texto ordenado con tus datos, que editas y vuelves a subir. Va bien si cambias poco y no te asusta lo técnico.</li></ul><p>Son opcionales: te recomiendo la que mejor encaje y la incluyo en el presupuesto.</p><p>¿Prefieres que me encargue yo? Con el <a href="#mantenimiento">mantenimiento, desde 50 € al mes</a>, tienes un cambio pequeño al mes, copias de seguridad y actualizaciones, sin permanencia. Para cambios más grandes o secciones nuevas, te preparo un presupuesto aparte.</p></details>
+      <details><summary>¿Qué pasa si algo falla después de la entrega?</summary><p>Durante los 3 primeros meses corrijo gratis cualquier error de la web: un botón que no funciona, un formulario que no envía o algo que se ve mal en el teléfono. Además, tienes 15 días para pedirme retoques pequeños de textos o fotos. No incluye funciones nuevas ni fallos causados por cambios de otras personas o por el proveedor de alojamiento. Si quieres que siga pendiente de tu web, tienes el <a href="#mantenimiento">mantenimiento, desde 50 € al mes</a>.</p></details>
+      <details><summary>¿Se verá bien en el teléfono y saldrá en Google?</summary><p>La adapto a teléfonos, tabletas y computadoras, y la preparo para que Google la entienda y cargue rápido. Lo que nadie puede garantizarte es una posición concreta en los resultados.</p></details>
+      <details><summary>¿Qué tecnologías usas?</summary><p>Las mismas que usan los profesionales, y elijo las que necesita cada proyecto:</p><ul><li><strong>HTML y CSS:</strong> la estructura y el diseño de la web.</li><li><strong>Tailwind CSS:</strong> para crear diseños a medida más rápido y con un estilo coherente.</li><li><strong>JavaScript y TypeScript:</strong> para las animaciones, los formularios y las funciones. TypeScript ayuda a detectar errores antes de publicar.</li></ul><p>No necesitas saber nada de esto para tener tu web. Y como son tecnologías muy extendidas, cualquier otro desarrollador podría continuarla si algún día lo necesitas.</p></details>
+      <details><summary>Ya tengo una web, ¿puedes mejorarla?</summary><p>Sí, pero haciéndote una nueva: no corrijo ni modifico el código que hizo otra persona. Aprovecho tus textos, tus fotos y lo que ya te funciona, y construyo desde cero una web moderna, rápida y adaptada a teléfonos. Así sé que todo funciona bien y puedo darte garantía. Los cambios y las secciones nuevas los hago solo en webs que he creado yo. Mira un ejemplo en <a href="#renovar">Renovar tu web</a>.</p></details>
+      <details><summary>¿Por qué cobras tan poco? ¿Es de fiar?</summary><p>Soy estudiante de informática y quiero construir un portfolio con proyectos reales. Tú pagas menos y yo gano experiencia. El precio y las condiciones quedan por escrito en el presupuesto antes de empezar.</p></details>
+      <details><summary>¿Cómo compaginas estudiar y emprender?</summary><p>Con organización y con apoyo. Tengo formación y experiencia en desarrollo web, y cuento con el respaldo del negocio familiar, dedicado al desarrollo de software. Tampoco parto de cero: uso herramientas y componentes ya probados, y así dedico el tiempo a lo que hace única tu web. Tú hablas siempre conmigo, y el plazo que acordamos ya tiene en cuenta mis estudios.</p></details>
+      <details><summary>¿Y si no me convence o quiero cancelar?</summary><p>Tienes 24 horas desde que aceptas el presupuesto para cancelar, y te devuelvo el anticipo completo. Pasado ese plazo, el anticipo no se devuelve, porque cubre el trabajo ya empezado y el tiempo reservado para tu proyecto, pero no tienes que pagar el resto.</p></details>
+    </div>
   </div>
 </section>
 
@@ -705,7 +764,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       </div>
       <label for="ft">¿Qué necesitas?<select id="ft" name="necesidad"><optgroup label="Una web nueva"><option>Página de presentación</option><option>Web de empresa</option><option>Tienda online</option><option>Reservas y citas</option><option>Catálogo o menú digital</option><option>Portfolio</option><option>Web personal o CV</option><option>Eventos e inscripciones</option><option>Sistema a medida</option></optgroup><optgroup label="Ya tengo web"><option>Renovar mi web actual</option><option>Cambios o secciones nuevas en una web que me hiciste tú</option></optgroup><option>Aún no lo sé, necesito consejo</option></select></label>
       <div class="two">
-        <label for="fp">¿Cómo prefieres pagar?<select id="fp" name="pago"><option>Pago único</option><option>Trabajo urgente</option><option>Mantenimiento mensual</option><option>Aún no lo sé</option></select></label>
+        <label for="fp">¿Cómo prefieres pagar?<select id="fp" name="pago"><option>Pago único</option><option>Pago a plazos</option><option>Trabajo urgente</option><option>Mantenimiento mensual</option><option>Colaboración gratuita</option><option>Aún no lo sé</option></select></label>
         <label for="fx">¿Con animaciones?<select id="fx" name="animaciones"><option>Sin animaciones, algo sencillo</option><option>Sí, me gustaron los ejemplos</option><option>Aún no lo sé, necesito consejo</option></select></label>
       </div>
       <label for="fw">Tu web actual, si tienes<input id="fw" name="web_actual" type="url" maxlength="200" inputmode="url" placeholder="https://"></label>
@@ -930,6 +989,7 @@ copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shar
 /* form: envía a /api/contacto (worker de Cloudflare); si no responde, ofrece el correo */
 const ENDPOINT='/api/contacto',MAIL='familiahuizarcastro@gmail.com';
 setMailto();
+document.addEventListener('DOMContentLoaded',setMailto); // el inglés (i18n-en.js) se carga después de este script
 const f=document.getElementById('f'),ok=document.getElementById('ok'),fs=document.getElementById('fs'),fr=document.getElementById('fr');
 const $v=id=>document.getElementById(id).value.trim();
 fr.value=Date.now();

@@ -34,8 +34,10 @@ export const OPTIONS = {
     ],
     pago: [
         'Pago único',
+        'Pago a plazos',
         'Trabajo urgente',
         'Mantenimiento mensual',
+        'Colaboración gratuita',
         'Aún no lo sé',
     ],
     animaciones: [
