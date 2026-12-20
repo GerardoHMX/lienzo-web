@@ -69,7 +69,7 @@
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{--bg:rgba(255,255,255,.95)}.glass.dark{--bg:rgba(22,25,48,.95)}}
 .top{display:flex;gap:14px;align-items:center;padding-right:34px}
 .logo{flex:none;width:68px;height:68px;border-radius:16px;display:grid;place-items:center;background:var(--tile)}
-.logo img{display:block;width:60px;height:50px}
+.logo img{display:block;width:46px;height:58px}
 p{margin:0}
 .title{font:600 15px/1.3 "Lienzo Unbounded",Inter,system-ui,sans-serif}
 .body{margin:12px 0 14px;color:var(--mute)}
@@ -183,7 +183,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
     const img = el('img');
     img.alt = '';
     img.addEventListener('error', () => logo.remove());
-    img.src = new URL('../img/logo.png', script.src);
+    img.src = new URL('../img/logo.svg', script.src);
     logo.append(img);
     const top = el('div', 'top');
     top.append(logo, el('p', 'title', text.title));

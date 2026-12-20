@@ -2,7 +2,7 @@
    (espacios normalizados). Si cambias un texto en español, cambia también su clave aquí. */
 window.LW_EN = {
   /* marca, navegación y controles */
-  "Webs a precio de estudiante": "Websites at student prices",
+  "Tu web a precio de estudiante": "Your website at a student price",
   "El trato": "The deal",
   "Servicios": "Services",
   "Ejemplos": "Examples",
@@ -294,7 +294,7 @@ window.LW_EN = {
   "Nombre comercial": "Trade name",
 
   /* aviso legal */
-  "Aviso legal · Webs a precio de estudiante": "Legal notice · Websites at student prices",
+  "Aviso legal · Tu web a precio de estudiante": "Legal notice · Your website at a student price",
   "Titular de la web": "Website owner",
   "En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de esta web:": "In accordance with Spanish Law 34/2002 on information society services and electronic commerce (LSSI-CE), these are the details of the owner of this website:",
   "Titular": "Owner",
@@ -316,7 +316,7 @@ window.LW_EN = {
   "Este aviso legal se rige por la legislación española.": "This legal notice is governed by Spanish law.",
 
   /* privacidad */
-  "Política de privacidad · Webs a precio de estudiante": "Privacy policy · Websites at student prices",
+  "Política de privacidad · Tu web a precio de estudiante": "Privacy policy · Your website at a student price",
   "Política de privacidad": "Privacy policy",
   "Aquí te explico qué hago con los datos que me envías a través del formulario de contacto, conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).": "Here I explain what I do with the data you send me through the contact form, in accordance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).",
   "Responsable del tratamiento": "Data controller",
@@ -342,7 +342,7 @@ window.LW_EN = {
   "Si tienes menos de 14 años, necesitas el permiso de tus padres o tutores para enviarme tus datos.": "If you are under 14, you need permission from your parents or guardians to send me your data.",
 
   /* cookies */
-  "Política de cookies · Webs a precio de estudiante": "Cookie policy · Websites at student prices",
+  "Política de cookies · Tu web a precio de estudiante": "Cookie policy · Your website at a student price",
   "Política de cookies": "Cookie policy",
   "Esta web no usa cookies de seguimiento": "This website doesn't use tracking cookies",
   "Esta web no instala cookies propias ni de terceros para analizar tu navegación, mostrarte publicidad o crear perfiles. Por eso no verás ningún aviso para aceptar cookies.": "This website doesn't set its own or third-party cookies to analyse your browsing, show you ads or build profiles. That's why you won't see any cookie consent banner.",

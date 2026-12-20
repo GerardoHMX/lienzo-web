@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webs a precio de estudiante</title>
+<title>Tu web a precio de estudiante</title>
+<meta name="description" content="Soy estudiante de informática y creo webs modernas a precios muy económicos para emprendedores, estudiantes y proyectos que empiezan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tu web a precio de estudiante">
+<meta property="og:title" content="Tu web a precio de estudiante">
+<meta property="og:description" content="Soy estudiante de informática y creo webs modernas a precios muy económicos para emprendedores, estudiantes y proyectos que empiezan.">
+<meta property="og:url" content="https://gerardohmx.github.io/lienzo-web/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://gerardohmx.github.io/lienzo-web/img/compartir.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tu web a precio de estudiante: la mascota, un estudiante con un portátil">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -43,7 +57,7 @@ a{color:inherit}
 .bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 nav{position:sticky;top:0;z-index:50;height:60px;display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo img{display:block;width:48px;height:40px}
+.logo img{display:block;width:35px;height:44px}
 .tgs{display:flex;align-items:center;gap:8px}
 .tg{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer}
 .tg:hover{background:var(--soft)}
@@ -59,10 +73,14 @@ nav .lk:hover{color:var(--ink)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .hero{padding-bottom:0}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero{--gap:clamp(28px,4vw,48px)}
+.hero .top{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(0,1fr);gap:32px;align-items:end}
+.mascota{display:block;width:172px;height:270px;margin-bottom:calc(-1*var(--gap))}
+@media(max-width:1250px){.hero .top{grid-template-columns:minmax(0,1fr)}.mascota{position:absolute;right:0;bottom:0;width:102px;height:160px}.hero .cta{padding-right:118px}}
+@media(max-width:420px){.mascota{width:80px;height:126px}.hero .cta{padding-right:90px}}
 .hero .lead{font-size:18px;color:var(--mute);max-width:44ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.fan{position:relative;height:clamp(240px,34vw,420px);margin-top:clamp(28px,4vw,48px);background:var(--blue);border-radius:28px 28px 0 0;overflow:hidden}
+.fan{position:relative;height:clamp(240px,34vw,420px);margin-top:var(--gap);background:var(--blue);border-radius:28px 28px 0 0;overflow:hidden}
 .fan a{position:absolute;bottom:-30px;width:clamp(150px,24vw,300px);aspect-ratio:4/3.4;border-radius:14px;background:var(--win);box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px -12px rgba(0,0,30,.45);overflow:hidden;text-decoration:none;transition:filter .2s}
 .fan a:hover{filter:brightness(1.06)}
 .fan .wb{height:22px;display:flex;gap:5px;align-items:center;padding:0 9px;background:light-dark(#e9ebf7,#2a2e52)}
@@ -298,7 +316,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:1180px){nav .lk{display:none}}
 @media(max-width:560px){nav{gap:8px}.logo span{display:none}nav .btn{padding:0 14px;font-size:14px}}
-@media(max-width:900px){nav .lk{display:none}.hero .top,.intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
+@media(max-width:900px){nav .lk{display:none}.intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
 @media(max-width:800px){.stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:14px;gap:14px}.note ul,.note p.more{display:none}.note h3{font-size:22px;margin-bottom:6px}.note .tag{margin-bottom:8px}.meter{margin-top:10px}.win{height:100%}}
 @media(max-width:600px){.inc,.steps,.two{grid-template-columns:minmax(0,1fr)}#huerto .nums span{font-size:12px}.fan a{width:44vw}}
 @media(max-width:600px){#moto .prod{height:104px}#moto .prod strong{font-size:14px}#moto .prod span{font-size:15px}}
@@ -309,7 +327,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 <body>
 <div class="bar" id="bar"></div>
 <nav>
-  <a class="logo" href="#top" aria-label="Webs a precio de estudiante"><img src="img/logo.png" alt="" width="48" height="40"><span>Webs a precio de estudiante</span></a>
+  <a class="logo" href="#top" aria-label="Tu web a precio de estudiante"><img src="img/logo.svg" alt="" width="35" height="44"><span>Tu web a precio de estudiante</span></a>
   <a class="lk" href="#trato">El trato</a>
   <a class="lk" href="#tipos">Servicios</a>
   <a class="lk" href="#ejemplos">Ejemplos</a>
@@ -323,6 +341,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
   <div class="wrap">
     <div class="top">
       <h1>Tu web, a precio de estudiante</h1>
+      <img class="mascota" src="img/mascota.svg" alt="" width="172" height="270">
       <div>
         <p class="lead">Soy estudiante de informática y creo webs modernas a precios muy económicos. Tú consigues tu web; yo, proyectos reales para mi portfolio. Pensado para emprendedores, estudiantes y proyectos que están empezando.</p>
         <div class="cta"><a class="btn" href="#contacto">Quiero mi web</a><a class="btn alt" href="#trato">Cómo funciona el trato</a></div>
@@ -702,7 +721,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 </section>
 
 <footer class="band" style="padding-block:28px">
-  <span>Webs a precio de estudiante</span>
+  <span>Tu web a precio de estudiante</span>
   <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">GitHub</a> · <button class="lnk" type="button" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></span>
   <span>Los negocios de los ejemplos son ficticios.</span>
 </footer>

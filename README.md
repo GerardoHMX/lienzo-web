@@ -1,11 +1,17 @@
-# Webs a precio de estudiante
+# Tu web a precio de estudiante
 
-Landing de Webs a precio de estudiante: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y lo envía por correo.
+**Visita la web: https://gerardohmx.github.io/lienzo-web/**
+
+Landing promocional: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y lo envía por correo.
 
 ## Estructura
 
 ```
 public/index.html            La web (HTML, CSS y JS en un solo archivo)
+public/img/logo.svg          Isotipo: cabeceras y widget
+public/img/mascota.svg       Mascota de la portada
+public/img/compartir.png     Imagen al compartir el enlace (1200 × 630)
+public/img/, favicon.ico     Favicones e iconos para móvil
 public/widget/v1.js          Widget promocional para los demás sitios
 public/widget/demo.html      Página para probarlo y generar su etiqueta
 worker/index.js              Solo atiende /api/*; el resto lo sirve Cloudflare desde public/
@@ -50,6 +56,10 @@ Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardo
 
 Las tipografías (Inter y Unbounded, licencia OFL) están en `public/fonts/`: la web no carga nada de Google ni de otros servicios externos, por eso no necesita aviso de cookies.
 
+## Publicación actual
+
+Cada push a `main` publica `public/` en GitHub Pages (https://gerardohmx.github.io/lienzo-web/) con `.github/workflows/pages.yml`. Ahí no funciona el worker, por eso la sección de contacto está oculta en `public/index.html`.
+
 ## Publicar en Cloudflare
 
 ```
@@ -61,13 +71,15 @@ npm run deploy
 
 Los destinatarios van como secreto, no en `wrangler.jsonc`, para que no queden publicados en el repositorio. Cada dirección recibe un correo independiente: si una falla, las demás llegan igual. Al pulsar «Responder» contestas directamente a quien escribió (`reply_to`).
 
+Al cambiar de dirección, actualiza `og:url` y `og:image` en `public/index.html` (necesitan la URL completa) y el enlace de este README.
+
 Al principio la web queda en `https://lienzo-web.<tu-subdominio>.workers.dev`. Cuando tengas dominio, añádelo en Cloudflare (Workers → tu worker → Dominios) y verifica ese dominio en Resend.
 
 ### Resend
 
 - Crea la cuenta en resend.com y una API key.
 - **Sin dominio verificado** solo se puede enviar desde `onboarding@resend.dev` y **solo al correo con el que creaste la cuenta de Resend**. El resto de destinatarios fallará hasta que verifiques un dominio.
-- Con dominio verificado, añade en `wrangler.jsonc`: `"vars": { "RESEND_FROM": "Webs a precio de estudiante <contacto@tudominio.es>" }`.
+- Con dominio verificado, añade en `wrangler.jsonc`: `"vars": { "RESEND_FROM": "Tu web a precio de estudiante <contacto@tudominio.es>" }`.
 
 ### Alternativa: Cloudflare Email
 

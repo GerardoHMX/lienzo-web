@@ -131,7 +131,7 @@
   const shareData = btn => {
     const sel = btn.dataset.shareText, el = sel && document.querySelector(sel);
     return {
-      title: t('Webs a precio de estudiante'),
+      title: t('Tu web a precio de estudiante'),
       text: el ? el.textContent.trim() : T('Webs modernas a precio de estudiante, hechas por un estudiante de informática.', 'Modern websites at student prices, built by a computer science student.'),
       url: siteUrl()
     };
