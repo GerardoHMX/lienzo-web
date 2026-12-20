@@ -75,9 +75,9 @@ nav .lk:hover{color:var(--ink)}
 .hero{padding-bottom:0}
 .hero{--gap:clamp(28px,4vw,48px)}
 .hero .top{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(0,1fr);gap:32px;align-items:end}
-.mascota{display:block;width:172px;height:270px;margin-bottom:calc(-1*var(--gap))}
+.mascota{display:block;width:172px;height:270px;margin-bottom:-3px}
 @media(max-width:1250px){.hero .top{grid-template-columns:minmax(0,1fr)}.mascota{position:absolute;right:0;bottom:0;width:102px;height:160px}.hero .cta{padding-right:118px}}
-@media(max-width:420px){.mascota{width:80px;height:126px}.hero .cta{padding-right:90px}}
+@media(max-width:640px){.mascota{width:75px;height:118px;margin-bottom:-1px}.hero .cta{flex-direction:column;align-items:flex-start;padding-right:85px}}
 .hero .lead{font-size:18px;color:var(--mute);max-width:44ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .fan{position:relative;height:clamp(240px,34vw,420px);margin-top:var(--gap);background:var(--blue);border-radius:28px 28px 0 0;overflow:hidden}
