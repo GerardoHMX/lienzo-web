@@ -10,7 +10,7 @@ Landing promocional: página estática en `public/` y un worker de Cloudflare qu
 public/index.html            La web (HTML, CSS y JS en un solo archivo)
 public/img/logo.svg          Isotipo: cabeceras y widget
 public/img/mascota.svg       Mascota de la portada
-public/img/compartir.png     Imagen al compartir el enlace (1200 × 630)
+public/img/compartir.jpg     Imagen al compartir el enlace (1200 × 630)
 public/img/, favicon.ico     Favicones e iconos para móvil
 public/widget/v1.js          Widget promocional para los demás sitios
 public/widget/demo.html      Página para probarlo y generar su etiqueta

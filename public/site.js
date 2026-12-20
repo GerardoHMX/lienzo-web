@@ -127,7 +127,14 @@
      Usa el menú nativo del teléfono (navigator.share) si existe; si no, un menú propio.
      Los enlaces a redes solo se abren al pulsarlos: al cargar la página no se contacta con nadie. */
   const T = (es, en) => lang === 'en' ? en : es;
-  const siteUrl = () => { const u = new URL('./', location.href); u.search = lang === 'en' ? '?lang=en' : ''; u.hash = ''; return u.href };
+  // WhatsApp y las redes guardan la vista previa de cada dirección: sube este número si cambia la imagen o el texto.
+  const PREVIEW = '2';
+  const siteUrl = () => {
+    const u = new URL('./', location.href);
+    if (lang === 'en') u.searchParams.set('lang', 'en');
+    u.searchParams.set('v', PREVIEW);
+    return u.href;
+  };
   const shareData = btn => {
     const sel = btn.dataset.shareText, el = sel && document.querySelector(sel);
     return {
