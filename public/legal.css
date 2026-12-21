@@ -13,11 +13,12 @@ header{border-bottom:1px solid var(--line);padding:14px max(5vw,16px);display:fl
 .tg:hover{background:var(--soft)}
 .tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tg[data-mode=dark] .moon,.tg:not([data-mode=dark]) .sun{display:none}
-.tgs a{margin-right:4px}
-.lnk{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}
-.lnk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-:root[data-theme=dark] .lnk{color:#9eaaff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lnk{color:#9eaaff}}
+.lnk{border:0;background:none;cursor:pointer}
+.lnk svg,.volver svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border-radius:999px;background:var(--soft);color:var(--ink);font:700 14px Inter,sans-serif;text-decoration:none}
+.volver:hover{background:var(--line)}
+.volver{white-space:nowrap}
+@media(max-width:440px){.volver{width:40px;padding:0;gap:0;justify-content:center;font-size:0}} /* solo la flecha */
 @media(max-width:560px){.logo span{display:none}}
 main{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 64px}
 h1{font:800 clamp(28px,5vw,40px)/1.1 Unbounded,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
@@ -27,8 +28,11 @@ p,li{color:var(--ink)}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;padding:18px 20px;background:var(--soft);border-radius:14px}
 dt{color:var(--mute)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 a{color:var(--blue)}
-:root[data-theme=dark] a:not(.logo){color:#9eaaff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a:not(.logo){color:#9eaaff}}
+:root[data-theme=dark] main a{color:#9eaaff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) main a{color:#9eaaff}}
 mark.todo{background:#ffd23f;color:#121429;padding:0 6px;border-radius:4px}
-footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);display:flex;gap:8px 20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:14px max(5vw,16px);display:flex;gap:4px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px}
+.fl{display:flex;flex-wrap:wrap;gap:4px;margin-inline:-12px}
+.fl a,.fl .lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:999px;color:var(--mute);font:600 15px Inter,sans-serif;text-decoration:none}
+.fl a:hover,.fl .lnk:hover{background:var(--soft);color:var(--ink)}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}}

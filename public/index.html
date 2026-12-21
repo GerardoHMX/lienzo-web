@@ -25,53 +25,17 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#2b44ff">
 <script src="site.js"></script>
-<script src="i18n-en.js" defer></script>
+<script src="i18n-en.js?v=17" defer></script>
 <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web.css?v=2">
 <style>
-@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:Unbounded;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Unbounded;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2")}
 /* VOICE occasion: a studio's poster-like landing page, confident and playful
    IDEA a gallery of working websites: each example is a live browser window driven by your scroll
    PICTURE hero: five fanned browser windows that spread with scroll; then five pinned demo windows
    COLOUR white / night ink, cobalt #2b44ff dominant fields, coral #ff5a4e support, sun #ffd23f accent
    TYPE Unbounded 800 display + Inter text
    LAYOUT title across the top, windows beneath full width; demos: notes left, window right; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f1f);--ink:light-dark(#121429,#f2f3ff);--mute:light-dark(#50536e,#a9acc9);--soft:light-dark(#eef0ff,#171a33);--line:light-dark(#d8dbf3,#2b2f55);--blue:#2b44ff;--coral:#ff5a4e;--sun:#ffd23f;--win:light-dark(#ffffff,#1c1f3a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,7vw,78px);font-weight:800}
-h2{font-size:clamp(30px,4.4vw,50px);font-weight:800}
-h3{font-size:22px;font-weight:600}
-p{margin:0}
-a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-nav{position:sticky;top:0;z-index:50;height:60px;display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo img{display:block;width:35px;height:44px}
-.tgs{display:flex;align-items:center;gap:8px}
-.tg{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer}
-.tg:hover{background:var(--soft)}
-.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tg[data-mode=dark] .moon,.tg:not([data-mode=dark]) .sun{display:none}
-.lnk{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-.lnk svg,.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn svg{margin-right:8px}
-nav .lk{text-decoration:none;color:var(--mute);font-weight:600}
-nav .lk:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#1a30d9}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .hero{padding-bottom:0}
 .hero{--gap:clamp(28px,4vw,48px)}
 .hero .top{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(0,1fr);gap:32px;align-items:end}
@@ -84,118 +48,9 @@ nav .lk:hover{color:var(--ink)}
 .fan a{position:absolute;bottom:-30px;width:clamp(150px,24vw,300px);aspect-ratio:4/3.4;border-radius:14px;background:var(--win);box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px -12px rgba(0,0,30,.45);overflow:hidden;text-decoration:none;transition:filter .2s}
 .fan a:hover{filter:brightness(1.06)}
 .fan .wb{height:22px;display:flex;gap:5px;align-items:center;padding:0 9px;background:light-dark(#e9ebf7,#2a2e52)}
-.wb b{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.wb b:first-child{background:var(--coral)}.wb b:nth-child(2){background:var(--sun)}
 .fan svg{display:block;width:100%;height:calc(100% - 22px)}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
-.intro p{color:var(--mute);font-size:17px;max-width:56ch}
 .intro.con-mascota{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 150px}
 .trabajo{display:block;width:150px;height:204px}
-.demo{position:relative;height:250vh}
-.stick{position:sticky;top:60px;height:calc(100svh - 60px);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.7fr);gap:clamp(20px,3vw,48px);align-items:center;padding:20px max(5vw,16px);max-width:1340px;margin:0 auto}
-.note .tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--blue);font-weight:700;font-size:14px;margin-bottom:14px}
-:root[data-theme=dark] .note .tag{color:#9eaaff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note .tag{color:#9eaaff}}
-.note h3{font-size:clamp(24px,2.6vw,34px);font-weight:800;margin-bottom:12px}
-.note p{color:var(--mute)}
-.note ul{margin:14px 0 0;padding-left:18px;color:var(--mute)}
-.meter{height:6px;border-radius:9px;background:var(--line);margin-top:20px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--coral)}
-.win{height:min(100%,640px);display:flex;flex-direction:column;border-radius:16px;background:var(--win);box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(10,14,60,.5);overflow:hidden}
-.win .wb{height:36px;flex:none;display:flex;gap:7px;align-items:center;padding:0 14px;background:light-dark(#eceef9,#23274a)}
-.win .wb b{width:11px;height:11px}
-.url{margin-left:12px;flex:1;max-width:320px;height:22px;border-radius:7px;background:var(--bg);color:var(--mute);font-size:13px;line-height:22px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.view{position:relative;flex:1;overflow:hidden}
-.view>svg{position:absolute;inset:0;width:100%;height:100%}
-.ov{position:absolute;color:#fff}
-.pill{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:#fff;color:#111;font-weight:700;font-size:14px}
-/* 1 café */
-#cafe .ov{left:7%;top:12%;max-width:80%}
-#cafe .ov h4{font:800 clamp(26px,4vw,48px)/1.02 Unbounded,sans-serif;margin:0;color:#fff;text-shadow:0 2px 14px rgba(60,20,0,.35)}
-#cafe .ov p{margin-top:8px;font-weight:600;text-shadow:0 1px 6px rgba(60,20,0,.5)}
-.ej{margin-left:auto;padding-left:10px;font-size:13px;font-weight:700;color:var(--coral);white-space:nowrap}
-/* futsal */
-#futsal .view{background:#ff7a2f;perspective:900px}
-#futsal .sb{position:absolute;left:50%;top:5%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:12px;background:#111827;color:#fff;font-weight:700;white-space:nowrap;z-index:2;font-size:clamp(13px,1.6vw,16px)}
-#futsal .sb b{font:800 clamp(20px,2.6vw,28px) Unbounded,sans-serif;font-variant-numeric:tabular-nums;transition:color .3s}
-#futsal .sb b.hit{color:var(--sun)}
-#futsal .sb i{width:12px;height:12px;border-radius:3px;flex:none}
-#futsal .tt{position:absolute;left:5%;bottom:5%;color:#fff;z-index:2}
-#futsal .tt strong{display:block;font:800 clamp(18px,2.6vw,28px)/1.05 Unbounded,sans-serif}
-#futsal .tt span{font-weight:600;font-size:14px}
-#futsal .court{position:absolute;left:8%;right:8%;top:22%;bottom:18%;transform-origin:50% 60%}
-#futsal .court svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 10px rgba(80,30,0,.35))}
-/* moto */
-#moto .view{background:#cfe6ff}
-#moto .hd{position:absolute;left:5%;top:5%;z-index:2;color:#1a1c24}
-#moto .hd b{display:block;font:800 clamp(20px,3vw,32px)/1 Unbounded,sans-serif}
-#moto .hd b span{color:#e63b2e}
-#moto .hd small{font-weight:600;font-size:14px}
-#moto .prod{position:absolute;right:5%;top:5%;width:min(46%,250px);height:118px;z-index:2}
-#moto .prod div{position:absolute;inset:0;padding:12px 14px;border-radius:12px;background:#fff;color:#1a1c24;box-shadow:0 10px 22px -12px rgba(0,0,0,.4);border-left:5px solid #e63b2e;opacity:0;transform:translateX(30px);transition:opacity .35s,transform .35s}
-#moto .prod div.on{opacity:1;transform:none}
-#moto .prod em{font-style:normal;font-size:13px;font-weight:700;color:#e63b2e}
-#moto .prod strong{display:block;font-size:16px;line-height:1.2;margin:2px 0}
-#moto .prod span{font:800 18px Unbounded,sans-serif;white-space:nowrap}
-#moto .smp{position:absolute;right:5%;bottom:3%;z-index:2;font-size:13px;color:#fff}
-/* 2 producto */
-#pulso .view{transition:background-color .5s}
-#pulso .hp{position:absolute;left:50%;top:50%;width:min(62%,360px);aspect-ratio:1;transform:translate(-50%,-56%)}
-#pulso .cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 16px}
-#pulso .cap div{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
-#pulso .cap div.on{opacity:1;transform:none}
-#pulso .cap strong{display:block;font:800 clamp(22px,3.4vw,40px)/1.05 Unbounded,sans-serif;color:#fff}
-#pulso .cap span{color:rgba(255,255,255,.85);font-weight:600}
-#pulso .brand{position:absolute;left:5%;top:5%;color:#fff;font:800 20px Unbounded,sans-serif}
-#pulso .dots{position:absolute;right:5%;top:6%;display:flex;gap:6px}
-#pulso .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}
-#pulso .dots i.on{background:#fff}
-/* 3 galería */
-#lumbre .view{background:#f6efe6;color:#2a1d14}
-#lumbre .hd{position:absolute;left:5%;right:5%;top:5%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-#lumbre .hd b{font:800 clamp(18px,2.4vw,26px) Unbounded,sans-serif}
-#lumbre .hd span{font-weight:600;color:#7a5a44}
-#lumbre .track{position:absolute;left:0;top:22%;bottom:8%;display:flex;gap:18px;padding:0 5%;will-change:transform}
-#lumbre .card{flex:none;width:clamp(190px,26vw,300px);height:100%;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 24px -14px rgba(60,30,10,.5)}
-#lumbre .card svg{flex:1;display:block;width:100%}
-#lumbre .card p{padding:10px 14px;font-weight:700}
-#lumbre .card small{display:block;font-weight:400;color:#7a5a44;font-size:13px}
-/* 4 huerto */
-#huerto .view{background:linear-gradient(#e9f7df,#cfeec0)}
-#huerto .nums{position:absolute;left:5%;right:5%;top:5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;color:#0f3d1e}
-#huerto .nums b{display:block;font:800 clamp(20px,3.4vw,38px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-#huerto .nums span{font-size:13px;font-weight:600}
-#huerto .smp{position:absolute;right:5%;bottom:4%;font-size:13px;color:#2d6a3e}
-/* rifa */
-#rifa{background:linear-gradient(#9fd3ff,#e6f4ff 70%);display:flex;flex-direction:column;gap:10px;padding:4% 5%;color:#14213d}
-#rifa .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-#rifa .hd b{display:block;font:800 clamp(18px,2.6vw,28px)/1.05 Unbounded,sans-serif}
-#rifa .hd small{font-weight:600;font-size:14px}
-#rifa .prem{font-size:13px;font-weight:700;background:#fff;border-radius:10px;padding:6px 10px;line-height:1.4}
-#rifa .road{flex:1;min-height:80px;position:relative}
-#rifa .road svg{position:absolute;inset:0;width:100%;height:100%}
-#rifa .legs{display:flex;gap:6px;flex-wrap:wrap}
-#rifa .legs span{flex:1 1 0;min-width:0;text-align:center;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.55);font-size:13px;font-weight:700;color:#6b7799;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .3s,color .3s}
-#rifa .legs span.done{background:#fff;color:#14213d}
-#rifa .legs span.on{background:#14213d;color:#fff}
-#rifa .sc{transition:opacity .45s}
-#rifa .meta{background:#fff;border-radius:12px;padding:10px 12px}
-#rifa .meta div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
-#rifa .meta strong{font:800 clamp(16px,2vw,20px) Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-#rifa .gauge{height:12px;border-radius:9px;background:#e3e8f4;margin-top:8px;overflow:hidden}
-#rifa .gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5a4e,#ffc21a)}
-#rifa .tix{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
-#rifa .tix span{height:26px;border-radius:5px;background:#fff;border:1.5px dashed #9aa7c7;display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#6b7799;transition:background .25s,color .25s}
-#rifa .tix span.v{background:#ff5a4e;border-color:#ff5a4e;color:#fff}
-#rifa .smp{font-size:13px;text-align:right;margin-top:-4px}
-@media(max-width:600px){#rifa .prem{display:none}#rifa .tix{grid-template-columns:repeat(6,minmax(0,1fr))}#rifa .tix span{height:22px}#rifa .tix span:nth-child(n+19){display:none}#rifa .legs span{font-size:12px;padding:4px 6px}}
-/* 5 aire */
-#aire .view{background:#1d1530}
-#aire .reveal{position:absolute;inset:0;clip-path:circle(0% at 50% 50%)}
-#aire .word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;font:800 clamp(30px,7vw,84px)/1 Unbounded,sans-serif;color:#fff;mix-blend-mode:difference;pointer-events:none}
-#aire .word span{display:inline-block}
-#aire .ov{left:0;right:0;bottom:9%;text-align:center;color:#3b2450;opacity:0;padding:0 16px}
-#aire .ov p{font-weight:700;font-size:clamp(16px,2vw,20px)}
 /* tipos */
 .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
 .types article{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px 22px}
@@ -235,6 +90,7 @@ nav .lk:hover{color:var(--ink)}
 .gains div:nth-child(1) h3{color:var(--blue)}
 .gains div:nth-child(2) h3{color:var(--coral)}
 .gains p{color:var(--mute)}
+.ver{margin-top:24px}
 .nopub{margin-top:22px;padding:14px 18px;border-radius:14px;background:var(--soft);max-width:62ch}
 .venn{width:100%;max-width:460px;justify-self:center;height:auto}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:32px}
@@ -274,6 +130,18 @@ nav .lk:hover{color:var(--ink)}
 .faq ul{max-width:70ch;margin:-8px 0 12px;padding:0 4px 0 24px;display:grid;gap:8px;color:var(--mute)}
 .faq strong{color:var(--ink)}
 .fine{margin-top:16px;color:var(--mute);font-size:14px}
+.plataformas{background:var(--blue);color:#fff}
+.plataformas .intro p,.plataformas .fine{color:#fff}
+.limites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,48px);margin-top:40px}
+.limites h3{font-size:19px;font-weight:800;line-height:1.2;margin-bottom:8px}
+.elige{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.elige>div{border-radius:22px;padding:24px;background:var(--bg);color:var(--ink)}
+.elige>.yo{background:var(--sun);color:#121429}
+.elige h3{font-weight:800;margin-bottom:14px}
+.elige ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.elige .btn{margin-top:20px}.elige .btn:focus-visible{outline-color:#121429}
+@media(max-width:900px){.limites{grid-template-columns:minmax(0,1fr);margin-top:28px}}
+@media(max-width:700px){.elige{grid-template-columns:minmax(0,1fr)}}
 .voz{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
 .voz img{display:block;width:120px;height:243px}
 @media(max-width:640px){.voz{grid-template-columns:minmax(0,1fr);gap:16px}.voz img{width:84px;height:170px;justify-self:center}}
@@ -343,30 +211,26 @@ textarea{min-height:96px;resize:vertical}
 form{position:relative}
 .btn[disabled]{opacity:.6;cursor:wait}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
-.js .rv.in{opacity:1;transform:none}
-@media(max-width:1180px){nav .lk{display:none}}
-@media(max-width:560px){nav{gap:8px}.logo span{display:none}nav .btn{padding:0 14px;font-size:14px}}
-@media(max-width:900px){.trabajo{width:110px;height:150px;justify-self:center;order:-1}.intro.con-mascota{grid-template-columns:minmax(0,1fr);gap:16px}nav .lk{display:none}.intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
-@media(max-width:800px){.stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:14px;gap:14px}.note ul,.note p.more{display:none}.note h3{font-size:22px;margin-bottom:6px}.note .tag{margin-bottom:8px}.meter{margin-top:10px}.win{height:100%}}
-@media(max-width:600px){.inc,.steps,.two{grid-template-columns:minmax(0,1fr)}#huerto .nums span{font-size:12px}.fan a{width:44vw}}
-@media(max-width:600px){#moto .prod{height:104px}#moto .prod strong{font-size:14px}#moto .prod span{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}#pulso .cap div,#pulso .view,#moto .prod div{transition:none}.steam{animation:none!important}}
-@keyframes steam{0%{transform:translateY(0);opacity:.0}30%{opacity:.8}100%{transform:translateY(-26px);opacity:0}}
+@media(max-width:900px){.trabajo{width:110px;height:150px;justify-self:center;order:-1}.intro.con-mascota{grid-template-columns:minmax(0,1fr);gap:16px}.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
+@media(max-width:600px){.inc,.steps,.two{grid-template-columns:minmax(0,1fr)}.fan a{width:44vw}}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
 <nav>
   <a class="logo" href="#top" aria-label="Tu web a precio de estudiante"><img src="img/logo.svg" alt="" width="35" height="44"><span>Tu web a precio de estudiante</span></a>
-  <a class="lk" href="#trato">El trato</a>
-  <a class="lk" href="#tipos">Servicios</a>
-  <a class="lk" href="#ejemplos">Ejemplos</a>
+  <div class="menu" id="menu">
+    <a class="lk" href="#trato">El trato</a>
+    <a class="lk" href="#tipos">Servicios</a>
+    <a class="lk" href="ejemplos.html">Ejemplos</a>
+    <a class="lk" href="inspirate.html">Inspírate</a>
     <a class="lk" href="#proceso">Proceso</a>
-  <a class="lk" href="#planes">Precios</a>
-  <span class="tgs"><button class="tg" type="button" data-act="share" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="tg" type="button" data-act="lang" data-i18n-skip>EN</button><button class="tg" type="button" data-act="theme" data-i18n-skip aria-label="Activar modo noche"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span>
-  <a class="btn" href="#contacto">Pide presupuesto</a>
+    <a class="lk" href="#planes">Precios</a>
+    <a class="lk" href="#preguntas">FAQ</a>
+    <span class="tgs"><button class="tg" type="button" data-act="share" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="tg" type="button" data-act="lang" data-i18n-skip>EN</button><button class="tg" type="button" data-act="theme" data-i18n-skip aria-label="Activar modo noche"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span>
+  </div>
+  <a class="btn" href="presupuesto.html">Pide presupuesto</a>
+  <button class="tg" type="button" id="mb" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
 </nav>
 
 <header class="band hero" id="top">
@@ -376,7 +240,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <img class="mascota" src="img/mascota.svg" alt="" width="172" height="270">
       <div>
         <p class="lead">Soy estudiante de informática y creo webs modernas a precios muy económicos. Tú consigues tu web; yo, proyectos reales para mi portfolio. Pensado para emprendedores, estudiantes y proyectos que están empezando.</p>
-        <div class="cta"><a class="btn" href="#contacto">Quiero mi web</a><a class="btn alt" href="#trato">Cómo funciona el trato</a></div>
+        <div class="cta"><a class="btn" href="presupuesto.html">Quiero mi web</a><a class="btn alt" href="#trato">Cómo funciona el trato</a></div>
       </div>
     </div>
     <div class="fan" id="fan" aria-label="Ejemplos de webs animadas"></div>
@@ -393,6 +257,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <div><h3>Yo gano</h3><p>Un proyecto real para mi portfolio y, si quedas contento, una carta de recomendación.</p></div>
       </div>
       <p class="nopub"><strong>Tu web no me hace publicidad.</strong> No lleva mi nombre, logos, firmas ni enlaces a esta web: es 100 % tuya. Solo la muestro en mi propio portfolio.</p>
+      <p class="ver"><a class="btn alt" href="ejemplo-presupuesto.html">Ver un ejemplo de presupuesto</a></p>
     </div>
     <svg class="venn rv" viewBox="0 0 380 240" role="img" aria-label="Tú y yo ganamos: tu web en el centro">
       <circle cx="140" cy="120" r="104" fill="var(--blue)" opacity=".92"/>
@@ -428,184 +293,11 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
   </div>
 </section>
 
-<section class="band" id="ejemplos">
+<section class="band" id="inspirate">
   <div class="wrap intro rv">
     <h2>¿Quieres que tu web llame la atención? Le doy movimiento</h2>
-    <p>Cualquier web de las de arriba puede llevar animaciones. Aquí tienes ocho ejemplos funcionando para que veas lo que puedo hacer con tu negocio, tu proyecto o tu idea. Baja despacio y mira cómo reaccionan. Los negocios, productos, precios y cifras son ficticios: están aquí solo para mostrar los efectos.</p>
-  </div>
-</section>
-
-<section class="demo" data-s="cafe" id="ej-cafe">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Parallax por capas</span>
-      <h3>Una cafetería de especialidad</h3>
-      <p>Las montañas se mueven a distintas velocidades y el sol sale mientras bajas. Perfecto para contar de dónde viene lo que vendes.</p>
-      <ul><li>Ideal para marcas con origen o historia</li><li>Ilustración a medida, ligera y nítida</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">cafealtura.com</span></div>
-      <div class="view" id="cafe"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice"></svg>
-        <div class="ov"><h4>Café Altura</h4><p>Café de especialidad tostado en las montañas</p><span class="pill">Ver la tienda</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="demo" data-s="futsal" id="ej-futsal">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Cancha 3D y marcador en vivo</span>
-      <h3>Un torneo de fútbol sala</h3>
-      <p>La cancha se inclina en perspectiva, el balón viaja de pase en pase con tu scroll y el marcador cambia con cada gol.</p>
-      <ul><li>Para torneos, ligas, clubes y escuelas deportivas</li><li>Calendario, posiciones e inscripción de equipos</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">copafutsalbarrio.com</span></div>
-      <div class="view" id="futsal">
-        <div class="sb"><i style="background:#fff"></i>Halcones <b id="sh">0</b>–<b id="st">0</b> Toros<i style="background:#ffd23f"></i></div>
-        <div class="court"><svg viewBox="0 0 400 220" aria-hidden="true"></svg></div>
-        <div class="tt"><strong>Copa Futsal Barrio</strong><span>Final, sábado 19:00 h</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="demo" data-s="pulso" id="ej-pulso">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Producto fijo con historia</span>
-      <h3>El lanzamiento de un producto</h3>
-      <p>El producto se queda al centro, gira, se abre en piezas y el fondo cambia de color mientras cada beneficio aparece en su momento.</p>
-      <ul><li>Perfecto para preventas y lanzamientos</li><li>Un mensaje a la vez, sin saturar</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">pulso-audio.com</span></div>
-      <div class="view" id="pulso">
-        <span class="brand">Pulso</span><div class="dots"><i class="on"></i><i></i><i></i></div>
-        <svg class="hp" viewBox="0 0 300 300" aria-hidden="true">
-          <ellipse cx="150" cy="268" rx="95" ry="10" fill="rgba(0,0,0,.18)"/>
-          <path id="band" d="M66 170 C66 52 234 52 234 170" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
-          <path d="M78 150 C82 76 218 76 222 150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
-          <g id="cupL"><rect x="34" y="140" width="62" height="104" rx="28" fill="#fff"/><rect x="34" y="140" width="22" height="104" rx="11" fill="#e3e4ee"/><rect x="88" y="152" width="18" height="80" rx="9" fill="#2b2f4a"/></g>
-          <g id="cupR"><rect x="204" y="140" width="62" height="104" rx="28" fill="#fff"/><rect x="244" y="140" width="22" height="104" rx="11" fill="#e3e4ee"/><rect x="194" y="152" width="18" height="80" rx="9" fill="#2b2f4a"/></g>
-        </svg>
-        <div class="cap">
-          <div class="on"><strong>40 horas de música</strong><span>Una carga te dura toda la semana</span></div>
-          <div><strong>Silencio a tu medida</strong><span>Cancelación de ruido en tres niveles</span></div>
-          <div><strong>Lista en 10 minutos</strong><span>Carga rápida para 5 horas más</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="demo" data-s="moto" id="ej-moto">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Parallax lateral en movimiento</span>
-      <h3>Un taller de motos y repuestos</h3>
-      <p>La moto avanza por la ciudad mientras bajas: el fondo corre en capas, las ruedas giran y aparecen productos y servicios en el camino.</p>
-      <ul><li>Para talleres, tiendas y servicios a domicilio</li><li>Catálogo con precios y botón de WhatsApp</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">tutaller.example</span></div>
-      <div class="view" id="moto">
-        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-        <div class="hd"><b>Tu<span>Taller</span></b><small>Taller, mantenimiento y repuestos</small></div>
-        <div class="prod">
-          <div class="on"><em>Servicio</em><strong>Puesta a punto completa</strong><span>129 €</span></div>
-          <div><em>Producto</em><strong>Aceite 10W-40, 1 L</strong><span>12,90 €</span></div>
-          <div><em>Servicio</em><strong>Cambio y revisión de frenos</strong><span>79 €</span></div>
-          <div><em>Producto</em><strong>Casco Ruta R1 certificado</strong><span>189 €</span></div>
-        </div>
-        <span class="smp">Productos y precios de ejemplo</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="demo" data-s="lumbre" id="ej-lumbre">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Galería horizontal</span>
-      <h3>Un portafolio de arquitectura</h3>
-      <p>Tú bajas y la galería avanza de lado. Una forma muy atractiva de mostrar proyectos, productos o un menú sin que nadie tenga que buscar flechas.</p>
-      <ul><li>Para portafolios, catálogos y menús</li><li>Funciona igual en el teléfono</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">casalumbre.studio/proyectos</span></div>
-      <div class="view" id="lumbre"><div class="hd"><b>Casa Lumbre</b><span>Proyectos 2024 a 2026</span></div><div class="track"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="demo" data-s="huerto" id="ej-huerto">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Trazo y contadores</span>
-      <h3>Una causa o proyecto social</h3>
-      <p>La ruta se dibuja con tu scroll, los árboles crecen en cada parada y las cifras suben en vivo. Tus logros, contados para que nadie los olvide.</p>
-      <ul><li>Para ONG, colectas y proyectos con impacto</li><li>Datos que se actualizan fácilmente</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">huertovivo.org</span></div>
-      <div class="view" id="huerto">
-        <div class="nums"><div><b id="n1">0</b><span>árboles plantados</span></div><div><b id="n2">0</b><span>voluntarios</span></div><div><b id="n3">0</b><span>hectáreas</span></div></div>
-        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax meet"></svg>
-        <span class="smp">Cifras de ejemplo</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="demo" data-s="rifa" id="ej-rifa">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Meta de recaudación animada</span>
-      <h3>Una rifa para un viaje escolar</h3>
-      <p>Cada tramo de la meta paga una parte del viaje: primero el autobús, luego el avión y al final el crucero. La barra se llena y los boletos vendidos se marcan solos.</p>
-      <ul><li>Para rifas, colectas y viajes de grupo</li><li>Boletos, premios y fecha del sorteo en un solo lugar</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">rifafindecurso.com</span></div>
-      <div class="view" id="rifa">
-        <div class="hd"><div><b>Rifa viaje de fin de curso</b><small>Colegio Los Pinos: Barcelona, Roma y crucero</small></div><span class="prem">1.º Bicicleta · 2.º Tableta · 3.º Lote de regalos</span></div>
-        <div class="road"><svg viewBox="0 0 800 170" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
-        <div class="legs"><span class="on">Autobús al aeropuerto</span><span>Vuelo a Roma</span><span>Crucero</span></div>
-        <div class="meta"><div><span>Recaudado</span><strong id="rm" data-i18n-skip>0 €</strong><span id="rb" data-i18n-skip>0 de 1.200 boletos</span></div><div class="gauge"><i id="rg"></i></div></div>
-        <div class="tix"></div>
-        <span class="smp">Colegio, premios y cifras de ejemplo · Boleto a 5 € · Sorteo el 14 de marzo</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="demo" data-s="aire" id="ej-aire">
-  <div class="stick">
-    <div class="note">
-      <span class="tag">Revelado con máscara</span>
-      <h3>Un estudio de yoga</h3>
-      <p>Las letras se abren como una respiración y un círculo revela el paisaje. Una entrada con mucha personalidad para servicios, eventos o marcas personales.</p>
-      <ul><li>Para bienestar, eventos y marcas personales</li><li>Transiciones suaves, sin vídeos pesados</li></ul>
-      <div class="meter"><i></i></div>
-    </div>
-    <div class="win"><div class="wb"><b></b><b></b><b></b><span class="url">estudioaire.com</span></div>
-      <div class="view" id="aire">
-        <div class="reveal"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#f7a8b8"/></linearGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4e8"/><stop offset="1" stop-color="#7d6bc9"/></linearGradient></defs>
-          <rect width="800" height="500" fill="url(#sk)"/>
-          <circle id="asun" cx="400" cy="300" r="90" fill="#fff4dc"/>
-          <path d="M0 300 Q200 260 400 300 T800 300 V500 H0Z" fill="url(#sea)"/>
-          <path d="M0 340 Q200 315 400 345 T800 340" fill="none" stroke="#e7dcff" stroke-width="3" opacity=".7"/>
-          <path d="M0 390 Q220 365 420 395 T800 385" fill="none" stroke="#e7dcff" stroke-width="3" opacity=".5"/>
-          <g transform="translate(400 300)" fill="#3b2450"><circle cx="0" cy="-74" r="11"/><path d="M-4 -62 L4 -62 L6 -22 L-6 -22Z"/><path d="M-2 -58 L-46 -86 L-42 -92 L0 -66Z"/><path d="M2 -58 L46 -86 L42 -92 L0 -66Z"/><path d="M-6 -24 L-34 0 L-6 0Z"/><path d="M4 -24 L34 -2 L36 4 L0 -16Z"/><rect x="-60" y="0" width="120" height="6" rx="3" fill="#5d3f7a"/></g>
-        </svg></div>
-        <div class="word" aria-label="Respira"></div>
-        <div class="ov"><p>Clases al amanecer, en grupo o privadas</p><span class="pill" style="background:#3b2450;color:#fff">Reserva tu primera clase</span></div>
-      </div>
-    </div>
+    <div><p>Cualquier web puede llevar animaciones. He preparado ocho ideas funcionando para que veas lo que puedo hacer con tu negocio, tu proyecto o tu idea.</p>
+    <div class="cta"><a class="btn" href="inspirate.html">Inspírate con 8 ideas</a><a class="btn alt" href="ejemplos.html">Ver ejemplos reales</a></div></div>
   </div>
 </section>
 
@@ -661,6 +353,25 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
   </div>
 </section>
 
+<section class="band plataformas" id="plataformas">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>¿Y por qué no hacerla con Wix o Shopify?</h2>
+      <p>Puedes, y a veces es buena idea. Si no sabes programar y quieres empezar ya, Wix, Squarespace o Shopify te permiten montar una web básica en unas horas con plantillas visuales. Pero tienen límites claros si tu proyecto crece.</p>
+    </div>
+    <div class="limites rv">
+      <div><h3>Que se vea profesional lleva tiempo</h3><p>Mover bloques es fácil. Combinar bien los colores, escribir textos claros y elegir buenas fotos sigue pidiendo tiempo y buen ojo.</p></div>
+      <div><h3>El precio suele subir al renovar</h3><p>Las ofertas de entrada suelen valer solo para el primer periodo. Después pagas la tarifa normal mientras quieras tener la web publicada.</p></div>
+      <div><h3>No puedes mudarla tal cual</h3><p>Puedes llevarte tu dominio y parte del contenido, pero la web está hecha para funcionar en su plataforma. Si se queda cara o lenta, toca rehacerla en otro sitio.</p></div>
+    </div>
+    <div class="elige rv">
+      <div><h3>Elige una plataforma si…</h3><ul><li>Quieres probar una idea por tu cuenta</li><li>Te basta con el diseño de una plantilla</li><li>Te va bien pagar una cuota mientras tengas la web</li></ul></div>
+      <div class="yo"><h3>Cuenta conmigo si…</h3><ul><li>Quieres un diseño propio sin tener que aprender a hacerlo</li><li>Prefieres pagar la web una vez; después, solo el dominio y el alojamiento si los necesitas</li><li>Quieres el código en tus manos para llevártela a donde quieras</li></ul><a class="btn" href="presupuesto.html">Pide presupuesto</a></div>
+    </div>
+    <p class="fine">Wix, Squarespace y Shopify son marcas de sus dueños y no tengo relación con ellas. Datos consultados en sus páginas de ayuda en diciembre de 2026; las condiciones pueden cambiar.</p>
+  </div>
+</section>
+
 <section class="band" id="planes" style="background:var(--soft)">
   <div class="wrap">
     <div class="intro con-mascota rv">
@@ -690,7 +401,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <p class="pitch">Sabes lo que quieres y prefieres pagar una sola vez.</p>
         <ul><li>Definimos lo que necesitas y te doy un precio cerrado</li><li>Pagas el 30 % al empezar y el resto al recibir la web</li><li>Al completar el pago te entrego todo el código</li><li>La web es 100 % tuya, con 3 meses de garantía</li></ul>
         <p class="ideal"><strong>Ideal si</strong> tienes la idea clara y quieres ser dueño de tu web desde el principio.</p>
-        <a class="btn" href="#contacto" data-plan="Pago único">Quiero esta opción</a>
+        <a class="btn" href="presupuesto.html?pago=unico">Quiero esta opción</a>
       </article>
       <article class="plan rv" id="plazos">
         <span class="badge">Pago a plazos</span>
@@ -698,7 +409,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <p class="pitch">¿No puedes pagarlo todo ahora? Que el dinero no frene tu idea.</p>
         <ul><li>Tú propones los plazos, con un máximo de 6 meses</li><li>Sin intereses: pagas lo mismo, pero poco a poco</li><li>Usas tu web mientras la vas pagando</li><li>El código es mío hasta el último pago; después, 100 % tuyo</li></ul>
         <p class="ideal"><strong>Ideal si</strong> estás empezando y vas justo de dinero. Tú consigues tu web y yo, con suerte, gano un amigo.</p>
-        <a class="btn alt" href="#contacto" data-plan="Pago a plazos">Quiero esta opción</a>
+        <a class="btn alt" href="presupuesto.html?pago=plazos">Quiero esta opción</a>
       </article>
       <article class="plan rv">
         <span class="badge">Para ayer</span>
@@ -706,7 +417,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <p class="pitch">Tienes una fecha límite encima y necesitas la web ya.</p>
         <ul><li>Me dices qué necesitas y para cuándo</li><li>Calculo las horas de trabajo con un 30 % de recargo por urgencia</li><li>Un precio único y fijo, sin sorpresas</li><li>Pagas el 50 % al empezar y el resto al entregar</li></ul>
         <p class="ideal"><strong>Ideal si</strong> tienes un lanzamiento, un evento o una entrega a la vuelta de la esquina.</p>
-        <a class="btn alt" href="#contacto" data-plan="Trabajo urgente">Quiero esta opción</a>
+        <a class="btn alt" href="presupuesto.html?pago=urgente">Quiero esta opción</a>
       </article>
       <article class="plan rv" id="gratis">
         <span class="badge">Proyectos especiales</span>
@@ -714,7 +425,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <p class="pitch">¿Tu proyecto ayuda a otros o quieres que forme parte de él? Cuéntame tu idea.</p>
         <ul><li>Para asociaciones y proyectos benéficos</li><li>O si me invitas a formar parte de tu emprendimiento</li><li>Hablamos y acordamos por escrito qué aporta cada uno</li><li>Elijo unos pocos proyectos, según el tiempo que tenga</li></ul>
         <p class="ideal"><strong>Ideal si</strong> tienes una buena causa o buscas a alguien que se sume a tu proyecto con la parte web. El dominio y el alojamiento de pago, si hacen falta, van aparte.</p>
-        <a class="btn alt" href="#contacto" data-plan="Colaboración gratuita">Cuéntame tu proyecto</a>
+        <a class="btn alt" href="presupuesto.html?pago=gratis">Cuéntame tu proyecto</a>
       </article>
     </div>
     <div class="servicios">
@@ -722,7 +433,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
     <div>
     <div class="care rv" id="mantenimiento">
       <div><span class="badge">Después de entregarla</span><h3>Mantenimiento, desde 50 € al mes</h3><p>Me encargo de que tu web siga funcionando: gestión del dominio y el alojamiento, copias de seguridad, actualizaciones y un cambio pequeño al mes. Sin permanencia: lo dejas cuando quieras.</p></div>
-      <a class="btn" href="#contacto" data-plan="Mantenimiento mensual">Me interesa</a>
+      <a class="btn" href="presupuesto.html?extra=mantenimiento">Me interesa</a>
     </div>
     <div class="extras rv" id="extras">
       <span class="badge">Extras</span>
@@ -736,6 +447,10 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <p><strong>Incluido gratis en todas las webs:</strong> doy de alta tu web en Google Search Console, envío el mapa del sitio y compruebo que Google la encuentra.</p>
     </div>
     </div>
+    </div>
+    <div class="care rv" id="ejemplo-presupuesto">
+      <div><h3>Sin sorpresas: mira cómo es un presupuesto</h3><p>Qué incluye, qué no, cuándo se entrega y qué pasa si pides algo más a mitad del proyecto.</p></div>
+      <a class="btn alt" href="ejemplo-presupuesto.html">Ver un ejemplo</a>
     </div>
     <p class="fine rv">Precios orientativos para proyectos sencillos; cada proyecto se presupuesta antes de empezar. *El dominio y el alojamiento los pagas aparte, directamente a su proveedor; el importe es una referencia y depende del proveedor que elijas.</p>
   </div>
@@ -761,6 +476,9 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <details><summary>¿Y el alojamiento, cuánto cuesta?</summary><p>Muchas veces, nada. El alojamiento es el servicio que mantiene tu web en línea, y una página de presentación, un portfolio, un CV o un catálogo sencillo suelen funcionar con un plan gratuito: solo pagarías el dominio, si quieres uno propio. Una tienda online, un sistema de reservas o una web a medida pueden necesitar un alojamiento de pago. En esos casos, dominio y alojamiento juntos suelen costar entre 60 y 120 € al año, es decir, de 5 a 10 € al mes. Lo pagas directamente al proveedor, y antes de empezar te digo qué necesita tu web.</p></details>
       <details><summary>¿Me puedes crear un correo con mi dominio?</summary><p>Sí. Si tienes dominio propio, te creo un correo como hola@tunegocio.es, que da más confianza que uno gratuito. Lo configuro para que tus mensajes no lleguen a spam y lo dejo listo en tu teléfono y tu computadora. Cuesta 30 € una sola vez. El buzón puede ser gratis o costar unos euros al mes por persona, según el proveedor que elijas; ese coste lo pagas tú directamente al proveedor.</p></details>
       <details><summary>¿La web será mía?</summary><p>Sí, 100 % tuya. Al completar el pago te entrego todo el código, y no lleva mi nombre, firmas ni enlaces. Solo la muestro en mi propio portfolio.</p></details>
+      <details><summary>¿Cómo nos comunicamos durante el proyecto?</summary><p>Todo es en remoto, así que da igual en qué parte de España estés. Para dudas rápidas podemos hablar por WhatsApp.</p><p>Mientras desarrollo tu web, este es mi horario:</p><ul><li><strong>Horario:</strong> de lunes a domingo, de 16:00 a 23:00 (hora peninsular española).</li><li><strong>Respuesta:</strong> dentro de ese horario puedo tardar hasta 1 hora.</li><li><strong>Fuera de horario:</strong> escríbeme cuando quieras. Todos los mensajes tienen respuesta, y te contesto cuando vuelva a empezar el horario.</li><li><strong>Exámenes o días libres:</strong> te aviso antes y te digo cuándo vuelvo a contestar.</li></ul><p>Los acuerdos quedan siempre por correo: te envío un resumen y me respondes que lo has recibido y que estás de acuerdo. Así los dos tenemos claro lo que se ha decidido, y empiezo esa parte cuando me lo confirmas.</p></details>
+      <details><summary>¿Qué pasa si tardo en enviarte los textos o las fotos?</summary><p>No pasa nada, pero la fecha de entrega se mueve los mismos días. El plazo empieza a contar cuando tengo el anticipo y todo tu material, también en los trabajos urgentes. En el presupuesto te digo qué necesito y para cuándo.</p><p>Si te falta algo, dímelo al principio: puedo proponerte textos o imágenes y te digo antes si cambia el precio.</p></details>
+      <details><summary>¿Puedo pedir cambios a mitad del proyecto?</summary><p>Sí. Los ajustes de diseño entran en las dos rondas incluidas. Si quieres añadir algo que no estaba en el presupuesto, te digo antes cuánto cuesta y cuántos días suma, y tú decides. También podemos dejarlo para después de publicar.</p><p>Lo tienes explicado en este <a href="ejemplo-presupuesto.html">ejemplo de presupuesto</a>.</p></details>
       <details><summary>¿Podré cambiar cosas yo después?</summary><p>Sí, y te enseño a hacerlo. Según lo que vayas a cambiar y lo cómodo que te sientas, preparo tu web con una de estas opciones:</p><ul><li><strong>Google Sheets:</strong> cambias precios, productos u horarios en una hoja de cálculo y la web se actualiza con esos datos. Es la más sencilla.</li><li><strong>Panel privado (headless CMS):</strong> cambias textos, fotos y secciones desde una página con usuario y contraseña, sin tocar el código ni estropear el diseño.</li><li><strong>Firebase:</strong> una base de datos de Google para información que cambia al momento, como reservas, pedidos o existencias.</li><li><strong>Archivo JSON:</strong> un archivo de texto ordenado con tus datos, que editas y vuelves a subir. Va bien si cambias poco y no te asusta lo técnico.</li></ul><p>Son opcionales: te recomiendo la que mejor encaje y la incluyo en el presupuesto.</p><p>¿Prefieres que me encargue yo? Con el <a href="#mantenimiento">mantenimiento, desde 50 € al mes</a>, tienes un cambio pequeño al mes, copias de seguridad y actualizaciones, sin permanencia. Para cambios más grandes o secciones nuevas, te preparo un presupuesto aparte.</p></details>
       <details><summary>¿Qué pasa si algo falla después de la entrega?</summary><p>Durante los 3 primeros meses corrijo gratis cualquier error de la web: un botón que no funciona, un formulario que no envía o algo que se ve mal en el teléfono. Además, tienes 15 días para pedirme retoques pequeños de textos o fotos. No incluye funciones nuevas ni fallos causados por cambios de otras personas o por el proveedor de alojamiento. Si quieres que siga pendiente de tu web, tienes el <a href="#mantenimiento">mantenimiento, desde 50 € al mes</a>.</p></details>
       <details><summary>¿Se verá bien en el teléfono y saldrá en Google?</summary><p>La adapto a teléfonos, tabletas y computadoras, y la preparo para que Google la entienda y cargue rápido. Además, la doy de alta en Google Search Console para comprobar que aparece en sus resultados. Lo que nadie puede garantizarte es una posición concreta en los resultados.</p></details>
@@ -797,7 +515,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
       <h2>¿Tienes algo entre manos? Cuéntamelo</h2>
       <p class="lead">Una web nueva, renovar la que ya tienes o hacerle cambios: escríbeme y te preparo una propuesta con presupuesto, sin compromiso.</p>
       <ol class="after"><li>Me cuentas tu idea con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
-      <dl><dt>Correo</dt><dd><a href="mailto:familiahuizarcastro@gmail.com">familiahuizarcastro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, a cualquier hora</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
+      <dl><dt>Correo</dt><dd><a href="mailto:familiahuizarcastro@gmail.com">familiahuizarcastro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
     </div>
     <form id="f" class="rv" novalidate>
       <div class="two">
@@ -823,171 +541,39 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 
 <footer class="band" style="padding-block:28px">
   <span>Tu web a precio de estudiante</span>
-  <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">GitHub</a> · <button class="lnk" type="button" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></span>
-  <span>Los negocios de los ejemplos son ficticios.</span>
+  <div class="fl"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">GitHub</a><button class="lnk" type="button" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
+  <span>Los negocios de «Inspírate» y del antes y después son ficticios.</span>
 </footer>
 
+<script src="web.js?v=1"></script>
 <script>
 {
-document.documentElement.classList.add('js');
-const NS='http://www.w3.org/2000/svg';
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* enlaces antiguos: index.html#ejemplos y #ej-… */
+if(/^#ej(-|emplos$)/.test(location.hash))location.replace('inspirate.html'+(location.hash==='#ejemplos'?'':location.hash));
 
 /* hero fan */
-const fanData=[['Café Altura','#ff9a5a','#7a3b1e','ej-cafe'],['Copa Futsal','#ff7a2f','#2563c9','ej-futsal'],['Pulso','#ff5a4e','#2b44ff','ej-pulso'],['Tu Taller','#8ec5ff','#e63b2e','ej-moto'],['Casa Lumbre','#f6efe6','#c0643a','ej-lumbre'],['Huerto Vivo','#cfeec0','#2d8a4e','ej-huerto'],['Rifa fin de curso','#9fd3ff','#ffc21a','ej-rifa'],['Estudio Aire','#f7a8b8','#3b2450','ej-aire']];
+const fanData=[['Café Altura','#ff9a5a','#7a3b1e','ej-cafe','Una cafetería de especialidad'],['Copa Futsal','#ff7a2f','#2563c9','ej-futsal','Un torneo de fútbol sala'],['Pulso','#ff5a4e','#2b44ff','ej-pulso','El lanzamiento de un producto'],['Tu Taller','#8ec5ff','#e63b2e','ej-moto','Un taller de motos y repuestos'],['Casa Lumbre','#f6efe6','#c0643a','ej-lumbre','Un portafolio de arquitectura'],['Huerto Vivo','#cfeec0','#2d8a4e','ej-huerto','Una causa o proyecto social'],['Rifa fin de curso','#9fd3ff','#ffc21a','ej-rifa','Una rifa para un viaje escolar'],['Estudio Aire','#f7a8b8','#3b2450','ej-aire','Un estudio de yoga']];
 const fan=document.getElementById('fan');
-fan.innerHTML=fanData.map((d,i)=>`<a href="#${d[3]}" data-i="${i}" aria-label="${document.querySelector('#'+d[3]+' .note h3').textContent}"><div class="wb"><b></b><b></b><b></b></div><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="${d[1]}"/><circle cx="${60+i*28}" cy="80" r="34" fill="#fff" opacity=".55"/><path d="M0 170 Q75 ${120+i*8} 150 160 T300 150 V220 H0Z" fill="${d[2]}"/><rect x="18" y="20" width="110" height="12" rx="6" fill="#fff" opacity=".9"/><rect x="18" y="40" width="70" height="8" rx="4" fill="#fff" opacity=".6"/></svg></a>`).join('');
+fan.innerHTML=fanData.map((d,i)=>`<a href="inspirate.html#${d[3]}" data-i="${i}" aria-label="${d[4]}"><div class="wb"><b></b><b></b><b></b></div><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="${d[1]}"/><circle cx="${60+i*28}" cy="80" r="34" fill="#fff" opacity=".55"/><path d="M0 170 Q75 ${120+i*8} 150 160 T300 150 V220 H0Z" fill="${d[2]}"/><rect x="18" y="20" width="110" height="12" rx="6" fill="#fff" opacity=".9"/><rect x="18" y="40" width="70" height="8" rx="4" fill="#fff" opacity=".6"/></svg></a>`).join('');
 const fanCards=[...fan.children];
-document.querySelectorAll('.win .wb').forEach(w=>w.insertAdjacentHTML('beforeend','<span class="ej">Ejemplo ficticio</span>'));
 
-/* scene 1: café parallax */
-const cafeSvg=document.querySelector('#cafe svg');
-const ridge=(base,amp,n)=>{let d=`M-40 760 L-40 ${base}`;let px=-40,py=base;for(let i=1;i<=n;i++){const x=-40+i*880/n,y=base-amp*(.3+rnd()*.7)*(i%2?1:.45);d+=` Q${(px+x)/2} ${py-(i%2?amp*.15:0)} ${x} ${y}`;px=x;py=y}return d+' L840 760Z'};
-const layers=[[250,90,7,'#f4b48a',22],[300,110,6,'#d9875c',55],[350,100,5,'#a85a36',95],[410,80,6,'#5e2f1a',150]];
-let cafeHTML=`<defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd49a"/></linearGradient></defs><rect width="800" height="500" fill="url(#csky)"/><circle id="csun" cx="560" cy="300" r="60" fill="#fff1c9"/>`;
-layers.forEach((l,i)=>{cafeHTML+=`<g class="ly" data-k="${l[4]}"><path d="${ridge(l[0],l[1],l[2])}" fill="${l[3]}"/>`;
-  if(i===3){for(let x=-20;x<840;x+=46){const y=l[0]+40+rnd()*30;cafeHTML+=`<g transform="translate(${x} ${y})"><circle r="20" fill="#2f5a2a"/><circle cx="-8" cy="-6" r="12" fill="#3f7a35"/><circle cx="6" cy="4" r="3.5" fill="#c8312a"/><circle cx="-4" cy="9" r="3.5" fill="#c8312a"/></g>`}}
-  cafeHTML+='</g>'});
-cafeSvg.innerHTML=cafeHTML;
-const cafeLy=[...cafeSvg.querySelectorAll('.ly')],csun=cafeSvg.querySelector('#csun'),cafeOv=document.querySelector('#cafe .ov');
 
-/* scene 2 */
-const pView=document.getElementById('pulso'),hp=pView.querySelector('.hp'),cupL=pView.querySelector('#cupL'),cupR=pView.querySelector('#cupR');
-const caps=[...pView.querySelectorAll('.cap div')],pdots=[...pView.querySelectorAll('.dots i')];
-const pCols=[[255,90,78],[43,68,255],[22,24,48]];
-let pStage=-1;
-
-/* scene 3 */
-const houses=[['Casa Brisa','Menorca','#f2b38a','#2f6b4f'],['Casa Duna','Cádiz','#9ccbe8','#d9a066'],['Casa Patio','Granada','#ffd27a','#b8462e'],['Casa Niebla','Asturias','#c9d7d0','#40584e'],['Casa Lago','Annecy','#b8c6ff','#5a4632'],['Casa Roca','Oporto','#ffb29e','#6b6b6b']];
-const track=document.querySelector('#lumbre .track'),lView=document.getElementById('lumbre');
-track.innerHTML=houses.map((h,i)=>`<div class="card"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMax slice"><rect width="300" height="260" fill="${h[2]}"/><circle cx="${70+i*30}" cy="60" r="26" fill="#fff" opacity=".6"/><g class="par"><rect x="-40" y="196" width="400" height="80" fill="#e8dccb"/><rect x="70" y="${96+i%2*14}" width="${150+i%3*14}" height="${100-i%2*14}" fill="#fbf7f1"/><rect x="60" y="${88+i%2*14}" width="${170+i%3*14}" height="12" fill="${h[3]}"/><rect x="${90}" y="${126+i%2*8}" width="44" height="38" fill="#ffcf6b"/><rect x="${150}" y="${126+i%2*8}" width="44" height="70" fill="#3d2b22"/><rect x="152" y="${128+i%2*8}" width="4" height="66" fill="#ffcf6b" opacity=".7"/><circle cx="${250+i%2*8}" cy="150" r="30" fill="${h[3]}"/><rect x="${247+i%2*8}" y="170" width="6" height="28" fill="#5a3d2b"/></g></svg><p>${h[0]}<small>${h[1]}</small></p></div>`).join('');
-const pars=[...track.querySelectorAll('.par')];
-
-/* scene 4 */
-const hSvg=document.querySelector('#huerto svg');
-hSvg.innerHTML=`<path d="M20 400 Q200 360 400 390 T800 380 V420 H0Z" fill="#9fd889"/><path id="route0" d="M60 360 C180 360 170 210 290 220 S430 360 530 300 S650 170 740 190" fill="none" stroke="#2d8a4e" stroke-opacity=".2" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/><path id="route" d="M60 360 C180 360 170 210 290 220 S430 360 530 300 S650 170 740 190" fill="none" stroke="#1f7a40" stroke-width="10" stroke-linecap="round"/><g id="trees"></g>`;
-const route=hSvg.querySelector('#route'),rLen=route.getTotalLength();
-route.style.strokeDasharray=rLen;route.style.strokeDashoffset=rLen;
-const stops=[0,.33,.66,1],tg=hSvg.querySelector('#trees');
-tg.innerHTML=stops.map(t=>{const pt=route.getPointAtLength(rLen*t);return `<g transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})"><circle r="13" fill="#fff" stroke="#1f7a40" stroke-width="5"/><g class="tr" style="transform-origin:0 -14px;transform:scale(0)"><rect x="-3" y="-40" width="6" height="28" fill="#6b4a2b"/><circle cx="0" cy="-52" r="22" fill="#2d8a4e"/><circle cx="-10" cy="-60" r="11" fill="#45a862"/></g></g>`}).join('');
-const trees=[...tg.querySelectorAll('.tr')];
-const n1=document.getElementById('n1'),n2=document.getElementById('n2'),n3=document.getElementById('n3');
-const T=LW.T;let fmt,money;
-const setFmt=()=>{const loc=LW.lang()==='en'?'en-GB':'es-ES';fmt=new Intl.NumberFormat(loc);money=new Intl.NumberFormat(loc,{style:'currency',currency:'EUR',maximumFractionDigits:0})};setFmt();
-
-/* scene 5 */
-const word=document.querySelector('#aire .word');
-const buildWord=()=>{word.innerHTML=[...T('RESPIRA','BREATHE')].map(c=>`<span>${c}</span>`).join('');letters=[...word.children]};let letters;buildWord();
-const reveal=document.querySelector('#aire .reveal'),aOv=document.querySelector('#aire .ov'),asun=document.getElementById('asun');
-
-/* futsal */
-const fsv=document.querySelector('#futsal svg'),court=document.querySelector('#futsal .court');
-const homeP=[[24,110],[232,64],[272,140],[320,92]],awayP=[[376,110],[120,70],[180,160],[250,112]];
-const pl=(a,c)=>a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#111827" stroke-width="2.5"/>`).join('');
-fsv.innerHTML=`<rect x="10" y="10" width="380" height="200" fill="#2563c9" stroke="#fff" stroke-width="3"/><rect x="10" y="10" width="380" height="200" fill="none" stroke="#1d4fa8" stroke-width="10" transform="translate(0 0)" opacity="0"/><line x1="200" y1="10" x2="200" y2="210" stroke="#fff" stroke-width="3"/><circle cx="200" cy="110" r="30" fill="none" stroke="#fff" stroke-width="3"/><path d="M10 50 Q80 50 80 110 Q80 170 10 170" fill="none" stroke="#fff" stroke-width="3"/><path d="M390 50 Q320 50 320 110 Q320 170 390 170" fill="none" stroke="#fff" stroke-width="3"/><rect x="0" y="90" width="10" height="40" fill="#fff" opacity=".35" stroke="#fff" stroke-width="2"/><rect x="390" y="90" width="10" height="40" fill="#fff" opacity=".35" stroke="#fff" stroke-width="2"/>${pl(homeP,'#ffffff')}${pl(awayP,'#ffd23f')}<circle id="ball" r="6" fill="#fff" stroke="#111827" stroke-width="2.5" cx="200" cy="110"/>`;
-const ball=fsv.querySelector('#ball'),sh=document.getElementById('sh'),stE=document.getElementById('st');
-const K=[[0,200,110],[.12,232,64],[.25,272,140],[.4,392,108],[.46,200,110],[.56,120,70],[.65,8,112],[.71,200,110],[.8,272,140],[.9,392,100],[1,392,100]];
-let lastH=0,lastT=0;
-const hit=el=>{el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),700)};
-
-/* moto */
-const msv=document.querySelector('#moto svg');
-let far='',mid='',near='';
-for(let x=0;x<2600;){const w=50+rnd()*40,h=80+rnd()*120;far+=`<rect x="${x.toFixed(0)}" y="${(410-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#a8c8ee"/>`;x+=w+4}
-for(let x=20;x<2600;){const w=90+rnd()*60,h=120+rnd()*140;
-  if(x>860&&x<1000){mid+=`<g transform="translate(${x.toFixed(0)} 0)"><rect y="250" width="190" height="160" fill="#1a1c24"/><rect y="236" width="190" height="34" fill="#e63b2e"/><text x="95" y="260" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="20" fill="#fff">TU TALLER</text><rect x="20" y="296" width="150" height="114" fill="#ffe39a"/><rect x="20" y="296" width="150" height="14" fill="#c9c2ad"/></g>`;x+=210;continue}
-  let win='';for(let wy=410-h+16;wy<390;wy+=28)for(let wx=12;wx<w-18;wx+=26)win+=`<rect x="${(x+wx).toFixed(0)}" y="${wy.toFixed(0)}" width="14" height="16" fill="${rnd()>.6?'#ffe39a':'#6c7a9c'}"/>`;
-  mid+=`<rect x="${x.toFixed(0)}" y="${(410-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#4f5d7e"/>${win}`;x+=w+14+rnd()*30}
-near=`<rect x="0" y="398" width="2600" height="14" fill="#8c93a3"/><rect x="0" y="410" width="2600" height="100" fill="#2b2d35"/>`;
-for(let x=0;x<2600;x+=90)near+=`<rect x="${x}" y="456" width="44" height="6" fill="#f2f2f2"/>`;
-const wheel=(cx,id)=>`<g transform="translate(${cx} 110)"><circle r="42" fill="#1b1b1f"/><circle r="28" fill="none" stroke="#cfd2dc" stroke-width="4"/><g id="${id}">${[0,72,144,216,288].map(a=>`<line x1="0" y1="0" x2="0" y2="-27" stroke="#cfd2dc" stroke-width="3" transform="rotate(${a})"/>`).join('')}</g><circle r="6" fill="#e63b2e"/></g>`;
-msv.innerHTML=`<defs><linearGradient id="msk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ff"/><stop offset="1" stop-color="#e3f0ff"/></linearGradient></defs><rect width="800" height="500" fill="url(#msk)"/><g class="ml" data-k=".2">${far}</g><g class="ml" data-k=".55">${mid}</g><g class="ml" data-k="1">${near}</g>
-<g id="bike" transform="translate(270 288)"><ellipse cx="115" cy="152" rx="150" ry="8" fill="rgba(0,0,0,.3)"/><path d="M60 100 L-20 88" stroke="#b9b9c4" stroke-width="10" stroke-linecap="round"/><line x1="0" y1="110" x2="95" y2="92" stroke="#2a2a30" stroke-width="11" stroke-linecap="round"/>${wheel(0,'w1')}${wheel(230,'w2')}<line x1="178" y1="28" x2="230" y2="110" stroke="#9aa0ad" stroke-width="9" stroke-linecap="round"/><rect x="72" y="60" width="82" height="48" rx="9" fill="#3a3a44"/><rect x="84" y="70" width="30" height="24" rx="5" fill="#5a5a66"/><path d="M90 40 Q130 8 178 32 L168 62 L96 62Z" fill="#e63b2e"/><path d="M110 26 Q132 16 160 24" stroke="#ff8a7f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 44 Q50 30 96 40 L96 54 L26 58Z" fill="#1b1b1f"/><path d="M22 48 L-22 38 L26 56Z" fill="#e63b2e"/><line x1="166" y1="12" x2="196" y2="6" stroke="#1b1b1f" stroke-width="6" stroke-linecap="round"/><circle cx="202" cy="36" r="11" fill="#ffe9a6" stroke="#1b1b1f" stroke-width="3"/></g>`;
-const mLy=[...msv.querySelectorAll('.ml')],bike=msv.querySelector('#bike'),w1=msv.querySelector('#w1'),w2=msv.querySelector('#w2');
-const prods=[...document.querySelectorAll('#moto .prod div')];let mStage=-1;
-
-/* rifa: autocar, avión y crucero */
-const rsv=document.querySelector('#rifa svg');
-const bw=cx=>`<g transform="translate(${cx} 128)"><circle r="11" fill="#22252e"/><g class="bwr"><line x1="-7" y1="0" x2="7" y2="0" stroke="#cfd2dc" stroke-width="3"/><line x1="0" y1="-7" x2="0" y2="7" stroke="#cfd2dc" stroke-width="3"/></g></g>`;
-const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><circle cx="0" cy="0" r="16"/><circle cx="18" cy="-8" r="20"/><circle cx="40" cy="0" r="15"/><rect x="0" y="0" width="40" height="15"/></g>`;
-rsv.innerHTML=`<g opacity=".9">${cloud(150,30,1)}${cloud(430,20,.8)}${cloud(650,45,.9)}</g>
-<g class="sc" id="sLand"><path d="M0 120 Q200 95 400 115 T800 110 V170 H0Z" fill="#8fd17a"/><rect x="0" y="134" width="800" height="22" fill="#4a4f5c"/><line x1="0" y1="145" x2="800" y2="145" stroke="#fff" stroke-width="3" stroke-dasharray="20 18"/>
-<g transform="translate(18 62)"><rect width="78" height="72" fill="#f2e6d0"/><path d="M-6 0 L39 -26 L84 0Z" fill="#c0392b"/><rect x="30" y="40" width="18" height="32" fill="#7a4a2a"/><rect x="8" y="14" width="16" height="14" fill="#9fd3ff"/><rect x="54" y="14" width="16" height="14" fill="#9fd3ff"/></g>
-<g transform="translate(690 70)"><rect width="100" height="64" fill="#dfe6f0"/><rect y="0" width="100" height="10" fill="#2b44ff"/><rect x="40" y="-34" width="12" height="34" fill="#b8c2d6"/><rect x="32" y="-46" width="28" height="14" rx="3" fill="#2b44ff"/>${[0,1,2,3].map(i=>`<rect x="${8+i*23}" y="20" width="16" height="30" fill="#9fd3ff"/>`).join('')}</g></g>
-<g class="sc" id="sSky" opacity="0"><path d="M0 150 Q200 140 400 150 T800 148 V170 H0Z" fill="#b9dca9" opacity=".6"/><g transform="translate(700 104)" fill="#e9d8b8"><rect width="70" height="40"/><path d="M8 0 Q35 -40 62 0Z"/><rect x="30" y="-50" width="10" height="14"/></g></g>
-<g class="sc" id="sSea" opacity="0"><rect x="0" y="118" width="800" height="52" fill="#2f86c9"/><path d="M0 126 Q20 120 40 126 T80 126 T120 126 T160 126 T200 126 T240 126 T280 126 T320 126 T360 126 T400 126 T440 126 T480 126 T520 126 T560 126 T600 126 T640 126 T680 126 T720 126 T760 126 T800 126" fill="none" stroke="#bfe3ff" stroke-width="2.5"/><path d="M640 122 Q700 60 790 122Z" fill="#c9a874"/>${[[676,96],[700,84],[724,92],[748,100],[712,104]].map(([x,y])=>`<rect x="${x}" y="${y}" width="16" height="14" fill="#fff"/>`).join('')}<circle cx="708" cy="80" r="8" fill="#2b44ff"/></g>
-<g id="vBus"><rect x="0" y="86" width="120" height="44" rx="10" fill="#ffc21a"/><rect x="0" y="114" width="120" height="6" fill="#14213d"/>${[0,1,2,3].map(i=>`<rect x="${10+i*22}" y="94" width="17" height="15" rx="3" fill="#cfeaff"/>`).join('')}<rect x="98" y="94" width="16" height="22" rx="3" fill="#cfeaff"/><rect x="114" y="112" width="8" height="8" rx="2" fill="#fff1b3"/><text x="44" y="127" font-size="9" font-weight="700" fill="#14213d" text-anchor="middle" font-family="Inter,sans-serif">ESCOLAR</text>${bw(24)}${bw(96)}</g>
-<g id="vPlane" opacity="0"><path d="M30 -6 L-18 -40 L-30 -40 L-4 -6Z" fill="#c9d3e6"/><ellipse cx="0" cy="0" rx="62" ry="12" fill="#fff"/><path d="M-50 -4 L-66 -30 L-54 -30 L-36 -6Z" fill="#ff5a4e"/><rect x="-56" y="2" width="106" height="4" fill="#ff5a4e"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${-28+i*12}" cy="-3" r="2.6" fill="#2b44ff"/>`).join('')}<path d="M54 -6 Q64 -2 60 4" fill="#2b44ff"/><path d="M24 4 L-20 30 L-32 30 L-4 4Z" fill="#dfe5f2"/></g>
-<g id="vShip" opacity="0"><path d="M0 0 L150 0 L132 26 L12 26Z" fill="#14213d"/><rect x="0" y="-4" width="150" height="6" fill="#ff5a4e"/><rect x="18" y="-22" width="110" height="18" fill="#fff"/><rect x="36" y="-38" width="74" height="16" fill="#fff"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${28+i*13}" cy="-13" r="2.6" fill="#2b44ff"/>`).join('')}<rect x="58" y="-54" width="12" height="16" fill="#ff5a4e"/><rect x="78" y="-54" width="12" height="16" fill="#ff5a4e"/></g>`;
-const vBus=rsv.querySelector('#vBus'),vPlane=rsv.querySelector('#vPlane'),vShip=rsv.querySelector('#vShip'),bwr=[...rsv.querySelectorAll('.bwr')];
-const scn=[rsv.querySelector('#sLand'),rsv.querySelector('#sSky'),rsv.querySelector('#sSea')],veh=[vBus,vPlane,vShip];
-const legs=[...document.querySelectorAll('#rifa .legs span')];
-const tix=document.querySelector('#rifa .tix');
-tix.innerHTML=Array.from({length:30},(_,i)=>`<span>${String(i*40+13).padStart(4,'0')}</span>`).join('');
-const tCells=[...tix.children],tOrder=tCells.map((_,i)=>i).sort(()=>rnd()-.5);
-const rm=document.getElementById('rm'),rb=document.getElementById('rb'),rg=document.getElementById('rg');
-let rSold=-1,rStage=-1;
-
-const scenes={
-  rifa(p){const q=clamp(p/.9),f=q*.92,sold=Math.round(f*1200),st=Math.min(2,Math.floor(q*3)),t=clamp(q*3-st);
-    if(st!==rStage){rStage=st;scn.forEach((g,i)=>g.style.opacity=i===st?1:(st===1&&i===0?.0:0));veh.forEach((v,i)=>v.setAttribute('opacity',i===st?1:0));legs.forEach((l,i)=>{l.classList.toggle('on',i===st);l.classList.toggle('done',i<st)})}
-    if(st===0){vBus.setAttribute('transform',`translate(${lerp(100,560,t).toFixed(1)} ${(Math.sin(p*80)).toFixed(2)})`);bwr.forEach(w=>w.setAttribute('transform',`rotate(${(p*1800).toFixed(0)})`))}
-    else if(st===1){vPlane.setAttribute('transform',`translate(${lerp(80,640,t).toFixed(1)} ${(112-Math.sin(t*Math.PI)*70).toFixed(1)}) rotate(${(Math.cos(t*Math.PI)*-12).toFixed(1)})`)}
-    else{vShip.setAttribute('transform',`translate(${lerp(30,470,t).toFixed(1)} ${(118+Math.sin(p*60)*1.5).toFixed(2)})`)}
-    rm.textContent=money.format(sold*5);rb.textContent=T(`${fmt.format(sold)} de 1.200 boletos`,`${fmt.format(sold)} of ${fmt.format(1200)} tickets`);rg.style.width=(q*92).toFixed(1)+'%';
-    const n=Math.round(f*30);if(n!==rSold){rSold=n;tOrder.forEach((c,i)=>tCells[c].classList.toggle('v',i<n))}},
-  futsal(p){court.style.transform=`rotateX(${lerp(55,18,clamp(p/.35)).toFixed(1)}deg)`;
-    let i=1;while(i<K.length-1&&K[i][0]<p)i++;const a=K[i-1],b=K[i],t=clamp((p-a[0])/Math.max(.001,b[0]-a[0]));
-    ball.setAttribute('cx',lerp(a[1],b[1],t).toFixed(1));ball.setAttribute('cy',lerp(a[2],b[2],t).toFixed(1));
-    const h=(p>=.4)+(p>=.9),tt=+(p>=.65);
-    if(h!==lastH){sh.textContent=h;if(h>lastH)hit(sh);lastH=h}if(tt!==lastT){stE.textContent=tt;if(tt>lastT)hit(stE);lastT=tt}},
-  moto(p){mLy.forEach(g=>g.setAttribute('transform',`translate(${(-p*+g.dataset.k*1600).toFixed(1)} 0)`));
-    const a=(p*2160).toFixed(1);w1.setAttribute('transform',`rotate(${a})`);w2.setAttribute('transform',`rotate(${a})`);
-    bike.setAttribute('transform',`translate(270 ${(288+Math.sin(p*90)*1.5).toFixed(2)})`);
-    const s=Math.min(prods.length-1,Math.floor(p*prods.length));if(s!==mStage){mStage=s;prods.forEach((d,i)=>d.classList.toggle('on',i===s))}},
-  cafe(p){cafeLy.forEach(g=>{g.setAttribute('transform',`translate(0 ${((p-.2)*+g.dataset.k).toFixed(1)})`)});
-    csun.setAttribute('cy',lerp(330,110,p).toFixed(1));
-    cafeOv.style.transform=`translateY(${(p*-50).toFixed(1)}px)`;},
-  pulso(p){const s=Math.min(2,Math.floor(p*3));
-    if(s!==pStage){pStage=s;caps.forEach((c,i)=>c.classList.toggle('on',i===s));pdots.forEach((d,i)=>d.classList.toggle('on',i===s))}
-    const seg=p*2,a=pCols[Math.min(1,Math.floor(seg))],b=pCols[Math.min(2,Math.floor(seg)+1)],t=seg>=2?1:seg%1;
-    pView.style.background=`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`;
-    hp.style.transform=`translate(-50%,-56%) rotate(${((p-.5)*-24).toFixed(1)}deg) scale(${(.85+Math.sin(p*Math.PI)*.2).toFixed(3)})`;
-    const open=clamp((p-.6)/.3)*40;cupL.setAttribute('transform',`translate(${-open} ${open*.4})`);cupR.setAttribute('transform',`translate(${open} ${open*.4})`);},
-  lumbre(p){const max=Math.max(0,track.scrollWidth-lView.clientWidth);
-    track.style.transform=`translateX(${(-p*max).toFixed(1)}px)`;
-    pars.forEach(g=>g.setAttribute('transform',`translate(${(p*-30).toFixed(1)} 0)`));},
-  huerto(p){const q=clamp(p/.8);route.style.strokeDashoffset=(rLen*(1-q)).toFixed(1);
-    trees.forEach((t,i)=>{t.style.transform=`scale(${clamp((p-stops[i]*.8)/.15).toFixed(3)})`});
-    const c=clamp(p/.95);
-    n1.textContent=fmt.format(Math.round(c*12480));n2.textContent=fmt.format(Math.round(c*860));n3.textContent=(c*45).toFixed(1);},
-  aire(p){const mid=(letters.length-1)/2,sp=clamp(p/.5);
-    letters.forEach((l,i)=>{l.style.transform=`translateX(${((i-mid)*sp*28).toFixed(1)}px)`});
-    word.style.opacity=(1-clamp((p-.55)/.25)).toFixed(3);
-    reveal.style.clipPath=`circle(${(clamp((p-.1)/.6)*80).toFixed(1)}% at 50% 50%)`;
-    asun.setAttribute('cy',lerp(330,210,p).toFixed(1));
-    const o=clamp((p-.6)/.2);aOv.style.opacity=o;aOv.style.transform=`translateY(${((1-o)*20).toFixed(1)}px)`;}
-};
-
-const demos=[...document.querySelectorAll('.demo')].map(d=>({d,st:d.querySelector('.stick'),m:d.querySelector('.meter i'),fn:scenes[d.dataset.s]}));
-const bar=document.getElementById('bar'),hero=document.getElementById('top'),stepsEl=document.getElementById('steps'),ln=stepsEl.querySelector('.ln');
+const T=LW.T;
+const hero=document.getElementById('top'),stepsEl=document.getElementById('steps'),ln=stepsEl.querySelector('.ln');
 let queued=false;
-const tick=()=>{queued=false;const vh=innerHeight,top=60;
-  const doc=document.documentElement;bar.style.transform=`scaleX(${clamp(scrollY/Math.max(1,doc.scrollHeight-vh)).toFixed(4)})`;
+const tick=()=>{queued=false;const vh=innerHeight;
   const hp2=clamp(scrollY/Math.max(1,hero.offsetHeight)),n=fanCards.length,w=fan.clientWidth;
   fanCards.forEach((c,i)=>{const off=i-(n-1)/2,cw=c.offsetWidth,spread=(w-cw)/(n-1)*(.62+hp2*.38);
     const x=w/2-cw/2+off*spread,y=Math.abs(off)*18-hp2*(40+(2-Math.abs(off))*26),r=off*(6-hp2*5);
     c.style.transform=`translate(${(x-c.offsetLeft).toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)`;c.style.zIndex=10-Math.abs(Math.round(off))});
-  for(const o of demos){const r=o.d.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
-    const p=clamp((top-r.top)/Math.max(1,r.height-o.st.offsetHeight));o.p=p;o.m.style.width=(p*100).toFixed(1)+'%';o.fn(p)}
   const sr=stepsEl.getBoundingClientRect();ln.style.transform=`scaleX(${clamp((vh*.85-sr.top)/(sr.height+vh*.3)).toFixed(3)})`;};
 const req=()=>{if(!queued){queued=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',req,{passive:true});
 const ro=new ResizeObserver(req);ro.observe(document.body);
 fanCards.forEach(c=>{c.style.left='0'});
-demos.forEach(o=>o.fn(0));
 tick();
 
 /* tipos: miniaturas */
@@ -1007,22 +593,9 @@ const wf={
 };
 document.querySelectorAll('svg[data-w]').forEach(s=>{s.innerHTML=wf[s.dataset.w]||''});
 
-/* reveals */
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
-else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
-
 /* antes y después */
 const ba=document.getElementById('ba'),bax=document.getElementById('bax');
 bax.addEventListener('input',()=>ba.style.setProperty('--x',bax.value+'%'));
-/* planes: preseleccionar forma de pago */
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('fp').value=a.dataset.plan}));
-/* contacto oculto: los botones que iban al formulario abren un correo */
-const mailLinks=document.getElementById('contacto').hidden?[...document.querySelectorAll('a[href="#contacto"]')]:[];
-const setMailto=()=>mailLinks.forEach(a=>{
-  const plan=a.dataset.plan,subj=T('Presupuesto web','Website quote')+(plan?': '+LW.t(plan):'');
-  const body=T(`Hola:\n\nMe gustaría pedir un presupuesto${plan?' con la opción «'+plan+'»':''}.\n\n¿Qué tipo de web necesito?: \n¿Para cuándo la necesito?: \nMi web actual (si tengo): \n\nCuéntame tu idea:\n\n\nGracias.`,
-    `Hello,\n\nI'd like to request a quote${plan?' for the "'+LW.t(plan)+'" option':''}.\n\nWhat type of website do I need?: \nWhen do I need it by?: \nMy current website (if any): \n\nMy idea:\n\n\nThanks.`);
-  a.href=`mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;a.target='_blank';a.rel='noopener'});
 /* compartir */
 const copyBtn=document.getElementById('copyBtn'),copyOk=document.getElementById('copyOk');
 copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shareTxt').textContent;
@@ -1030,8 +603,6 @@ copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shar
   catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('shareTxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copyOk.textContent=T('Texto seleccionado: cópialo con Ctrl+C o mantén pulsado en el teléfono.','Text selected: copy it with Ctrl+C, or long-press on your phone.')}});
 /* form: envía a /api/contacto (worker de Cloudflare); si no responde, ofrece el correo */
 const ENDPOINT='/api/contacto',MAIL='familiahuizarcastro@gmail.com';
-setMailto();
-document.addEventListener('DOMContentLoaded',setMailto); // el inglés (i18n-en.js) se carga después de este script
 const f=document.getElementById('f'),ok=document.getElementById('ok'),fs=document.getElementById('fs'),fr=document.getElementById('fr');
 const $v=id=>document.getElementById(id).value.trim();
 fr.value=Date.now();
@@ -1050,7 +621,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const name=$v('fn'),mai
     say(T('No he podido enviarlo desde aquí. Puedes mandármelo desde tu correo con un clic:','I couldn\'t send it from here. You can send it from your own email in one click:'),`mailto:${MAIL}?subject=${encodeURIComponent('Presupuesto web: '+$v('ft'))}&body=${encodeURIComponent(body)}`)}
   finally{clearTimeout(timer);fs.disabled=false;fs.textContent=T('Pedir presupuesto','Request a quote')}});
 /* idioma: refrescar textos generados por código */
-LW.onLang(()=>{setFmt();setMailto();buildWord();copyOk.textContent='';ok.textContent='';ok.classList.remove('on');demos.forEach(o=>o.fn(o.p||0));req()});
+LW.onLang(()=>{copyOk.textContent='';ok.textContent='';ok.classList.remove('on');req()});
 }
 </script>
 </body>

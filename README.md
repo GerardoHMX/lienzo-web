@@ -7,7 +7,12 @@ Landing promocional: página estática en `public/` y un worker de Cloudflare qu
 ## Estructura
 
 ```
-public/index.html            La web (HTML, CSS y JS en un solo archivo)
+public/index.html            Portada
+public/ejemplos.html         Proyectos reales; las capturas están en img/proyectos/
+public/inspirate.html         Ocho ejemplos animados (escenas en inspirate.js)
+public/web.css, web.js       Estilos, menú y animaciones comunes a portada, ejemplos e Inspírate
+public/presupuesto.html      Asistente para pedir presupuesto (preguntas en presupuesto.js)
+public/ejemplo-presupuesto.html  Presupuesto de muestra: alcance, pagos y cambios
 public/img/logo.svg          Isotipo: cabeceras y widget
 public/img/mascota.svg       Mascota de la portada
 public/img/compartir.jpg     Imagen al compartir el enlace (1200 × 630)
@@ -50,6 +55,10 @@ Aparece a los 5 segundos en cada carga y dura 15. El resto de opciones (idioma, 
 
 Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardohmx.github.io` en `script-src`, `img-src` y `font-src`.
 
+## Al cambiar estilos o textos en inglés
+
+`web.css`, `web.js`, `legal.css`, `i18n-en.js`, `presupuesto.js` y `inspirate.js` se cargan con un número de versión (`?v=2`). Si cambias uno, sube su número en todas las páginas que lo usan: así los navegadores no mezclan la página nueva con una copia antigua del archivo.
+
 ## Páginas legales
 
 `public/aviso-legal.html`, `public/privacidad.html` y `public/cookies.html`. Ya incluyen el nombre y el NIF del titular. Si se añade un dato pendiente con `<mark class="todo">`, `npm run deploy` se detiene hasta completarlo (`npm run check-legal`).
@@ -84,6 +93,10 @@ Al principio la web queda en `https://lienzo-web.<tu-subdominio>.workers.dev`. C
 ### Alternativa: Cloudflare Email
 
 Requiere un dominio en Cloudflare con Email Routing y los destinos verificados. Añade el binding `send_email` con nombre `CONTACTO_EMAIL` y la variable `CONTACTO_REMITENTE` (una dirección de ese dominio). Se usa solo si no hay `RESEND_API_KEY`.
+
+## Asistente de presupuesto
+
+`public/presupuesto.html` tiene tres caminos («Tengo una idea», «Sé lo que necesito» y «Sorpréndeme»). Las preguntas y opciones, en español e inglés, están al principio de `public/presupuesto.js`. Al terminar abre el correo del visitante con el resumen escrito; no usa el worker. Los botones de precios lo abren con `?pago=unico|plazos|urgente|gratis` o `?extra=mantenimiento`.
 
 ## Cambiar las opciones del formulario
 

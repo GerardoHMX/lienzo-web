@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplos reales · Tu web a precio de estudiante</title>
+<meta name="description" content="Webs y aplicaciones publicadas: Motobox Mijas, Torneo Al-Ándalus, Hojea y otros proyectos que puedes abrir y probar.">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#2b44ff">
+<script src="site.js"></script>
+<script src="i18n-en.js?v=17" defer></script>
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web.css?v=2">
+<style>
+h1{font-size:clamp(32px,5vw,58px);line-height:1.05}
+.cab{padding-bottom:clamp(20px,3vw,40px)}
+.obra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.obra.p{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.obra article{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.obra article:hover{border-color:var(--blue)}
+.obra img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1.5px solid var(--line)}
+.obra article>div{padding:20px 22px 24px}.obra.p article>div{padding:16px 18px 20px}
+.obra h3{font-weight:800;margin-bottom:8px}.obra.p h3{font-size:18px;line-height:1.2}
+.obra h3 a{text-decoration:none}.obra h3 a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.obra h3 a:focus-visible{outline:none}.obra h3 a:focus-visible::after{outline:3px solid light-dark(var(--blue),var(--sun));outline-offset:-3px}
+.obra p{color:var(--mute)}
+.tipo{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px;margin-bottom:12px}
+.propios{background:var(--soft)}.propios .sub{margin-top:12px;font-size:17px;color:var(--mute);max-width:60ch}
+@media(max-width:1100px){.obra.p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.obra{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.obra.p{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav>
+  <a class="logo" href="index.html" aria-label="Tu web a precio de estudiante"><img src="img/logo.svg" alt="" width="35" height="44"><span>Tu web a precio de estudiante</span></a>
+  <div class="menu" id="menu">
+    <a class="lk" href="index.html#trato">El trato</a>
+    <a class="lk" href="index.html#tipos">Servicios</a>
+    <a class="lk" href="ejemplos.html" aria-current="page">Ejemplos</a>
+    <a class="lk" href="inspirate.html">Inspírate</a>
+    <a class="lk" href="index.html#proceso">Proceso</a>
+    <a class="lk" href="index.html#planes">Precios</a>
+    <a class="lk" href="index.html#preguntas">FAQ</a>
+    <span class="tgs"><button class="tg" type="button" data-act="share" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="tg" type="button" data-act="lang" data-i18n-skip>EN</button><button class="tg" type="button" data-act="theme" data-i18n-skip aria-label="Activar modo noche"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></span>
+  </div>
+  <a class="btn" href="presupuesto.html">Pide presupuesto</a>
+  <button class="tg" type="button" id="mb" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+</nav>
+
+<main>
+<section class="band cab">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Proyectos reales que puedes abrir y probar</h1>
+      <p>Todos están publicados. Pulsa cualquiera para verlo funcionando.</p>
+    </div>
+    <div class="obra">
+<article><img src="img/proyectos/motobox.webp" alt="" width="960" height="600" loading="lazy"><div><span class="tipo">Cliente</span><h3><a href="https://motoboxmijas.com/" target="_blank" rel="noopener noreferrer">Motobox Mijas</a></h3><p>Web para un taller de motocicletas: servicios, marcas, motos de ocasión y cita previa.</p></div></article>
+<article><img src="img/proyectos/torneo.webp" alt="" width="960" height="600" loading="lazy"><div><span class="tipo">Encargo</span><h3><a href="https://gerardohmx.github.io/TorneoEscolar/" target="_blank" rel="noopener noreferrer">Torneo Al-Ándalus</a></h3><p>Torneo de fútbol sala del Colegio San Francisco de Asís: partidos, eliminatorias, resultados y clasificación.</p></div></article>
+<article><img src="img/proyectos/lab.webp" alt="" width="960" height="600" loading="lazy"><div><span class="tipo">Encargo</span><h3><a href="https://gerardohmx.github.io/MaterialsTestingVirtualLab/" target="_blank" rel="noopener noreferrer">Laboratorio virtual</a></h3><p>Simulador de ensayos de materiales: tracción, dureza, resiliencia y fatiga, con gráficas y cálculos.</p></div></article>
+<article><img src="img/proyectos/rifa.webp" alt="" width="960" height="600" loading="lazy"><div><span class="tipo">Encargo</span><h3><a href="https://gerardohmx.github.io/rifaEscolar/" target="_blank" rel="noopener noreferrer">Rifa escolar</a></h3><p>Rifa del IES Torre Almenara para pagar el viaje de fin de curso: información, preguntas y sorteo. Ya ha terminado.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band propios">
+  <div class="wrap">
+    <h2>Proyectos propios</h2>
+    <p class="sub">Los hago por mi cuenta para aprender y probar ideas. Muestran otras cosas que tu web podría hacer.</p>
+    <div class="obra p">
+<article><img src="img/proyectos/hojea.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://hojea.lienzoweb.workers.dev" target="_blank" rel="noopener noreferrer">Hojea</a></h3><p>Álbumes, catálogos y menús que se hojean como un libro desde el teléfono.</p></div></article>
+<article><img src="img/proyectos/ecualizador.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://gerardohmx.github.io/ecualizador-mac/" target="_blank" rel="noopener noreferrer">Ecualizador para Mac</a></h3><p>Presentación y descarga de una aplicación de sonido.</p></div></article>
+<article><img src="img/proyectos/calculadora.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://gerardohmx.github.io/caluladora-graph-math/" target="_blank" rel="noopener noreferrer">Calculadora gráfica</a></h3><p>Una aplicación que puedes probar en la propia web.</p></div></article>
+<article><img src="img/proyectos/tierra.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://gerardohmx.github.io/ErasTierra/" target="_blank" rel="noopener noreferrer">Historia de nuestro planeta</a></h3><p>Las eras de la Tierra, animadas mientras bajas por la página.</p></div></article>
+<article><img src="img/proyectos/tabla.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://gerardohmx.github.io/TablaPeriodica/" target="_blank" rel="noopener noreferrer">Tabla periódica</a></h3><p>Los 118 elementos con buscador y filtros por familia.</p></div></article>
+<article><img src="img/proyectos/cepillado.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://cepillado-familia.web.app" target="_blank" rel="noopener noreferrer">Hora de cepillarse</a></h3><p>Guía para que los niños se cepillen los dientes, con voz y personajes.</p></div></article>
+<article><img src="img/proyectos/focus.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://gerardohmx.github.io/app-focus/" target="_blank" rel="noopener noreferrer">Búho Focus</a></h3><p>Aplicación para estudiar con pausas, música y una mascota.</p></div></article>
+<article><img src="img/proyectos/medtime.webp" alt="" width="960" height="600" loading="lazy"><div><h3><a href="https://gerardohmx.github.io/MedTime/" target="_blank" rel="noopener noreferrer">MedTime</a></h3><p>Recordatorio de medicinas con aspecto de videojuego.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band fin">
+  <div class="wrap">
+    <div><h2>¿El siguiente es el tuyo?</h2><p>Cuéntame qué necesitas y te preparo un presupuesto cerrado, sin compromiso.</p></div>
+    <div class="cta"><a class="btn" href="presupuesto.html">Pide presupuesto</a><a class="btn alt" href="inspirate.html">Inspírate con 8 ideas</a></div>
+  </div>
+</section>
+</main>
+<footer class="band" style="padding-block:28px">
+  <span>Tu web a precio de estudiante</span>
+  <div class="fl"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">GitHub</a><button class="lnk" type="button" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
+</footer>
+<script src="web.js?v=1"></script>
+</body>
+</html>
