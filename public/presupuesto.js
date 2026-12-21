@@ -258,7 +258,9 @@
         nav(el('button', { type: 'button', class: 'btn', onclick: async () => {
           const txt = summary(), subj = LW.T('Presupuesto web: ', 'Website quote: ') + (st.a.nombre || '').trim();
           const ok = copy(txt); // antes de abrir el correo, por si la página pierde el foco
-          location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
+          // en una pestaña nueva, para que el asistente no se pierda si el navegador abre el correo en la web
+          const m = el('a', { href: `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`, target: '_blank', rel: 'noopener', class: 'off' });
+          document.body.append(m); m.click(); m.remove();
           msg.textContent = LW.T('Se abrirá tu correo con todo escrito: solo falta pulsar Enviar.', 'Your email app will open with everything written: just press Send.') + ' ' +
             (await ok ? LW.T(`Si no se abre o falta texto, pega el resumen, que ya está copiado, en un correo a ${MAIL}.`, `If it doesn't open or text is missing, paste the summary, already copied, into an email to ${MAIL}.`)
               : LW.T(`Si no se abre, escríbeme a ${MAIL}.`, `If it doesn't open, write to me at ${MAIL}.`));

@@ -189,6 +189,11 @@
     else if (b.dataset.act === 'share') { if (menu) closeMenu(); else share(b) }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu) closeMenu() });
+  // Correo y webs de fuera, siempre en una pestaña nueva: así no se pierde la página
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (a && !a.target && (/^mailto:/i.test(a.href) || (/^https?:/i.test(a.href) && new URL(a.href).origin !== location.origin))) { a.target = '_blank'; a.rel = 'noopener' }
+  }, true);
   addEventListener('scroll', () => { if (menu) closeMenu() }, { passive: true });
   sysDark.addEventListener('change', syncControls);
   document.addEventListener('DOMContentLoaded', apply);

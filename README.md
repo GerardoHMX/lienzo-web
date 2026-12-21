@@ -15,6 +15,7 @@ public/presupuesto.html      Asistente para pedir presupuesto (preguntas en pres
 public/ejemplo-presupuesto.html  Presupuesto de muestra: alcance, pagos y cambios
 public/img/favicon.svg         La «W»: cabeceras, favicon y widget
 public/img/mascota.svg       Mascota de la portada
+public/videos/                Videos para compartir (versión web, 720 px) y sus portadas
 public/img/compartir.jpg     Imagen al compartir el enlace (1200 × 630)
 public/img/, favicon.ico     Favicones e iconos para móvil
 public/widget/v1.js          Widget promocional para los demás sitios

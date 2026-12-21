@@ -9,3 +9,10 @@ videos/**/*.wav
 videos/**/*.mp4
 videos/**/.media/
 videos/**/node_modules/
+videos/**/renders/
+videos/**/.hyperframes/
+videos/borradores/
+videos/finales/
+videos/**/CLAUDE.md
+videos/**/AGENTS.md
+videos/**/__pycache__/

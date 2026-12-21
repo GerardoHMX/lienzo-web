@@ -623,4 +623,11 @@ window.LW_EN = {
   "Ocho ideas de webs animadas. Pulsa cualquiera para abrirla en la página «Inspírate».": "Eight ideas for animated websites. Click any of them to open it on the “Get inspired” page.",
   "Busca en las preguntas": "Search the questions",
   "Ejemplo: precio, dominio, plazo…": "Example: price, domain, deadline…",
+
+  /* videos */
+  "Descargar": "Download",
+  "Proceso y precios": "Process and pricing",
+  "El trato y el servicio": "The deal and the service",
+  "Videos para compartir": "Videos to share",
+  "Tres videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.": "Three short videos for social media. Download them or share them straight from your phone. If you post them, copy the music credit into the description.",
 };

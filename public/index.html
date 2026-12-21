@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest?v=2">
 <meta name="theme-color" content="#2b44ff">
-<script src="site.js?v=3"></script>
-<script src="i18n-en.js?v=20" defer></script>
+<script src="site.js?v=4"></script>
+<script src="i18n-en.js?v=22" defer></script>
 <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web.css?v=3">
@@ -150,6 +150,15 @@
 .elige .btn{margin-top:20px}.elige .btn:focus-visible{outline-color:#121429}
 @media(max-width:900px){.limites{grid-template-columns:minmax(0,1fr);margin-top:28px}}
 @media(max-width:700px){.elige{grid-template-columns:minmax(0,1fr)}}
+/* videos para compartir */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,310px));justify-content:center;gap:40px;margin-top:40px}
+.vid{margin:0;display:flex;flex-direction:column;gap:12px}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:#015273;box-shadow:0 0 0 1px var(--line),0 24px 40px -24px rgba(10,14,60,.45)}
+.vid figcaption{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:calc(2 * 1.2em);font-size:19px}.vid figcaption b{flex:1;font-size:inherit}.vid figcaption span{flex:none}.vid figcaption b{font:800 19px/1.2 Unbounded,sans-serif}.vid figcaption span{color:var(--mute);font-size:15px}
+.vid .acc{display:flex;gap:10px;flex-wrap:wrap}.vid .acc .btn{flex:1 1 140px;min-width:0;padding:0 14px}
+.credito{font-size:14px;color:var(--mute)}
+#vidOk{margin-top:16px;font-weight:600;color:var(--mute);min-height:1.5em}
+@media(max-width:800px){.vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.vid{flex:0 0 min(78vw,340px);scroll-snap-align:start}}
 .voz{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
 .voz img{display:block;width:120px;height:243px}
 @media(max-width:640px){.voz{grid-template-columns:minmax(0,1fr);gap:16px}.voz img{width:84px;height:170px;justify-self:center}}
@@ -522,6 +531,36 @@ form{position:relative}
   </div>
 </section>
 
+<section class="band" id="videos" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="intro rv">
+      <h2>Videos para compartir</h2>
+      <p>Tres videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.</p>
+    </div>
+    <div class="vids rv">
+      <figure class="vid">
+        <video src="videos/1-tu-pagina.mp4" poster="videos/1-tu-pagina.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Tu web a precio de estudiante"></video>
+        <figcaption><b>Tu web a precio de estudiante</b><span>25 s</span></figcaption>
+        <div class="acc"><a class="btn" href="videos/1-tu-pagina.mp4" download="1-tu-pagina.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</a><button class="btn alt" type="button" data-video="videos/1-tu-pagina.mp4" data-titulo="Tu web a precio de estudiante"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
+        <p class="credito">Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+      </figure>
+      <figure class="vid">
+        <video src="videos/2-proceso-y-precios.mp4" poster="videos/2-proceso-y-precios.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Proceso y precios"></video>
+        <figcaption><b>Proceso y precios</b><span>37 s</span></figcaption>
+        <div class="acc"><a class="btn" href="videos/2-proceso-y-precios.mp4" download="2-proceso-y-precios.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</a><button class="btn alt" type="button" data-video="videos/2-proceso-y-precios.mp4" data-titulo="Proceso y precios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
+        <p class="credito">Música: «Ether Disco», Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+      </figure>
+      <figure class="vid">
+        <video src="videos/3-el-trato.mp4" poster="videos/3-el-trato.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="El trato y el servicio"></video>
+        <figcaption><b>El trato y el servicio</b><span>33 s</span></figcaption>
+        <div class="acc"><a class="btn" href="videos/3-el-trato.mp4" download="3-el-trato.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</a><button class="btn alt" type="button" data-video="videos/3-el-trato.mp4" data-titulo="El trato y el servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
+        <p class="credito">Música: «Aurea Carmina», Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+      </figure>
+    </div>
+    <p id="vidOk" role="status"></p>
+  </div>
+</section>
+
 <!-- Sección oculta hasta publicar en Cloudflare: quita «hidden» para mostrarla. -->
 <section class="band contact" id="contacto" hidden>
   <div class="wrap">
@@ -529,7 +568,7 @@ form{position:relative}
       <h2>¿Tienes algo entre manos? Cuéntamelo</h2>
       <p class="lead">Una web nueva, renovar la que ya tienes o hacerle cambios: escríbeme y te preparo una propuesta con presupuesto, sin compromiso.</p>
       <ol class="after"><li>Me cuentas tu idea con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
-      <dl><dt>Correo</dt><dd><a href="mailto:familiahuizarcastro@gmail.com">familiahuizarcastro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
+      <dl><dt>Correo</dt><dd><a href="mailto:familiahuizarcastro@gmail.com" target="_blank" rel="noopener">familiahuizarcastro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
     </div>
     <form id="f" class="rv" novalidate>
       <div class="two">
@@ -622,10 +661,22 @@ const filtrar=()=>{const todas=plano(fq.value).split(/[^a-z0-9ñ]+/).filter(Bool
   const grupos=ws.map(w=>{const r=raiz(w);return txt.some(t=>t.includes(' '+r))||w.length<3?[r]:[r,...SIN.filter(g=>g.some(x=>x.startsWith(r))).flat().map(raiz)]});
   qs.forEach((d,i)=>{const ok=grupos.every(g=>g.some(w=>txt[i].includes(' '+w)));d.hidden=!ok;if(ok)n++;else d.open=false});
   fqn.textContent=!ws.length?'':n?T(n===1?'1 pregunta encontrada':n+' preguntas encontradas',n===1?'1 question found':n+' questions found'):T('No hay ninguna pregunta con esas palabras. ','No question matches those words. ');
-  if(ws.length&&!n){const a=document.createElement('a');a.href='mailto:'+MAIL;a.textContent=T('Escríbeme y te respondo','Write to me and I\'ll answer');fqn.append(a)}
+  if(ws.length&&!n){const a=document.createElement('a');a.href='mailto:'+MAIL;a.target='_blank';a.rel='noopener';a.textContent=T('Escríbeme y te respondo','Write to me and I\'ll answer');fqn.append(a)}
   if(ws.length&&n===1)qs.find(d=>!d.hidden).open=true};
 fq.addEventListener('input',filtrar);
 fq.addEventListener('keydown',e=>{if(e.key==='Escape'){fq.value='';filtrar()}});
+/* videos: compartir el archivo desde el teléfono o, si no se puede, el enlace */
+const vidOk=document.getElementById('vidOk');
+document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',async()=>{
+  const url=new URL(b.dataset.video,location.href).href,titulo=b.dataset.titulo;vidOk.textContent='';
+  try{
+    if(navigator.canShare){const r=await fetch(url),file=new File([await r.blob()],url.split('/').pop(),{type:'video/mp4'});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:titulo});return}}
+    if(navigator.share){await navigator.share({title:titulo,url});return}
+    await navigator.clipboard.writeText(url);vidOk.textContent=T('Enlace del video copiado.','Video link copied.')
+  }catch(e){if(e.name!=='AbortError')vidOk.textContent=T('No se ha podido compartir. Usa «Descargar» y envíalo desde tu teléfono.','Sharing failed. Use "Download" and send it from your phone.')}}));
+/* solo un video a la vez */
+document.querySelectorAll('.vid video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.vid video').forEach(o=>{if(o!==v)o.pause()})));
 /* compartir */
 const copyBtn=document.getElementById('copyBtn'),copyOk=document.getElementById('copyOk');
 copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shareTxt').textContent;
@@ -636,7 +687,7 @@ const ENDPOINT='/api/contacto',MAIL='familiahuizarcastro@gmail.com';
 const f=document.getElementById('f'),ok=document.getElementById('ok'),fs=document.getElementById('fs'),fr=document.getElementById('fr');
 const $v=id=>document.getElementById(id).value.trim();
 fr.value=Date.now();
-const say=(msg,link)=>{ok.textContent=msg;if(link){const a=document.createElement('a');a.href=link;a.textContent=T('Enviar por correo','Send by email');ok.append(' ',a)}ok.classList.add('on')};
+const say=(msg,link)=>{ok.textContent=msg;if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent=T('Enviar por correo','Send by email');ok.append(' ',a)}ok.classList.add('on')};
 f.addEventListener('submit',async e=>{e.preventDefault();const name=$v('fn'),mail=$v('fe');
   if(!name||!/^\S+@\S+\.\S+$/.test(mail)){say(T('Necesito tu nombre y un correo válido para poder contestarte.','I need your name and a valid email address so I can reply.'));(name?f.querySelector('#fe'):f.querySelector('#fn')).focus();return}
   if(!document.getElementById('fc').checked){say(T('Marca la casilla de privacidad para poder enviar tu consulta.','Please tick the privacy box so you can send your enquiry.'));document.getElementById('fc').focus();return}
