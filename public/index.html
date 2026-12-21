@@ -89,6 +89,8 @@ nav .lk:hover{color:var(--ink)}
 .fan svg{display:block;width:100%;height:calc(100% - 22px)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
 .intro p{color:var(--mute);font-size:17px;max-width:56ch}
+.intro.con-mascota{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 150px}
+.trabajo{display:block;width:150px;height:204px}
 .demo{position:relative;height:250vh}
 .stick{position:sticky;top:60px;height:calc(100svh - 60px);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.7fr);gap:clamp(20px,3vw,48px);align-items:center;padding:20px max(5vw,16px);max-width:1340px;margin:0 auto}
 .note .tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--blue);font-weight:700;font-size:14px;margin-bottom:14px}
@@ -245,6 +247,10 @@ nav .lk:hover{color:var(--ink)}
 .care .badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);margin-bottom:10px}
 .care h3{font-size:22px;font-weight:800;margin-bottom:6px}
 .care p{color:var(--mute)}
+.servicios{display:grid;grid-template-columns:172px minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
+.servicios>div>:first-child{margin-top:0}
+.saludo{display:block;width:172px;height:304px}
+@media(max-width:900px){.servicios{grid-template-columns:minmax(0,1fr);gap:12px}.saludo{width:96px;height:170px;justify-self:center}}
 .extras{margin-top:18px;border:1.5px solid var(--line);background:var(--bg);border-radius:22px;padding:22px 24px}
 .extras .badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);margin-bottom:10px}
 .extras h3{font-size:22px;font-weight:800;margin-bottom:6px}
@@ -339,7 +345,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:1180px){nav .lk{display:none}}
 @media(max-width:560px){nav{gap:8px}.logo span{display:none}nav .btn{padding:0 14px;font-size:14px}}
-@media(max-width:900px){nav .lk{display:none}.intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
+@media(max-width:900px){.trabajo{width:110px;height:150px;justify-self:center;order:-1}.intro.con-mascota{grid-template-columns:minmax(0,1fr);gap:16px}nav .lk{display:none}.intro,.contact .wrap{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .ln{display:none}}
 @media(max-width:800px){.stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:14px;gap:14px}.note ul,.note p.more{display:none}.note h3{font-size:22px;margin-bottom:6px}.note .tag{margin-bottom:8px}.meter{margin-top:10px}.win{height:100%}}
 @media(max-width:600px){.inc,.steps,.two{grid-template-columns:minmax(0,1fr)}#huerto .nums span{font-size:12px}.fan a{width:44vw}}
 @media(max-width:600px){#moto .prod{height:104px}#moto .prod strong{font-size:14px}#moto .prod span{font-size:15px}}
@@ -654,9 +660,10 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
 
 <section class="band" id="planes" style="background:var(--soft)">
   <div class="wrap">
-    <div class="intro rv">
+    <div class="intro con-mascota rv">
       <h2>Precios de estudiante, y tú eliges cómo pagar</h2>
       <p>Todos los precios son finales: no se suma IVA. Antes de empezar te doy un presupuesto cerrado para tu proyecto, sin compromiso.</p>
+      <img class="trabajo" src="img/mascota-trabajo.svg" alt="" width="150" height="204">
     </div>
     <div class="prices rv">
       <div><span>Web personal o CV</span><b>desde 60 €</b></div>
@@ -707,6 +714,9 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <a class="btn alt" href="#contacto" data-plan="Colaboración gratuita">Cuéntame tu proyecto</a>
       </article>
     </div>
+    <div class="servicios">
+    <img class="saludo rv" src="img/mascota-saludo.svg" alt="" width="172" height="304">
+    <div>
     <div class="care rv" id="mantenimiento">
       <div><span class="badge">Después de entregarla</span><h3>Mantenimiento, desde 50 € al mes</h3><p>Me encargo de que tu web siga funcionando: gestión del dominio y el alojamiento, copias de seguridad, actualizaciones y un cambio pequeño al mes. Sin permanencia: lo dejas cuando quieras.</p></div>
       <a class="btn" href="#contacto" data-plan="Mantenimiento mensual">Me interesa</a>
@@ -721,6 +731,8 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;c
         <div><h4>Cambio de proveedor</h4><p>Muevo tu web a otro alojamiento y la dejo funcionando, sin que deje de verse.</p><small>Solo para webs hechas por mí. Si también cambias el dominio de proveedor, el traslado puede tener un coste aparte.</small></div>
       </div>
       <p><strong>Incluido gratis en todas las webs:</strong> doy de alta tu web en Google Search Console, envío el mapa del sitio y compruebo que Google la encuentra.</p>
+    </div>
+    </div>
     </div>
     <p class="fine rv">Precios orientativos para proyectos sencillos; cada proyecto se presupuesta antes de empezar. *El dominio y el alojamiento los pagas aparte, directamente a su proveedor; el importe es una referencia y depende del proveedor que elijas.</p>
   </div>
