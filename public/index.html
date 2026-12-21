@@ -151,7 +151,8 @@
 @media(max-width:900px){.limites{grid-template-columns:minmax(0,1fr);margin-top:28px}}
 @media(max-width:700px){.elige{grid-template-columns:minmax(0,1fr)}}
 /* videos para compartir */
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,310px));justify-content:center;gap:40px;margin-top:40px}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,280px));justify-content:center;gap:28px;margin-top:40px}
+@media(max-width:1180px){.vids{grid-template-columns:repeat(2,minmax(0,310px));gap:40px}}
 .vid{margin:0;display:flex;flex-direction:column;gap:12px}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:#015273;box-shadow:0 0 0 1px var(--line),0 24px 40px -24px rgba(10,14,60,.45)}
 .vid figcaption{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:calc(2 * 1.2em);font-size:19px}.vid figcaption b{flex:1;font-size:inherit}.vid figcaption span{flex:none}.vid figcaption b{font:800 19px/1.2 Unbounded,sans-serif}.vid figcaption span{color:var(--mute);font-size:15px}
@@ -535,7 +536,7 @@ form{position:relative}
   <div class="wrap">
     <div class="intro rv">
       <h2>Videos para compartir</h2>
-      <p>Tres videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.</p>
+      <p>Cuatro videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.</p>
     </div>
     <div class="vids rv">
       <figure class="vid">
@@ -555,6 +556,12 @@ form{position:relative}
         <figcaption><b>El trato y el servicio</b><span>33 s</span></figcaption>
         <div class="acc"><a class="btn" href="videos/3-el-trato.mp4" download="3-el-trato.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</a><button class="btn alt" type="button" data-video="videos/3-el-trato.mp4" data-titulo="El trato y el servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
         <p class="credito">Música: «Aurea Carmina», Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+      </figure>
+      <figure class="vid">
+        <video src="videos/4-shuffle.mp4" poster="videos/4-shuffle.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="A ritmo de shuffle"></video>
+        <figcaption><b>A ritmo de shuffle</b><span>30 s</span></figcaption>
+        <div class="acc"><a class="btn" href="videos/4-shuffle.mp4" download="4-shuffle.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</a><button class="btn alt" type="button" data-video="videos/4-shuffle.mp4" data-titulo="A ritmo de shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
+        <p class="credito">Música: «Electrodoodle», Kevin MacLeod (incompetech.com), CC BY 4.0</p>
       </figure>
     </div>
     <p id="vidOk" role="status"></p>

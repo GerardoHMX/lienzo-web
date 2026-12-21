@@ -16,3 +16,6 @@ videos/finales/
 videos/**/CLAUDE.md
 videos/**/AGENTS.md
 videos/**/__pycache__/
+videos/**/.thumbnails/
+videos/**/.waveform-cache/
+videos/**/render.log

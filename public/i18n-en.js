@@ -629,5 +629,6 @@ window.LW_EN = {
   "Proceso y precios": "Process and pricing",
   "El trato y el servicio": "The deal and the service",
   "Videos para compartir": "Videos to share",
-  "Tres videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.": "Three short videos for social media. Download them or share them straight from your phone. If you post them, copy the music credit into the description.",
+  "Cuatro videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.": "Four short videos for social media. Download them or share them straight from your phone. If you post them, copy the music credit into the description.",
+  "A ritmo de shuffle": "Shuffle time",
 };
