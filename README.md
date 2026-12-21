@@ -52,7 +52,7 @@ Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardo
 
 ## Páginas legales
 
-`public/aviso-legal.html`, `public/privacidad.html` y `public/cookies.html`. El nombre y el NIF del titular están marcados como pendientes (`<mark class="todo">`): `npm run deploy` se detiene mientras quede alguno (`npm run check-legal`).
+`public/aviso-legal.html`, `public/privacidad.html` y `public/cookies.html`. Ya incluyen el nombre y el NIF del titular. Si se añade un dato pendiente con `<mark class="todo">`, `npm run deploy` se detiene hasta completarlo (`npm run check-legal`).
 
 Las tipografías (Inter y Unbounded, licencia OFL) están en `public/fonts/`: la web no carga nada de Google ni de otros servicios externos, por eso no necesita aviso de cookies.
 
