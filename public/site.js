@@ -128,7 +128,7 @@
      Los enlaces a redes solo se abren al pulsarlos: al cargar la página no se contacta con nadie. */
   const T = (es, en) => lang === 'en' ? en : es;
   // WhatsApp y las redes guardan la vista previa de cada dirección: sube este número si cambia la imagen o el texto.
-  const PREVIEW = '2';
+  const PREVIEW = '3';
   const siteUrl = () => {
     const u = new URL('./', location.href);
     if (lang === 'en') u.searchParams.set('lang', 'en');

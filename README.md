@@ -13,7 +13,7 @@ public/inspirate.html         Ocho ejemplos animados (escenas en inspirate.js)
 public/web.css, web.js       Estilos, menú y animaciones comunes a portada, ejemplos e Inspírate
 public/presupuesto.html      Asistente para pedir presupuesto (preguntas en presupuesto.js)
 public/ejemplo-presupuesto.html  Presupuesto de muestra: alcance, pagos y cambios
-public/img/logo.svg          Isotipo: cabeceras y widget
+public/img/favicon.svg         La «W»: cabeceras, favicon y widget
 public/img/mascota.svg       Mascota de la portada
 public/img/compartir.jpg     Imagen al compartir el enlace (1200 × 630)
 public/img/, favicon.ico     Favicones e iconos para móvil
@@ -61,7 +61,7 @@ Busca en el texto de cada pregunta de `public/index.html`. Si una debe aparecer 
 
 ## Al cambiar estilos o textos en inglés
 
-`web.css`, `web.js`, `legal.css`, `i18n-en.js`, `presupuesto.js` y `inspirate.js` se cargan con un número de versión (`?v=2`). Si cambias uno, sube su número en todas las páginas que lo usan: así los navegadores no mezclan la página nueva con una copia antigua del archivo.
+`site.js`, `web.css`, `web.js`, `legal.css`, `i18n-en.js`, `presupuesto.js` y `inspirate.js` se cargan con un número de versión (`?v=2`). Si cambias uno, sube su número en todas las páginas que lo usan: así los navegadores no mezclan la página nueva con una copia antigua del archivo.
 
 ## Páginas legales
 
