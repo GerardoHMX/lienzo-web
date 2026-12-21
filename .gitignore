@@ -2,3 +2,10 @@ node_modules/
 .wrangler/
 .dev.vars
 .DS_Store
+
+# Videos: música, borradores y exportaciones (los MP4 finales se comparten aparte)
+videos/**/*.mp3
+videos/**/*.wav
+videos/**/*.mp4
+videos/**/.media/
+videos/**/node_modules/
