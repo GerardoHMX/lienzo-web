@@ -282,16 +282,10 @@ window.LW_EN = {
 
   /* páginas legales: comunes */
   "Última actualización: 5 de diciembre de 2026": "Last updated: 5 December 2026",
-  "Pendiente: nombre y apellidos": "Pending: full name",
-  "Pendiente: NIF": "Pending: tax ID (NIF)",
-  "NIF": "Tax ID (NIF)",
   "Nombre comercial": "Trade name",
 
   /* aviso legal */
   "Aviso legal · Tu web a precio de estudiante": "Legal notice · Your website at a student price",
-  "Titular de la web": "Website owner",
-  "En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de esta web:": "In accordance with Spanish Law 34/2002 on information society services and electronic commerce (LSSI-CE), these are the details of the owner of this website:",
-  "Titular": "Owner",
   "Actividad": "Activity",
   "Diseño y desarrollo de páginas web": "Website design and development",
   "Ámbito": "Scope",
@@ -471,8 +465,6 @@ window.LW_EN = {
   "Conviene saber:": "Good to know:",
   "los vídeos de YouTube y los mapas de Google pueden obligar a mostrar un aviso de cookies, y un chat en vivo solo sirve si alguien contesta.": "YouTube videos and Google Maps may require a cookie notice, and live chat only helps if someone answers.",
   "Si tienes en mente algo que no aparece aquí, pregúntame.": "If you have something in mind that isn't listed here, just ask.",
-  "Tu web a precio de estudiante": "Tu web a precio de estudiante",
-  "NIF del padre de familia": "Father's tax ID (NIF)",
   "Enlaces del pie": "Footer links",
 
   /* plataformas */
@@ -625,4 +617,10 @@ window.LW_EN = {
   "¿El siguiente es el tuyo?": "Is yours next?",
   "Cuéntame qué necesitas y te preparo un presupuesto cerrado, sin compromiso.": "Tell me what you need and I will prepare a fixed quote, no strings attached.",
   "Ejemplos": "Examples",
+  "Quién está detrás de esta web": "Who is behind this website",
+  "Soy estudiante de informática y ofrezco mis servicios de diseño y desarrollo web con este nombre. Puedes escribirme cuando quieras:": "I'm a computer science student and I offer my web design and development services under this name. You can write to me whenever you like:",
+  "Los datos de identificación del responsable no se publican aquí por seguridad. Si vas a contratar o necesitas ejercer un derecho, pídelos por correo y te los envío.": "For security, the identification details of the person responsible are not published here. If you are going to hire me or need to exercise a right, ask for them by email and I'll send them to you.",
+  "Ocho ideas de webs animadas. Pulsa cualquiera para abrirla en la página «Inspírate».": "Eight ideas for animated websites. Click any of them to open it on the “Get inspired” page.",
+  "Busca en las preguntas": "Search the questions",
+  "Ejemplo: precio, dominio, plazo…": "Example: price, domain, deadline…",
 };

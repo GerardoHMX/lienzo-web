@@ -55,13 +55,17 @@ Aparece a los 5 segundos en cada carga y dura 15. El resto de opciones (idioma, 
 
 Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardohmx.github.io` en `script-src`, `img-src` y `font-src`.
 
+## Buscador de preguntas
+
+Busca en el texto de cada pregunta de `public/index.html`. Si una debe aparecer con una palabra que no contiene, añádela en su atributo `data-k`.
+
 ## Al cambiar estilos o textos en inglés
 
 `web.css`, `web.js`, `legal.css`, `i18n-en.js`, `presupuesto.js` y `inspirate.js` se cargan con un número de versión (`?v=2`). Si cambias uno, sube su número en todas las páginas que lo usan: así los navegadores no mezclan la página nueva con una copia antigua del archivo.
 
 ## Páginas legales
 
-`public/aviso-legal.html`, `public/privacidad.html` y `public/cookies.html`. Ya incluyen el nombre y el NIF del titular. Si se añade un dato pendiente con `<mark class="todo">`, `npm run deploy` se detiene hasta completarlo (`npm run check-legal`).
+`public/aviso-legal.html`, `public/privacidad.html` y `public/cookies.html`. No publican el nombre ni el NIF del responsable: se envían por correo a quien los necesite para contratar o ejercer un derecho. Si se añade un dato pendiente con `<mark class="todo">`, `npm run deploy` se detiene hasta completarlo (`npm run check-legal`).
 
 Las tipografías (Inter y Unbounded, licencia OFL) están en `public/fonts/`: la web no carga nada de Google ni de otros servicios externos, por eso no necesita aviso de cookies.
 

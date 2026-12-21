@@ -90,6 +90,9 @@
 
   /* ---------- estado ---------- */
   let st = { path: null, i: 0, a: {} }, consent = false;
+  // Al entrar desde un botón o un enlace se empieza de cero; solo se recupera al recargar o al volver atrás.
+  const nav0 = performance.getEntriesByType('navigation')[0];
+  if (!nav0 || !['reload', 'back_forward'].includes(nav0.type)) try { sessionStorage.removeItem(KEY) } catch (e) {}
   try {
     const s = JSON.parse(sessionStorage.getItem(KEY));
     if (s && s.a && (s.path === null || PATHS[s.path])) st = s;
@@ -211,7 +214,7 @@
     a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>');
     return a;
   };
-  // Salir a mitad: las respuestas siguen ahí al volver, mientras no se cierre la pestaña
+  // Salir a mitad
   const exit = () => {
     const a = el('a', { class: 'volver', href: 'index.html' });
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
