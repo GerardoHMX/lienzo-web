@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "check-legal": "node -e \"const fs=require('fs');const f=fs.readdirSync('public').filter(n=>n.endsWith('.html')&&fs.readFileSync('public/'+n,'utf8').includes('class=\\\"todo\\\"'));if(f.length){console.error('Faltan datos legales (nombre/NIF) en: '+f.join(', '));process.exit(1)}\"",
     "predeploy": "npm test && npm run check-legal",
     "deploy": "wrangler deploy"
