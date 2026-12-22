@@ -54,7 +54,9 @@ Se instala con una etiqueta y cada sitio elige su diseño con `data-theme`: `gla
 
 Aparece a los 5 segundos en cada carga y dura 15. El resto de opciones (idioma, posición, tiempos) está al principio de `v1.js`. No se muestra en apps instaladas.
 
-Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardohmx.github.io` en `script-src`, `img-src` y `font-src`.
+Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardohmx.github.io` en `script-src`, `img-src` y `font-src`, y `https://feedback-hub.lienzoweb.workers.dev` en `connect-src` para las estadísticas.
+
+Cada aparición, clic y cierre se suma en la API del proyecto `feedback-hub`. El sitio debe estar en su lista de sitios permitidos.
 
 ## Buscador de preguntas
 

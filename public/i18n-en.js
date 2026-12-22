@@ -304,6 +304,7 @@ window.LW_EN = {
   "Este aviso legal se rige por la legislación española.": "This legal notice is governed by Spanish law.",
 
   /* privacidad */
+  "Última actualización: 22 de diciembre de 2026": "Last updated: 22 December 2026",
   "Política de privacidad · Tu web a precio de estudiante": "Privacy policy · Your website at a student price",
   "Política de privacidad": "Privacy policy",
   "Aquí te explico qué hago con los datos que me envías a través de los formularios de esta web, conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).": "Here I explain what I do with the data you send me through the forms on this website, in accordance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).",
@@ -332,6 +333,9 @@ window.LW_EN = {
   "Menores de edad": "Minors",
   "Si tienes menos de 14 años, necesitas el permiso de tus padres o tutores para enviarme tus datos.": "If you are under 14, you need permission from your parents or guardians to send me your data.",
 
+  "Estadísticas del widget promocional": "Promotional widget statistics",
+  "En algunos de mis proyectos aparece una tarjeta que invita a visitar esta web. Cuento cuántas veces se muestra, se pulsa o se cierra, y solo guardo totales por día, sitio, diseño e idioma. No usa cookies ni guarda tu dirección IP ni ningún dato que te identifique.": "Some of my projects show a card inviting you to visit this website. I count how many times it is shown, clicked or closed, and only store totals per day, site, design and language. It doesn't use cookies or store your IP address or any data that identifies you.",
+  "Cloudflare recibe tu dirección IP, como en cualquier conexión a internet, y la usa un momento para limitar los envíos abusivos.": "Cloudflare receives your IP address, as in any internet connection, and uses it briefly to limit abusive requests.",
   /* cookies */
   "Política de cookies · Tu web a precio de estudiante": "Cookie policy · Your website at a student price",
   "Política de cookies": "Cookie policy",

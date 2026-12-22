@@ -41,6 +41,7 @@ document.addEventListener('lienzo-widget', e => {
 });
 const s = document.createElement('script');
 s.src = new URL('v1.js', location.href);
+s.dataset.site = 'lienzo-web'; // para que la demo cuente igual en local
 let tag = `<script src="${s.src}" data-theme="${f.theme.value}"`;
 s.dataset.theme = f.theme.value;
 for (const [name, base] of [['lang', 'auto'], ['position', 'bottom-right']]) {

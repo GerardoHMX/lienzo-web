@@ -9,7 +9,8 @@
      data-duration  ms visible                     (15000)
      data-site      nombre del sitio en ?ref=      (se deduce de la URL)
    Emite en document el evento «lienzo-widget» con detail {type, site, theme, lang};
-   type: shown | click | close | timeout. */
+   type: shown | click | close | timeout. También lo envía a la API de estadísticas,
+   que solo guarda totales diarios. */
 (() => {
   'use strict';
 
@@ -19,6 +20,12 @@
 
   // En una app instalada no se muestra publicidad.
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+
+  // Únicas direcciones que hay que cambiar al estrenar dominio.
+  const DESTINATION = 'https://gerardohmx.github.io/lienzo-web/';
+  const API = /^(localhost|127\.0\.0\.1)$/.test(new URL(script.src).hostname)
+    ? 'http://localhost:8788'
+    : 'https://feedback-hub.lienzoweb.workers.dev';
 
   const data = script.dataset;
   const oneOf = (value, options) => (options.includes(value) ? value : options[0]);
@@ -164,6 +171,18 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
       .load().then(font => document.fonts.add(font)).catch(() => {});
   }
 
+  // Si la API falla o la CSP la bloquea, el widget sigue igual.
+  function send(event) {
+    fetch(`${API}/v1/event`, {
+      method: 'POST',
+      mode: 'no-cors',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: true,
+      body: JSON.stringify(event),
+    }).catch(() => {});
+  }
+
   function show() {
     const lang = pickLang();
     const text = TEXT[lang];
@@ -189,7 +208,7 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
     top.append(logo, el('p', 'title', text.title));
 
     const cta = el('a', 'cta', text.cta);
-    const url = new URL('../', script.src);
+    const url = new URL(DESTINATION);
     url.searchParams.set('ref', config.site);
     cta.href = url;
     cta.target = '_blank';
@@ -207,9 +226,11 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
     card.append(top, el('p', 'body', text.body), cta, close, bar);
     root.append(card);
 
-    const emit = type => document.dispatchEvent(new CustomEvent('lienzo-widget', {
-      detail: { type, site: config.site, theme: config.theme, lang },
-    }));
+    const emit = type => {
+      const detail = { type, site: config.site, theme: config.theme, lang };
+      document.dispatchEvent(new CustomEvent('lienzo-widget', { detail }));
+      send({ widget: 'promo', ...detail });
+    };
 
     let hover = false, focus = false, finished = false, previousFocus = null;
     const timer = createTimer(config.duration, () => finish('timeout'));
