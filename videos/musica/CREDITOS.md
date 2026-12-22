@@ -15,3 +15,4 @@ El video lo lleva también en pequeño en la escena final.
 | 3. El trato y el servicio | Aurea Carmina |
 | 4. Shuffle (baile de la mascota) | Electrodoodle |
 | 5. Hago webs de todo tipo (español e inglés) | Electrodoodle |
+| 6. Inspírate | Deliberate Thought |

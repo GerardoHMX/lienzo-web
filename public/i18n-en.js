@@ -629,7 +629,8 @@ window.LW_EN = {
   "Proceso y precios": "Process and pricing",
   "El trato y el servicio": "The deal and the service",
   "Videos para compartir": "Videos to share",
-  "Cinco videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.": "Five short videos for social media. Download them or share them straight from your phone. If you post them, copy the music credit into the description.",
+  "Seis videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.": "Six short videos for social media. Download them or share them straight from your phone. If you post them, copy the music credit into the description.",
   "A ritmo de shuffle": "Shuffle time",
+  "Música: «Deliberate Thought», Kevin MacLeod (incompetech.com), CC BY 4.0": "Music: “Deliberate Thought”, Kevin MacLeod (incompetech.com), CC BY 4.0",
   "Música: «Electrodoodle», Kevin MacLeod (incompetech.com), CC BY 4.0": "Music: “Electrodoodle”, Kevin MacLeod (incompetech.com), CC BY 4.0",
 };
