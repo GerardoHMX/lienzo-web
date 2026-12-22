@@ -58,6 +58,14 @@ Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardo
 
 Cada aparición, clic y cierre se suma en la API del proyecto `feedback-hub`. El sitio debe estar en su lista de sitios permitidos.
 
+### Opiniones
+
+Con `data-feedback="on"` aparece también el botón «Opinar», en la esquina contraria a la promoción. Al elegir una cara se guarda la nota, y después se puede añadir un comentario.
+
+Con `data-feedback="auto"` además se abre solo, 20 segundos después de la promoción. Para no repetirse guarda una fecha en `localStorage` (7 días si se cierra, 30 si se responde): **antes de usarlo hay que confirmar si necesita consentimiento**. Con `on` no se guarda nada en el navegador.
+
+En MedTime y Torneo Escolar solo se pide la nota (`RATING_ONLY` en `v1.js` y `SOLO_NOTA` en `feedback-hub`).
+
 ## Buscador de preguntas
 
 Busca en el texto de cada pregunta de `public/index.html`. Si una debe aparecer con una palabra que no contiene, añádela en su atributo `data-k`.

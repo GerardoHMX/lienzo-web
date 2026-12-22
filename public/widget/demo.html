@@ -24,6 +24,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid;bo
 <label>Idioma<select name="lang"><option value="auto">Automático</option><option value="es">Español</option><option value="en">Inglés</option></select></label>
 <label>Posición<select name="position"><option value="bottom-right">Derecha</option><option value="bottom-left">Izquierda</option></select></label>
 <label>Fondo de prueba<select name="fondo"><option value="color">Color</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+<label>Opiniones<select name="feedback"><option value="off">No</option><option value="on">Botón</option><option value="auto">Botón y automático</option></select></label>
 <button>Probar</button>
 </form>
 <pre id="tag"></pre>
@@ -44,7 +45,7 @@ s.src = new URL('v1.js', location.href);
 s.dataset.site = 'lienzo-web'; // para que la demo cuente igual en local
 let tag = `<script src="${s.src}" data-theme="${f.theme.value}"`;
 s.dataset.theme = f.theme.value;
-for (const [name, base] of [['lang', 'auto'], ['position', 'bottom-right']]) {
+for (const [name, base] of [['lang', 'auto'], ['position', 'bottom-right'], ['feedback', 'off']]) {
   if (f[name].value !== base) { s.dataset[name] = f[name].value; tag += ` data-${name}="${f[name].value}"`; }
 }
 document.getElementById('tag').textContent = tag + ' defer></' + 'script>';
