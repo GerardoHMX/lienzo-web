@@ -2,27 +2,30 @@
 # Cada escena es una columna centrada: título arriba, ilustración en medio y mascota abajo.
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','comun'))
 from lib import *
-D=os.path.dirname(os.path.abspath(__file__))
+# Español: python3 build.py · Inglés: python3 build.py en (sale en ../2-proceso-y-precios-en)
+L,D,x=idioma(__file__)
+if L=='en': MINI=MINI_EN
+DOM=x('tunegocio.es','yourbusiness.com')
 f=Film(120,74);t=f.t
 poses=['senalando-derecha','perfil','atencion-cliente','pensando','pulgar-arriba','trabajando','alegria','senalando-arriba','relajado']
 preparar(D,poses,['whoosh','whoosh-short','pop','click-soft','click','impact-bass-1','riser','notification'])
 SUELO=1750  # pies de la mascota en el recorrido
 # 1. la pregunta y el camino
-f.sec('s1',0,8,'<div class="fondo azul"></div><h1 id="t1" class="tit blanco cen" style="top:210px"><span>¿Cómo se hace</span><br><span>tu web?</span></h1><svg id="camino" viewBox="0 0 1080 120" preserveAspectRatio="none"><path id="raya" d="M-20 60 H1100" pathLength="100" stroke="#ffd23f" stroke-width="18" stroke-linecap="round" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg><p id="t1b" class="tit blanco cen" style="top:610px;font-size:86px">En 4 pasos</p><div id="hitos">'+''.join(f'<b id="h{k}">{k}</b>' for k in range(1,5))+'</div>'+pose('m1','senalando-derecha',540,1660,700),1,0)
+f.sec('s1',0,8,'<div class="fondo azul"></div><h1 id="t1" class="tit blanco cen" style="top:210px">'+x('<span>¿Cómo se hace</span><br><span>tu web?</span>','<span>How is your</span><br><span>website made?</span>')+'</h1><svg id="camino" viewBox="0 0 1080 120" preserveAspectRatio="none"><path id="raya" d="M-20 60 H1100" pathLength="100" stroke="#ffd23f" stroke-width="18" stroke-linecap="round" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg><p id="t1b" class="tit blanco cen" style="top:610px;font-size:86px">'+x('En 4 pasos','In 4 steps')+'</p><div id="hitos">'+''.join(f'<b id="h{k}">{k}</b>' for k in range(1,5))+'</div>'+pose('m1','senalando-derecha',540,1660,700),1,0)
 # 2. el recorrido: el mundo se desplaza y la mascota camina en el centro
-pasos=[('Hablamos','Me cuentas tu idea','<div class="chat"><p id="c1" class="yo-no">Hola, tengo una pastelería</p><p id="c2" class="yo">¿Qué quieres conseguir con la web?</p><p id="c3" class="yo-no">¡Que me encarguen tartas!</p></div>'),
- ('Diseño','Te muestro 2 opciones y eliges una',f'<div id="oa" class="ven op" style="left:70px">{nav("Opción A")}{MINI}</div><div id="ob" class="ven op" style="left:560px">{nav("Opción B")}{MINI}</div>'),
- ('Construyo','La pruebo en todas las pantallas',f'<div id="dl" class="dev lap">{MINI}</div><div id="dt" class="dev tab">{MINI}</div><div id="dp" class="dev tel">{MINI}</div>'),
- ('Lanzamos','La publico y te enseño a usarla',f'<div id="cohete" class="ven" style="left:190px;top:620px;width:700px;height:480px">{nav("tunegocio.es")}{MINI}</div>')]
+pasos=[(x('Hablamos','We talk'),x('Me cuentas tu idea','You tell me your idea'),'<div class="chat"><p id="c1" class="yo-no">'+x('Hola, tengo una pastelería','Hi, I run a cake shop')+'</p><p id="c2" class="yo">'+x('¿Qué quieres conseguir con la web?','What should your website achieve?')+'</p><p id="c3" class="yo-no">'+x('¡Que me encarguen tartas!','More cake orders!')+'</p></div>'),
+ (x('Diseño','I design'),x('Te muestro 2 opciones y eliges una','I show you 2 options, you pick'),f'<div id="oa" class="ven op" style="left:70px">{nav(x("Opción A","Option A"))}{MINI}</div><div id="ob" class="ven op" style="left:560px">{nav(x("Opción B","Option B"))}{MINI}</div>'),
+ (x('Construyo','I build'),x('La pruebo en todas las pantallas','I test it on every screen'),f'<div id="dl" class="dev lap">{MINI}</div><div id="dt" class="dev tab">{MINI}</div><div id="dp" class="dev tel">{MINI}</div>'),
+ (x('Lanzamos','We launch'),x('La publico y te enseño a usarla','I publish it and teach you to use it'),f'<div id="cohete" class="ven" style="left:190px;top:620px;width:700px;height:480px">{nav(DOM)}{MINI}</div>')]
 mundo=''.join(f'<div class="panel" style="left:{k*1080}px"><b class="num">{k+1}</b><h2 class="tit cen" style="top:296px;font-size:104px">{a}</h2><p class="sub cen" style="top:430px">{b}</p>{c}</div>' for k,(a,b,c) in enumerate(pasos))
 f.sec('s2',8,40,'<div class="fondo suave"></div><div id="mundo">'+mundo+f'<svg id="ruta" viewBox="0 0 4320 40" preserveAspectRatio="none"><path d="M0 20 H4320" stroke="#2b44ff" stroke-width="10" stroke-dasharray="26 22"/></svg></div>'+''.join(pose(i,n,540,SUELO+6,h) for i,n,h in [('m2','atencion-cliente',560),('m3','perfil',580),('m4','pensando',580),('m5','pulgar-arriba',580),('m6','trabajando',500),('m7','alegria',540)]),2,0)
 # 3. precios: solo cambian las tarjetas; la mascota se queda quieta
-precios=[('Web personal o CV','60'),('Catálogo o menú digital','100'),('Eventos e inscripciones','150'),('Web de empresa','350')]
-f.sec('s3',40,58,'<div class="fondo amarilloF"></div><h2 id="t3" class="tit cen" style="top:200px;font-size:96px"><span>¿Y cuánto</span><br><span>cuesta?</span></h2>'+''.join(f'<div id="pr{k}" class="precio"><span>{n}</span><small>desde</small><b>{v} €</b></div>' for k,(n,v) in enumerate(precios))+pose('m9','senalando-arriba',540,1680,700),3,0)
+precios=[(x('Web personal o CV','Personal site or CV'),'60'),(x('Catálogo o menú digital','Digital catalogue or menu'),'100'),(x('Eventos e inscripciones','Events and registrations'),'150'),(x('Web de empresa','Business website'),'350')]
+f.sec('s3',40,58,'<div class="fondo amarilloF"></div><h2 id="t3" class="tit cen" style="top:200px;font-size:96px">'+x('<span>¿Y cuánto</span><br><span>cuesta?</span>','<span>And what</span><br><span>does it cost?</span>')+'</h2>'+''.join(f'<div id="pr{k}" class="precio"><span>{n}</span><small>{x("desde","from")}</small><b>{x(v+" €","€"+v)}</b></div>' for k,(n,v) in enumerate(precios))+pose('m9','senalando-arriba',540,1680,700),3,0)
 # 4. a tu ritmo
-f.sec('s4',58,66,'<div class="fondo suave"></div><h2 id="t4" class="tit cen" style="top:220px;font-size:76px"><span>¿No puedes</span><br><span>pagarlo todo</span><br><span>ahora?</span></h2><div id="barra4">'+''.join(f'<i id="q{k}"><b>{k+1}</b></i>' for k in range(6))+'</div><p id="t4b" class="sub cen" style="top:770px"><b style="font-family:Unbounded;font-size:64px;color:#2b44ff">A tu ritmo</b><br>hasta 6 meses, sin intereses</p>'+pose('m11','relajado',540,1690,640),4,0)
-CRED='Música: «Ether Disco», Kevin MacLeod (incompetech.com), CC BY 4.0'
-jsfin=f.cierre(66,CRED)
+f.sec('s4',58,66,'<div class="fondo suave"></div><h2 id="t4" class="tit cen" style="top:220px;font-size:76px">'+x('<span>¿No puedes</span><br><span>pagarlo todo</span><br><span>ahora?</span>','<span>Can’t pay</span><br><span>it all</span><br><span>right now?</span>')+'</h2><div id="barra4">'+''.join(f'<i id="q{k}"><b>{k+1}</b></i>' for k in range(6))+'</div><p id="t4b" class="sub cen" style="top:770px"><b style="font-family:Unbounded;font-size:64px;color:#2b44ff">'+x('A tu ritmo</b><br>hasta 6 meses, sin intereses','At your own pace</b><br>up to 6 months, interest-free')+'</p>'+pose('m11','relajado',540,1690,640),4,0)
+CRED=credito(L,'Ether Disco')
+jsfin=f.cierre(66,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
 for a in [('raya','whoosh',2,.55,.5),('p1','pop',4,.5,.35),('p2','pop',5,.5,.32),('p3','pop',6,.5,.35),('p4','pop',7,.5,.32),
  ('paso1','whoosh-short',8,.55,.45),('chat1','notification',9,.6,.35),('chat2','notification',10.5,.6,.3),('chat3','notification',12,.6,.35),
  ('paso2','whoosh',16,.55,.45),('opcion','click',20,.35,.7),('paso3','whoosh-short',24,.55,.45),('d1','click-soft',25,.35,.7),('d2','click-soft',26,.35,.7),('d3','click-soft',27,.35,.7),
@@ -88,5 +91,5 @@ tl.fromTo('#barra4',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.4,ea
 tl.fromTo('#t4b',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.out'},t(62));
 tl.fromTo('#m11',{y:1000},{y:0,duration:.5,ease:'power3.out'},t(59));
 '''
-open(D+'/index.html','w').write(escribir(f,'Proceso y precios',css,js+jsfin,CRED,'ether-disco.mp3'))
+open(D+'/index.html','w').write(escribir(f,x('Proceso y precios','Process and pricing'),css,js+jsfin,CRED,'ether-disco.mp3',llamada=x('Pide tu presupuesto',LLAMADA_EN),lang=L))
 print('duración',f.dur)

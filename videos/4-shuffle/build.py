@@ -4,7 +4,8 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','comun'))
 import lib
 from lib import *
-D=os.path.dirname(os.path.abspath(__file__))
+# Español: python3 build.py · Inglés: python3 build.py en (sale en ../4-shuffle-en)
+L,D,x=idioma(__file__)
 f=Film(120,60);t=f.t
 lib.LEAD.update({'typing':.02,'chime':.02})
 preparar(D,[],['whoosh','whoosh-short','pop','click','impact-bass-1','chime','typing'])
@@ -33,13 +34,14 @@ sec('baile',0,FIN+1,f'<div id="disco" style="top:{CY-360}px"></div><div id="fig"
 
 # 1. desenfoque, palabra a palabra
 pal=lambda ws:' '.join(f'<span class="w">{w}</span>' for w in ws.split())
-sec('p1',2,16,zona('z1',f'<h2 class="tit1">{pal("Tu web")}<br>{pal("a precio de")}<br><span class="w azulT" id="est">estudiante</span></h2>'),12,4)
+sec('p1',2,16,zona('z1',x(f'<h2 class="tit1">{pal("Tu web")}<br>{pal("a precio de")}<br><span class="w azulT" id="est">estudiante</span></h2>',
+  f'<h2 class="tit1" style="font-size:92px">{pal("Your website")}<br>{pal("at a")} <span class="w azulT" id="est">student</span><br>{pal("price")}</h2>')),12,4)
 # 2. máscara, renglón a renglón, y un subrayado que pinta «la atención»
-sec('p2',16,28,zona('z2','<h2 class="tit2"><span class="m"><span>Que tu web</span></span><span class="m"><span>llame</span></span><span class="m"><span id="aten"><i id="marca"></i><b>la atención</b></span></span></h2>'),12,5)
+sec('p2',16,28,zona('z2','<h2 class="tit2"><span class="m"><span>'+x('Que tu web','Make your')+'</span></span><span class="m"><span>'+x('llame','website')+'</span></span><span class="m"><span id="aten"><i id="marca"></i><b>'+x('la atención','stand out')+'</b></span></span></h2>'),12,5)
 # 3. tracking: las letras llegan muy separadas y se juntan
-sec('p3',28,40,zona('z3','<h2 class="tit3">'+''.join(f'<span class="ren" id="e{j}">'+''.join(f'<span class="l">{c if c!=" " else "&nbsp;"}</span>' for c in w)+'</span>' for j,w in enumerate(['Elige','cómo pagar']))+'</h2>'),12,4)
+sec('p3',28,40,zona('z3','<h2 class="tit3">'+''.join(f'<span class="ren" id="e{j}">'+''.join(f'<span class="l">{c if c!=" " else "&nbsp;"}</span>' for c in w)+'</span>' for j,w in enumerate(x(['Elige','cómo pagar'],['Choose','how to pay'])))+'</h2>'),12,4)
 # 4. escritura con cursor
-lineas=['Trabajamos,','sin','complicarte','la vida']
+lineas=x(['Trabajamos,','sin','complicarte','la vida'],['We work','together,','with','no hassle'])
 n=0;h4=''
 for ln in lineas:
     h4+='<span class="ren">'
@@ -48,8 +50,8 @@ for ln in lineas:
 N4=n
 sec('p4',40,FIN+1,zona('z4',f'<h2 class="tit4 blanco">{h4}</h2>'),12,5)
 
-CRED='Música: «Electrodoodle», Kevin MacLeod (incompetech.com), CC BY 4.0'
-jsfin=f.cierre(FIN,CRED)
+CRED=credito(L,'Electrodoodle')
+jsfin=f.cierre(FIN,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
 
 # sonido: aterrizaje, cada cambio de texto y lo que pasa en pantalla
 for a in [('aterriza','impact-bass-1',1,.8,.2),('t1','whoosh',2,.55,.4),('t1b','pop',4,.5,.45),
@@ -99,8 +101,8 @@ golpe('#z3',32,14);golpe('#z3',36,14);
 const N={N4},paso=t(5.5)/N;
 for(let i=0;i<N;i++){{const q=t(40.5)+i*paso;tl.set('#c'+i,{{opacity:1}},q).set('#k'+i,{{opacity:1}},q);if(i)tl.set('#k'+(i-1),{{opacity:0}},q)}}
 for(let b=46.5;b<FIN;b+=.5)tl.set('#k'+(N-1),{{opacity:(b*2)%2?0:1}},t(b));
-tl.to(['#c'+(N-7),'#c'+(N-6),'#c'+(N-5),'#c'+(N-4),'#c'+(N-3),'#c'+(N-2),'#c'+(N-1)],{{color:'#ffd23f',duration:.15}},t(48))
+tl.to([{','.join(f"'#c'+(N-{k})" for k in range(len(lineas[-1]),0,-1))}],{{color:'#ffd23f',duration:.15}},t(48))
   .fromTo('#z4 .ren:last-child',{{scale:1.25}},{{scale:1,duration:.5,ease:'back.out(2)'}},t(48));
 '''
-open(D+'/index.html','w').write(escribir(f,'Shuffle: tu web a precio de estudiante',css,js+jsfin,CRED,'electrodoodle.mp3'))
+open(D+'/index.html','w').write(escribir(f,x('Shuffle: tu web a precio de estudiante','Shuffle: your website at a student price'),css,js+jsfin,CRED,'electrodoodle.mp3',llamada=x('Pide tu presupuesto',LLAMADA_EN),lang=L))
 print('duración',f.dur,'TOP',TOP,'ZONA_T',ZONA_T,'CY',CY,'letras',N4)

@@ -2,7 +2,11 @@
 # Cada escena es una columna centrada: título arriba, ilustración en medio y mascota abajo.
 import sys,os,math;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','comun'))
 from lib import *
-D=os.path.dirname(os.path.abspath(__file__))
+# Español: python3 build.py · Inglés: python3 build.py en (sale en ../3-el-trato-en)
+L,D,x=idioma(__file__)
+if L=='en': MINI=MINI_EN
+DOM=x('tunegocio.es','yourbusiness.com')
+TU,YO=x(('Tú','Yo'),('You','Me'))
 f=Film(115,64);t=f.t
 poses=['brazo-extendido','senalando-arriba','movil','trato-cerrado','regalo','senalando-derecha','pulgar-arriba','confianza']
 preparar(D,poses,['whoosh','whoosh-short','pop','click-soft','key-press','impact-bass-1','riser','click'])
@@ -14,33 +18,33 @@ def venn(i,cy,r,x1,x2,txt1,txt2,lens,fs):
             f'<g id="{i}l"><path d="M{mx:.0f} {cy-h:.1f} A{r} {r} 0 0 1 {mx:.0f} {cy+h:.1f} A{r} {r} 0 0 1 {mx:.0f} {cy-h:.1f}Z" fill="#ffd23f" stroke="#121429" stroke-width="5"/><text x="{mx:.0f}" y="{cy+fs*.36:.0f}" text-anchor="middle" class="vl" style="font-size:{fs}px">{lens}</text></g></svg>')
 cen=lambda i,txt,top,fs,extra='':f'<h2 id="{i}" class="tit cen{extra}" style="top:{top}px;font-size:{fs}px">{txt}</h2>'
 # 1. la propuesta
-f.sec('s1',0,4,'<div class="fondo azul"></div>'+cen('t1','<span>Te propongo</span><br><span>un trato</span>',250,104,' blanco')+pose('m1','brazo-extendido',540,PIES,1080),1,0)
+f.sec('s1',0,4,'<div class="fondo azul"></div>'+cen('t1',x('<span>Te propongo</span><br><span>un trato</span>','<span>Let’s make</span><br><span>a deal</span>'),250,104,' blanco')+pose('m1','brazo-extendido',540,PIES,1080),1,0)
 # 2. tú y yo: dos círculos
-f.sec('s2',4,12,'<div class="fondo" style="background:#fff"></div><h2 id="t2a" class="tit cen" style="top:230px;font-size:78px"><span style="color:#2b44ff">Tú</span> necesitas<br>una web</h2><h2 id="t2b" class="tit cen" style="top:230px;font-size:78px"><span style="color:#ff5a4e">Yo</span>, proyectos<br>reales</h2>'
-      +venn('v2',760,250,290,790,'Tú','Yo','',40).replace('<g id="v2l">','<g id="v2l" style="display:none">')+pose('m2a','senalando-arriba',540,PIES,640)+pose('m2b','movil',540,PIES,600),2,0)
+f.sec('s2',4,12,'<div class="fondo" style="background:#fff"></div><h2 id="t2a" class="tit cen" style="top:230px;font-size:78px">'+x('<span style="color:#2b44ff">Tú</span> necesitas<br>una web','<span style="color:#2b44ff">You</span> need<br>a website')+'</h2><h2 id="t2b" class="tit cen" style="top:230px;font-size:78px">'+x('<span style="color:#ff5a4e">Yo</span>, proyectos<br>reales','<span style="color:#ff5a4e">I</span> need<br>real projects')+'</h2>'
+      +venn('v2',760,250,290,790,TU,YO,'',40).replace('<g id="v2l">','<g id="v2l" style="display:none">')+pose('m2a','senalando-arriba',540,PIES,640)+pose('m2b','movil',540,PIES,600),2,0)
 # 3. ganamos los dos: los círculos chocan y el centro amarillo dice «Ganamos»
-f.sec('s3',12,20,'<div class="fondo suave"></div>'+cen('t3','<span>Ganamos</span><br><span>los dos</span>',230,100)+venn('v3',820,300,400,680,'Tú','Yo','Ganamos',40)+pose('m3','trato-cerrado',1080-ancho('trato-cerrado',620)/2,PIES+20,620),3,0)
+f.sec('s3',12,20,'<div class="fondo suave"></div>'+cen('t3',x('<span>Ganamos</span><br><span>los dos</span>','<span>We both</span><br><span>win</span>'),230,100)+venn('v3',820,300,400,680,TU,YO,x('Ganamos','Win-win'),40)+pose('m3','trato-cerrado',1080-ancho('trato-cerrado',620)/2,PIES+20,620),3,0)
 # 4. el regalo
-f.sec('s4',20,24,'<div class="fondo suave"></div>'+cen('t4','¿Qué te llevas?',260,92)+pose('m4','regalo',540,PIES,1100),4,0)
+f.sec('s4',20,24,'<div class="fondo suave"></div>'+cen('t4',x('¿Qué te llevas?','What do you get?'),260,92)+pose('m4','regalo',540,PIES,1100),4,0)
 # 5. cuatro ventajas, cada una con su título, su ilustración y su mascota
-items=[('Diseño a tu medida',f'<div id="dw" class="ven" style="left:190px;top:520px;width:700px;height:470px">{nav("tunegocio.es")}{MINI}</div><div id="paleta">'+''.join(f'<i style="background:{c}"></i>' for c in ['#2b44ff','#ff5a4e','#1f7a40','#121429'])+'</div>','senalando-derecha'),
- ('Perfecta en el teléfono',f'<div id="tel3" class="dev3">{MINI}</div>','movil'),
- ('Lista para Google','<div id="busca"><p id="caja"><span id="esc">pastelería cerca de mí</span></p><div id="res"><small>tunegocio.es</small><b>Tu negocio · Tartas por encargo</b><span>Encarga tu tarta y recógela en la tienda</span></div></div>','senalando-arriba'),
- ('3 meses de garantía',f'<div id="vg" class="ven" style="left:190px;top:520px;width:700px;height:560px">{nav("tunegocio.es")}{MINI}</div><div id="sello"><b>3</b>meses de<br>garantía</div>','pulgar-arriba')]
+items=[(x('Diseño a tu medida','Designed just for you'),f'<div id="dw" class="ven" style="left:190px;top:520px;width:700px;height:470px">{nav(DOM)}{MINI}</div><div id="paleta">'+''.join(f'<i style="background:{c}"></i>' for c in ['#2b44ff','#ff5a4e','#1f7a40','#121429'])+'</div>','senalando-derecha'),
+ (x('Perfecta en el teléfono','Perfect on mobile'),f'<div id="tel3" class="dev3">{MINI}</div>','movil'),
+ (x('Lista para Google','Ready for Google'),'<div id="busca"><p id="caja"><span id="esc">'+x('pastelería cerca de mí','cake shop near me')+'</span></p><div id="res"><small>'+DOM+'</small><b>'+x('Tu negocio · Tartas por encargo','Your business · Cakes')+'</b><span>'+x('Encarga tu tarta y recógela en la tienda','Order your cake and pick it up in store')+'</span></div></div>','senalando-arriba'),
+ (x('3 meses de garantía','3-month guarantee'),f'<div id="vg" class="ven" style="left:190px;top:520px;width:700px;height:560px">{nav(DOM)}{MINI}</div><div id="sello"><b>3</b>{x("meses de<br>garantía","months of<br>guarantee")}</div>','pulgar-arriba')]
 html='<div class="fondo suave"></div>'
 for k,(tx,vis,po) in enumerate(items): html+=f'<div id="it{k}" class="item">{cen("",tx,250,84)}{vis}{pose(f"mi{k}",po,540,PIES,560)}</div>'
 f.sec('s5',24,40,html,5,0)
 # 6. y 100 % tuya: se retira la firma
-f.sec('s6',40,48,'<div class="fondo" style="background:#121429"></div>'+cen('t60','<span>Y 100 %</span> <span>tuya</span>',240,100,' blanco')+'<p id="t60b" class="sub cen blanco" style="top:370px">al completar el pago</p>'+f'<div id="v6" class="ven" style="left:160px;top:490px;width:760px;height:560px">{nav("tunegocio.es")}{MINI}<p id="firma">Hecha por Tu web a precio de estudiante</p></div>'+pose('m6','confianza',540,PIES,620),6,0)
+f.sec('s6',40,48,'<div class="fondo" style="background:#121429"></div>'+cen('t60',x('<span>Y 100 %</span> <span>tuya</span>','<span>100%</span> <span>yours</span>'),240,100,' blanco')+'<p id="t60b" class="sub cen blanco" style="top:370px">'+x('al completar el pago','once paid in full')+'</p>'+f'<div id="v6" class="ven" style="left:160px;top:490px;width:760px;height:560px">{nav(DOM)}{MINI}<p id="firma">{x("Hecha por Tu web a precio de estudiante","Made by Your website at a student price")}</p></div>'+pose('m6','confianza',540,PIES,620),6,0)
 # 7. ¿trato hecho?
-f.sec('s7',48,56,'<div class="fondo amarilloF"></div>'+cen('t7','<span>¿Trato</span> <span>hecho?</span>',250,100)+venn('v7',800,280,390,690,'Tú','Yo','¡Sí!',64)+pose('m7','trato-cerrado',1080-ancho('trato-cerrado',620)/2,PIES+20,620),7,0)
-CRED='Música: «Aurea Carmina», Kevin MacLeod (incompetech.com), CC BY 4.0'
-jsfin=f.cierre(56,CRED)
+f.sec('s7',48,56,'<div class="fondo amarilloF"></div>'+cen('t7',x('<span>¿Trato</span> <span>hecho?</span>','<span>Is it</span> <span>a deal?</span>'),250,x(100,92))+venn('v7',800,280,390,690,TU,YO,x('¡Sí!','Yes!'),64)+pose('m7','trato-cerrado',1080-ancho('trato-cerrado',620)/2,PIES+20,620),7,0)
+CRED=credito(L,'Aurea Carmina')
+jsfin=f.cierre(56,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
 for a in [('golpe1','impact-bass-1',1,.8,.18),('tu','whoosh',4,.55,.45),('yo','whoosh-short',8,.55,.45),('choque','impact-bass-1',12,.9,.24),('lente','pop',12.5,.5,.4),
  ('regalo','whoosh-short',20,.55,.4),('abre','pop',24,.5,.5)]+[(f'it{k}','whoosh-short' if k%2 else 'whoosh',24+k*4,.55,.35) for k in range(1,4)]+[
  (f'color{k}','click-soft',25+k,.35,.7) for k in range(3)]+[('tel','pop',29,.5,.4)]+[(f'tecla{k}','key-press',32.5+k*.2,.25,.5) for k in range(5)]+[('resultado','pop',33.75,.5,.45),('sello','impact-bass-1',37,.8,.22),
  ('tuya','whoosh',40,.55,.35),('firma','click',43,.35,.6),('vuelve','whoosh',48,.55,.4),('sube','riser',50,2.05,.2,1.385),('trato','impact-bass-1',52,.9,.22),('si','pop',52.5,.5,.45)]: f.son(*a)
-css='''
+css=x('','.venn .vt{font-size:80px}\n')+'''
 .cen{left:0!important;right:0;padding:0 110px;text-align:center;white-space:normal}
 .venn{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}.vt{font:800 96px Unbounded;fill:#fff}.vl{font-family:Unbounded;font-weight:800;fill:#121429}
 .item{position:absolute;inset:0}
@@ -94,5 +98,5 @@ tl.fromTo('#s7',{y:-1920},{y:0,duration:.4,ease:'power3.out'},t(48)-.1).fromTo('
   .set('#v7l',{opacity:1},t(52)).fromTo('#v7l',{scale:.3,transformOrigin:'540px 800px'},{scale:1,duration:.45,ease:'back.out(2.2)',immediateRender:false},t(52))
   .fromTo('#m7',{x:700},{x:0,duration:.45,ease:'power3.out'},t(51));hop('#m7',53,50);hop('#m7',55,30);
 '''
-open(D+'/index.html','w').write(escribir(f,'El trato y el servicio',css,js+jsfin,CRED,'aurea-carmina.mp3'))
+open(D+'/index.html','w').write(escribir(f,x('El trato y el servicio','The deal and the service'),css,js+jsfin,CRED,'aurea-carmina.mp3',llamada=x('Pide tu presupuesto',LLAMADA_EN),lang=L))
 print('duración',f.dur)

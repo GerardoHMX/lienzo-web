@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "llamada", "type": "string", "label": "Llamada final", "default": "Get your quote"}, {"id": "credito", "type": "string", "label": "Crédito de la música", "default": "Music: “Ether Disco”, Kevin MacLeod (incompetech.com), CC BY 4.0"}]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Process and pricing</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Unbounded;font-weight:800;src:url(assets/fonts/unbounded-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:InterWeb;font-weight:600;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:InterWeb;font-weight:700;src:url(assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2b44ff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:InterWeb;color:#121429}
+.esc,.fondo{position:absolute;inset:0;overflow:hidden}
+.azul{background:#2b44ff}.amarilloF{background:#ffd23f}.coralF{background:#ff5a4e}.suave{background:#eef0ff}
+.blanco{color:#fff}
+.tit{position:absolute;left:120px;top:304px;font:800 100px/1.06 Unbounded;letter-spacing:-.02em;white-space:nowrap}
+.tit span{display:inline-block}
+.sub{position:absolute;left:120px;font:700 52px/1.22 InterWeb}
+.pose{position:absolute;transform-origin:50% 100%}
+.ven{position:absolute;width:860px;border-radius:30px;background:#fff;overflow:hidden;border:6px solid #121429}
+.barra{position:relative;z-index:2;height:78px;display:flex;align-items:center;gap:14px;padding:0 28px;background:#fff;border-bottom:6px solid #121429}
+.barra i{width:24px;height:24px;border-radius:50%;background:#ff5a4e}.barra i:nth-child(2){background:#ffd23f}.barra i:nth-child(3){background:#2b44ff}
+.barra span{margin-left:14px;font:700 34px/1 InterWeb;color:#121429;white-space:nowrap}
+#logo{position:absolute;left:320px;top:290px;width:440px;height:440px;overflow:visible}
+.marca{position:absolute;left:0;right:0;top:748px;text-align:center;font:800 80px/1.06 Unbounded;letter-spacing:-.02em}.marca span{display:inline-block}
+#cta{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:1034px;padding:22px 40px 24px;border-radius:99px;background:#ffd23f;color:#121429;font:700 46px/1 InterWeb;white-space:nowrap;transform-origin:50% 50%}
+#cred{position:absolute;left:190px;top:1150px;width:700px;text-align:center;font:600 28px/1.3 InterWeb;color:#fff}
+.cont{position:absolute;left:0;right:0;height:1920px}
+/* web de ejemplo dentro de una ventana: todo se mide con el tamaño de su pantalla, para que nunca se desborde */
+.mini{position:absolute;left:0;right:0;top:78px;bottom:0;container-type:size;background:var(--a);--a:#fff;--b:#2b44ff;--c:#ffd23f;--d:#121429;--r:24px;color:var(--d);overflow:hidden}
+.mini>div{margin:0 5cqw}
+.mini .n{display:flex;align-items:center;gap:3cqw;height:11cqh;margin-top:3cqh}.mini .n b{flex:1;font:700 min(30px,6cqw)/1 InterWeb;white-space:nowrap;overflow:hidden}.mini .n i{width:11cqw;height:2.2cqh;border-radius:9px;background:var(--d);opacity:.35}
+.mini .h{height:46cqh;border-radius:min(var(--r),5cqw);background:var(--b);padding:0 6cqw;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:4cqh;overflow:hidden}
+.mini .h b{display:block;font:800 min(52px,9cqw,12cqh)/1.05 Unbounded}.mini .h span{display:block;flex:none;width:44%;height:7cqh;border-radius:min(var(--r),3cqh);background:var(--c)}
+.mini .c{display:flex;gap:4cqw;margin-top:4cqh;height:28cqh}.mini .c i{flex:1;border-radius:min(var(--r),4cqw);background:var(--c)}.mini .c i:nth-child(2){background:var(--b)}
+
+.cen{left:0!important;right:0;text-align:center;white-space:normal}
+#camino{position:absolute;left:0;top:550px;width:1080px;height:120px}
+#hitos{position:absolute;left:0;right:0;top:740px;display:flex;justify-content:center;gap:26px}#hitos b{display:grid;place-items:center;width:130px;height:130px;border-radius:50%;background:#ffd23f;color:#121429;font:800 64px/1 Unbounded;border:6px solid #121429}
+#mundo{position:absolute;left:0;top:0;width:4320px;height:1920px}
+.panel{position:absolute;top:0;width:1080px;height:1920px}
+.num{position:absolute;left:484px;top:170px;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:#2b44ff;color:#fff;font:800 60px/1 Unbounded}
+.panel .sub{width:auto;padding:0 100px}
+#ruta{position:absolute;left:0;top:1735px;width:4320px;height:40px}
+.chat{position:absolute;left:100px;top:620px;width:880px;display:flex;flex-direction:column;gap:22px}
+.chat p{max-width:640px;padding:26px 34px;border-radius:34px;font:700 44px/1.25 InterWeb;border:5px solid #121429}
+.chat .yo-no{align-self:flex-end;background:#fff;border-bottom-right-radius:8px}.chat .yo{align-self:flex-start;background:#2b44ff;color:#fff;border-bottom-left-radius:8px}
+.op{top:610px;width:450px;height:540px}
+#ob .mini{--a:#121429;--b:#ff5a4e;--c:#ffd23f;--d:#fff;--r:60px}
+.dev{position:absolute;border:12px solid #121429;background:#121429;overflow:hidden}.dev .mini,.dev3 .mini{top:0}
+.lap{left:90px;top:640px;width:600px;height:410px;border-radius:22px}.tab{left:610px;top:700px;width:290px;height:390px;border-radius:30px}.tel{left:840px;top:780px;width:170px;height:330px;border-radius:30px}
+
+.precio{position:absolute;left:100px;top:470px;width:880px;padding:40px 54px 44px;border-radius:40px;background:#fff;border:6px solid #121429;box-shadow:16px 16px 0 #121429;text-align:center}
+.precio span{display:block;font:700 50px/1.2 InterWeb}.precio small{display:block;margin-top:14px;font:700 40px/1 InterWeb;color:#50536e}.precio b{display:block;font:800 200px/1.05 Unbounded;letter-spacing:-.04em;color:#2b44ff;white-space:nowrap}
+#barra4{position:absolute;left:160px;top:550px;width:760px;height:170px;display:flex}
+#barra4 i{flex:1;display:grid;place-items:center;background:#2b44ff;border:5px solid #121429;margin-left:-5px}#barra4 i:first-child{border-radius:30px 0 0 30px;margin:0}#barra4 i:last-child{border-radius:0 30px 30px 0}
+#barra4 b{color:#fff;font:800 56px/1 Unbounded}
+#m3,#m4,#m5,#m6,#m7{opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="37.0" data-width="1080" data-height="1920">
+<section id="s1" class="clip esc" data-start="0.0" data-duration="4.5" data-track-index="2" data-track-kind="graphics" data-beat style="z-index:1"><div class="fondo azul"></div><div class="cont" style="top:0px"><h1 id="t1" class="tit blanco cen" style="top:210px"><span>How is your</span><br><span>website made?</span></h1><svg id="camino" viewBox="0 0 1080 120" preserveAspectRatio="none"><path id="raya" d="M-20 60 H1100" pathLength="100" stroke="#ffd23f" stroke-width="18" stroke-linecap="round" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg><p id="t1b" class="tit blanco cen" style="top:610px;font-size:86px">In 4 steps</p><div id="hitos"><b id="h1">1</b><b id="h2">2</b><b id="h3">3</b><b id="h4">4</b></div><img id="m1" class="pose" src="assets/poses/senalando-derecha.svg" alt="" style="left:310px;top:960px;width:460px;height:700px"></div></section>
+<section id="s2" class="clip esc" data-start="4.0" data-duration="16.5" data-track-index="1" data-track-kind="graphics" data-beat style="z-index:2"><div class="fondo suave"></div><div class="cont" style="top:0px"><div id="mundo"><div class="panel" style="left:0px"><b class="num">1</b><h2 class="tit cen" style="top:296px;font-size:104px">We talk</h2><p class="sub cen" style="top:430px">You tell me your idea</p><div class="chat"><p id="c1" class="yo-no">Hi, I run a cake shop</p><p id="c2" class="yo">What should your website achieve?</p><p id="c3" class="yo-no">More cake orders!</p></div></div><div class="panel" style="left:1080px"><b class="num">2</b><h2 class="tit cen" style="top:296px;font-size:104px">I design</h2><p class="sub cen" style="top:430px">I show you 2 options, you pick</p><div id="oa" class="ven op" style="left:70px"><div class="barra"><i></i><i></i><i></i><span>Option A</span></div><div class="mini"><div class="n"><b style="line-height:1.35">Your business</b><i></i><i></i></div><div class="h"><b>Hi, it’s<br>me</b><span></span></div><div class="c"><i></i><i></i><i></i></div></div></div><div id="ob" class="ven op" style="left:560px"><div class="barra"><i></i><i></i><i></i><span>Option B</span></div><div class="mini"><div class="n"><b style="line-height:1.35">Your business</b><i></i><i></i></div><div class="h"><b>Hi, it’s<br>me</b><span></span></div><div class="c"><i></i><i></i><i></i></div></div></div></div><div class="panel" style="left:2160px"><b class="num">3</b><h2 class="tit cen" style="top:296px;font-size:104px">I build</h2><p class="sub cen" style="top:430px">I test it on every screen</p><div id="dl" class="dev lap"><div class="mini"><div class="n"><b style="line-height:1.35">Your business</b><i></i><i></i></div><div class="h"><b>Hi, it’s<br>me</b><span></span></div><div class="c"><i></i><i></i><i></i></div></div></div><div id="dt" class="dev tab"><div class="mini"><div class="n"><b style="line-height:1.35">Your business</b><i></i><i></i></div><div class="h"><b>Hi, it’s<br>me</b><span></span></div><div class="c"><i></i><i></i><i></i></div></div></div><div id="dp" class="dev tel"><div class="mini"><div class="n"><b style="line-height:1.35">Your business</b><i></i><i></i></div><div class="h"><b>Hi, it’s<br>me</b><span></span></div><div class="c"><i></i><i></i><i></i></div></div></div></div><div class="panel" style="left:3240px"><b class="num">4</b><h2 class="tit cen" style="top:296px;font-size:104px">We launch</h2><p class="sub cen" style="top:430px">I publish it and teach you to use it</p><div id="cohete" class="ven" style="left:190px;top:620px;width:700px;height:480px"><div class="barra"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="mini"><div class="n"><b style="line-height:1.35">Your business</b><i></i><i></i></div><div class="h"><b>Hi, it’s<br>me</b><span></span></div><div class="c"><i></i><i></i><i></i></div></div></div></div><svg id="ruta" viewBox="0 0 4320 40" preserveAspectRatio="none"><path d="M0 20 H4320" stroke="#2b44ff" stroke-width="10" stroke-dasharray="26 22"/></svg></div><img id="m2" class="pose" src="assets/poses/atencion-cliente.svg" alt="" style="left:350px;top:1196px;width:380px;height:560px"><img id="m3" class="pose" src="assets/poses/perfil.svg" alt="" style="left:434px;top:1176px;width:211px;height:580px"><img id="m4" class="pose" src="assets/poses/pensando.svg" alt="" style="left:438px;top:1176px;width:203px;height:580px"><img id="m5" class="pose" src="assets/poses/pulgar-arriba.svg" alt="" style="left:422px;top:1176px;width:235px;height:580px"><img id="m6" class="pose" src="assets/poses/trabajando.svg" alt="" style="left:356px;top:1256px;width:368px;height:500px"><img id="m7" class="pose" src="assets/poses/alegria.svg" alt="" style="left:314px;top:1216px;width:453px;height:540px"></div></section>
+<section id="s3" class="clip esc" data-start="20.0" data-duration="9.5" data-track-index="2" data-track-kind="graphics" data-beat style="z-index:3"><div class="fondo amarilloF"></div><div class="cont" style="top:0px"><h2 id="t3" class="tit cen" style="top:200px;font-size:96px"><span>And what</span><br><span>does it cost?</span></h2><div id="pr0" class="precio"><span>Personal site or CV</span><small>from</small><b>€60</b></div><div id="pr1" class="precio"><span>Digital catalogue or menu</span><small>from</small><b>€100</b></div><div id="pr2" class="precio"><span>Events and registrations</span><small>from</small><b>€150</b></div><div id="pr3" class="precio"><span>Business website</span><small>from</small><b>€350</b></div><img id="m9" class="pose" src="assets/poses/senalando-arriba.svg" alt="" style="left:374px;top:980px;width:331px;height:700px"></div></section>
+<section id="s4" class="clip esc" data-start="29.0" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-beat style="z-index:4"><div class="fondo suave"></div><div class="cont" style="top:0px"><h2 id="t4" class="tit cen" style="top:220px;font-size:76px"><span>Can’t pay</span><br><span>it all</span><br><span>right now?</span></h2><div id="barra4"><i id="q0"><b>1</b></i><i id="q1"><b>2</b></i><i id="q2"><b>3</b></i><i id="q3"><b>4</b></i><i id="q4"><b>5</b></i><i id="q5"><b>6</b></i></div><p id="t4b" class="sub cen" style="top:770px"><b style="font-family:Unbounded;font-size:64px;color:#2b44ff">At your own pace</b><br>up to 6 months, interest-free</p><img id="m11" class="pose" src="assets/poses/relajado.svg" alt="" style="left:312px;top:1050px;width:457px;height:640px"></div></section>
+<section id="fin" class="clip esc" data-start="33.0" data-duration="4.0" data-track-index="1" data-track-kind="graphics" data-beat style="z-index:20"><div id="g6" class="fondo" style="background:#015273"></div><div class="cont" style="top:-130px"><svg id="logo" viewBox="4 1.5 27 27" aria-hidden="true"><path id="w" d="M6 12 10.4 25 15 16 19.6 25 24 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path id="r1" d="M21.5 8 23.5 3.5" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/><path id="r2" d="M26.4 9.6 29.5 7.8" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/></svg><p id="t6" class="blanco marca"><span>Your website</span><br><span>at a student</span><br><span>price</span></p><p id="cta" data-var-text="llamada">Get your quote</p><p id="cred" data-var-text="credito">Music: “Ether Disco”, Kevin MacLeod (incompetech.com), CC BY 4.0</p><img id="m8" class="pose" src="assets/poses/saludo.svg" alt="" style="left:372px;top:1300px;width:335px;height:590px"></div></section>
+<audio id="musica" class="clip" src="assets/bgm/ether-disco.mp3" data-start="0" data-duration="37.0" data-track-index="8" data-volume="1" data-fade-out="1.4"></audio>
+<audio id="logo-cae" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="33.508" data-duration="0.8" data-media-start="0" data-track-index="9" data-volume="0.18"></audio>
+<audio id="destello1" class="clip" src="assets/sfx/pop.mp3" data-start="33.666" data-duration="0.6" data-media-start="0" data-track-index="10" data-volume="0.6"></audio>
+<audio id="destello2" class="clip" src="assets/sfx/pop.mp3" data-start="33.916" data-duration="0.6" data-media-start="0" data-track-index="9" data-volume="0.55"></audio>
+<audio id="brillo" class="clip" src="assets/sfx/sparkle.mp3" data-start="35.008" data-duration="1.6" data-media-start="0" data-track-index="10" data-volume="0.55"></audio>
+<audio id="raya" class="clip" src="assets/sfx/whoosh.mp3" data-start="0.898" data-duration="0.55" data-media-start="0" data-track-index="9" data-volume="0.5"></audio>
+<audio id="p1" class="clip" src="assets/sfx/pop.mp3" data-start="1.916" data-duration="0.5" data-media-start="0" data-track-index="10" data-volume="0.35"></audio>
+<audio id="p2" class="clip" src="assets/sfx/pop.mp3" data-start="2.416" data-duration="0.5" data-media-start="0" data-track-index="9" data-volume="0.32"></audio>
+<audio id="p3" class="clip" src="assets/sfx/pop.mp3" data-start="2.916" data-duration="0.5" data-media-start="0" data-track-index="10" data-volume="0.35"></audio>
+<audio id="p4" class="clip" src="assets/sfx/pop.mp3" data-start="3.416" data-duration="0.5" data-media-start="0" data-track-index="9" data-volume="0.32"></audio>
+<audio id="paso1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.898" data-duration="0.55" data-media-start="0" data-track-index="10" data-volume="0.45"></audio>
+<audio id="chat1" class="clip" src="assets/sfx/notification.mp3" data-start="4.513" data-duration="0.6" data-media-start="0" data-track-index="9" data-volume="0.35"></audio>
+<audio id="chat2" class="clip" src="assets/sfx/notification.mp3" data-start="5.263" data-duration="0.6" data-media-start="0" data-track-index="10" data-volume="0.3"></audio>
+<audio id="chat3" class="clip" src="assets/sfx/notification.mp3" data-start="6.013" data-duration="0.6" data-media-start="0" data-track-index="9" data-volume="0.35"></audio>
+<audio id="paso2" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.898" data-duration="0.55" data-media-start="0" data-track-index="10" data-volume="0.45"></audio>
+<audio id="opcion" class="clip" src="assets/sfx/click.mp3" data-start="9.978" data-duration="0.35" data-media-start="0" data-track-index="9" data-volume="0.7"></audio>
+<audio id="paso3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.898" data-duration="0.55" data-media-start="0" data-track-index="10" data-volume="0.45"></audio>
+<audio id="d1" class="clip" src="assets/sfx/click-soft.mp3" data-start="12.478" data-duration="0.35" data-media-start="0" data-track-index="9" data-volume="0.7"></audio>
+<audio id="d2" class="clip" src="assets/sfx/click-soft.mp3" data-start="12.978" data-duration="0.35" data-media-start="0" data-track-index="10" data-volume="0.7"></audio>
+<audio id="d3" class="clip" src="assets/sfx/click-soft.mp3" data-start="13.478" data-duration="0.35" data-media-start="0" data-track-index="9" data-volume="0.7"></audio>
+<audio id="paso4" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.898" data-duration="0.55" data-media-start="0" data-track-index="10" data-volume="0.45"></audio>
+<audio id="sube" class="clip" src="assets/sfx/riser.mp3" data-start="17.0" data-duration="2.0" data-media-start="1.472" data-track-index="9" data-volume="0.2"></audio>
+<audio id="despega" class="clip" src="assets/sfx/whoosh.mp3" data-start="17.898" data-duration="0.55" data-media-start="0" data-track-index="10" data-volume="0.5"></audio>
+<audio id="cuesta" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="19.898" data-duration="0.55" data-media-start="0" data-track-index="9" data-volume="0.45"></audio>
+<audio id="pr1" class="clip" src="assets/sfx/pop.mp3" data-start="20.916" data-duration="0.5" data-media-start="0" data-track-index="10" data-volume="0.45"></audio>
+<audio id="pr2" class="clip" src="assets/sfx/pop.mp3" data-start="22.916" data-duration="0.5" data-media-start="0" data-track-index="9" data-volume="0.45"></audio>
+<audio id="pr3" class="clip" src="assets/sfx/pop.mp3" data-start="24.916" data-duration="0.5" data-media-start="0" data-track-index="10" data-volume="0.45"></audio>
+<audio id="pr4" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="26.982" data-duration="0.8" data-media-start="0" data-track-index="9" data-volume="0.2"></audio>
+<audio id="ritmo" class="clip" src="assets/sfx/whoosh.mp3" data-start="28.898" data-duration="0.55" data-media-start="0" data-track-index="10" data-volume="0.4"></audio>
+<audio id="trozo0" class="clip" src="assets/sfx/click-soft.mp3" data-start="29.978" data-duration="0.3" data-media-start="0" data-track-index="9" data-volume="0.55"></audio>
+<audio id="trozo1" class="clip" src="assets/sfx/click-soft.mp3" data-start="30.228" data-duration="0.3" data-media-start="0" data-track-index="10" data-volume="0.55"></audio>
+<audio id="trozo2" class="clip" src="assets/sfx/click-soft.mp3" data-start="30.478" data-duration="0.3" data-media-start="0" data-track-index="9" data-volume="0.55"></audio>
+<audio id="trozo3" class="clip" src="assets/sfx/click-soft.mp3" data-start="30.728" data-duration="0.3" data-media-start="0" data-track-index="10" data-volume="0.55"></audio>
+<audio id="trozo4" class="clip" src="assets/sfx/click-soft.mp3" data-start="30.978" data-duration="0.3" data-media-start="0" data-track-index="9" data-volume="0.55"></audio>
+<audio id="trozo5" class="clip" src="assets/sfx/click-soft.mp3" data-start="31.228" data-duration="0.3" data-media-start="0" data-track-index="10" data-volume="0.55"></audio>
+</div>
+<script>
+const B=60/120,t=b=>b*B,tl=gsap.timeline({paused:true});
+const hop=(s,b,h=46)=>{tl.to(s,{scaleY:.9,scaleX:1.06,duration:.09,ease:'power2.out'},t(b)-.09).to(s,{y:-h,scaleY:1.05,scaleX:.97,duration:.15,ease:'power2.out'},t(b)).to(s,{y:0,scaleY:1,scaleX:1,duration:.17,ease:'power2.in'},t(b)+.15)};
+const pulso=(s,a,z)=>{for(let b=a;b<z;b++)tl.to(s,{scaleY:.965,scaleX:1.018,duration:.07,ease:'power2.out'},t(b)).to(s,{scaleY:1,scaleX:1,duration:.22,ease:'power2.out'},t(b)+.07)};
+const golpe=(s,b,d=16)=>tl.to(s,{y:d,duration:.05,ease:'none'},t(b)).to(s,{y:0,duration:.45,ease:'elastic.out(1,.4)'},t(b)+.05);
+const cambia=(a,b,beat)=>tl.set(a,{opacity:0},t(beat)).set(b,{opacity:1},t(beat)).fromTo(b,{scaleY:.8,scaleX:1.1},{scaleY:1,scaleX:1,duration:.45,ease:'elastic.out(1,.45)',immediateRender:false},t(beat));
+
+// 1. la pregunta: el camino sale disparado y aparecen los cuatro pasos
+tl.fromTo('#t1 span',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.34,ease:'back.out(2)',stagger:t(.5)},0);
+hop('#m1',1,60);tl.to('#raya',{strokeDashoffset:0,duration:.3,ease:'power3.out',autoRound:false},t(2));
+tl.fromTo('#t1b',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.16},t(3.5));
+['#h1','#h2','#h3','#h4'].forEach((q,k)=>tl.fromTo(q,{scale:0},{scale:1,duration:.4,ease:'back.out(2.4)'},t(4+k)));
+tl.to('#m1',{x:1200,duration:.4,ease:'power3.in'},t(8)-.4);
+// 2. recorrido: el mundo se desplaza; la mascota camina en el centro
+tl.fromTo('#mundo',{x:1080},{x:0,duration:.5,ease:'power3.out'},t(8)-.05);
+[[16,-1080],[24,-2160],[32,-3240]].forEach(([b,x])=>tl.to('#mundo',{x,duration:.9,ease:'power2.inOut'},t(b)-.9));
+[[16,'#m2','#m4'],[24,'#m5','#m6'],[32,'#m6','#m7']].forEach(([b,a,c])=>{tl.set(a,{opacity:0},t(b)-.9).set('#m3',{opacity:1},t(b)-.9).set('#m3',{opacity:0},t(b)).set(c,{opacity:1},t(b)).fromTo(c,{scaleY:.8,scaleX:1.1},{scaleY:1,scaleX:1,duration:.45,ease:'elastic.out(1,.45)',immediateRender:false},t(b));
+  for(let k=0;k<2;k++)tl.to('#m3',{y:-40,duration:.11,ease:'power2.out'},t(b)-.9+k*t(1)).to('#m3',{y:0,duration:.11,ease:'power2.in'},t(b)-.9+k*t(1)+.11)});
+tl.fromTo('#m2',{y:900},{y:0,duration:.4,ease:'back.out(1.4)'},t(8)+.1);
+[['#c1',9],['#c2',10.5],['#c3',12]].forEach(([q,b])=>tl.fromTo(q,{scale:.2,opacity:0,transformOrigin:q=='#c2'?'0% 100%':'100% 100%'},{scale:1,opacity:1,duration:.4,ease:'back.out(1.8)'},t(b)));
+pulso('#m2',9,16);
+tl.fromTo('#oa',{y:1500},{y:0,duration:.4,ease:'power4.out'},t(17)).fromTo('#ob',{y:1500},{y:0,duration:.4,ease:'power4.out'},t(18));
+tl.to('#oa',{x:-800,rotation:-14,duration:.3,ease:'power3.in'},t(20)).to('#ob',{x:-245,scale:1.1,transformOrigin:'50% 0%',duration:.45,ease:'power3.out'},t(20));
+cambia('#m4','#m5',20);hop('#m5',22,40);
+[['#dl',25,{y:1500}],['#dt',26,{y:1400}],['#dp',27,{y:1400}]].forEach(([q,b,o])=>tl.fromTo(q,o,{x:0,y:0,duration:.34,ease:'power4.out'},t(b)-.1));
+pulso('#m6',25,32);
+tl.to('#cohete',{x:1100,y:-700,rotation:-18,duration:.5,ease:'power3.in'},t(36)-.4).fromTo('#cohete',{y:0},{y:8,duration:.06,repeat:5,yoyo:true,ease:'none',immediateRender:false},t(35));
+hop('#m7',36,110);hop('#m7',38,60);
+// 3. precios: la mascota no se mueve; solo cambian las tarjetas
+tl.fromTo('#s3 .fondo',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.35,ease:'power3.inOut'},t(40)-.1)
+  .fromTo('#t3 span',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.34,ease:'back.out(2)',stagger:t(.5)},t(40)+.1)
+  .fromTo('#m9',{y:1000},{y:0,duration:.4,ease:'back.out(1.2)'},t(40)+.2);
+[0,1,2,3].forEach(k=>{const b=42+k*4;tl.fromTo('#pr'+k,{x:1200,rotation:6},{x:0,rotation:k%2?1.5:-1.5,duration:.4,ease:'power4.out'},t(b)-.1);
+  if(k<3)tl.to('#pr'+k,{x:-1200,rotation:-6,duration:.3,ease:'power3.in'},t(b+4)-.3)});
+// 4. a tu ritmo: el precio se parte en meses
+tl.fromTo('#s4',{y:1920},{y:0,duration:.4,ease:'power3.out'},t(58)-.1).fromTo('#t4 span',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.16,stagger:.1},t(58)-.05);
+tl.fromTo('#barra4',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.4,ease:'power3.out'},t(59));
+[0,1,2,3,4,5].forEach(k=>tl.to('#q'+k,{x:(k-2.5)*14,y:k%2?-16:16,rotation:k%2?-4:4,duration:.3,ease:'back.out(2)'},t(60+k*.5)));
+tl.fromTo('#t4b',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.out'},t(62));
+tl.fromTo('#m11',{y:1000},{y:0,duration:.5,ease:'power3.out'},t(59));
+
+// cierre común (idéntico en los tres videos)
+{const S=66;
+tl.fromTo('#g6',{clipPath:'circle(0px at 500px 1000px)'},{clipPath:'circle(1700px at 500px 1000px)',duration:.3,ease:'power2.in'},t(S))
+  .fromTo('#logo',{y:-900},{y:0,duration:.3,ease:'power3.in'},t(S+1)-.3).to('#logo',{scaleY:.82,scaleX:1.1,transformOrigin:'50% 88%',duration:.06},t(S+1)).to('#logo',{scaleY:1,scaleX:1,duration:.5,ease:'elastic.out(1,.4)'},t(S+1)+.06);
+[['#r1',S+1.5],['#r2',S+2]].forEach(([q,b])=>tl.fromTo(q,{scale:0,transformOrigin:'0% 100%'},{scale:1,duration:.4,ease:'back.out(2.6)'},t(b)));
+tl.fromTo('#t6 span',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.16,stagger:t(.5),ease:'power2.out'},t(S+2.5))
+  .fromTo('#m8',{y:900},{y:0,duration:.42,ease:'back.out(1.1)'},t(S+3)-.1).fromTo('#cta',{scaleX:0},{scaleX:1,duration:.3,ease:'back.out(1.6)'},t(S+4)-.05).fromTo('#cred',{opacity:0},{opacity:1,duration:.3},t(S+1.8));
+hop('#m8',S+4,30);hop('#m8',S+6,30);}
+
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script>
+</body>
+</html>

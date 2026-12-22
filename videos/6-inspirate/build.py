@@ -2,12 +2,14 @@
 # Las ocho demos son las reales de public/inspirate.html: se copian su marcado, su CSS y su JS, y cada escena recibe su avance p
 # desde la línea de tiempo en lugar del scroll, así que el video siempre sale igual.
 # Efectos: letras que caen, cortes, inmersión en una letra, pantallas de teléfono, chat, comentarios y zoom.
-import sys,os,re,json,shutil;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','comun'))
+import sys,os,re,json,shutil,subprocess;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','comun'))
 from lib import *
-D=os.path.dirname(os.path.abspath(__file__));PUB=os.path.join(D,'..','..','public')
+# Español: python3 build.py · Inglés: python3 build.py en (sale en ../6-inspirate-en)
+L,D,x=idioma(__file__)
+PUB=os.path.join(D,'..','..','public')
 f=Film(138,108);t=f.t
 preparar(D,[],['whoosh','whoosh-short','pop','click-soft','click','notification','key-press','impact-bass-1'])
-for x in ['inter-latin-400-normal.woff2','inter-latin-800-normal.woff2','unbounded-latin-600-normal.woff2']: shutil.copy(f'{PUB}/fonts/{x}',f'{D}/assets/fonts/{x}')
+for ft in ['inter-latin-400-normal.woff2','inter-latin-800-normal.woff2','unbounded-latin-600-normal.woff2']: shutil.copy(f'{PUB}/fonts/{ft}',f'{D}/assets/fonts/{ft}')
 
 # ---- demos reales de Inspírate
 html=open(f'{PUB}/inspirate.html').read()
@@ -24,11 +26,27 @@ js_ins=open(f'{PUB}/inspirate.js').read()
 js_ins=js_ins.replace("setTimeout(()=>el.classList.remove('hit'),700)","0")          # sin relojes: el video tiene que salir igual siempre
 js_ins=js_ins[:js_ins.index('let queued=false;')]+'window.__demos=demos;demos.forEach(o=>o.fn(0));\n}\n'
 os.makedirs(D+'/assets/inspirate',exist_ok=True)
-open(D+'/assets/inspirate/demos.js','w').write('window.LW={lang:()=>"es",T:(a,b)=>a,t:a=>a,onLang:()=>{}};\n'+js_ins)
+if L=='es': cabeza='window.LW={lang:()=>"es",T:(a,b)=>a,t:a=>a,onLang:()=>{}};\n'
+else:                                    # inglés: el mismo diccionario de la web, más lo que allí se deja como nombre propio
+    dic=json.loads(subprocess.check_output(['node','-e','global.window={};require(process.argv[1]);console.log(JSON.stringify(window.LW_EN))',os.path.abspath(f'{PUB}/i18n-en.js')]))
+    fuente=' '.join((html+js_ins).split());dic={k:v for k,v in dic.items() if k in fuente and k!=v}
+    dic.update({'Tu':'My','Taller':'Garage','TU TALLER':'MY GARAGE','tutaller.example':'mygarage.example','casalumbre.studio/proyectos':'casalumbre.studio/projects',
+        'copafutsalbarrio.com':'localfutsalcup.com','Copa Futsal Barrio':'Local Futsal Cup','rifafindecurso.com':'schooltripraffle.com'})
+    cabeza='window.LW={lang:()=>"en",T:(a,b)=>b,t:a=>a,onLang:()=>{}};\nconst DIC='+json.dumps(dic,ensure_ascii=False)+''';
+const traducir=()=>{const w=document.createTreeWalker(document.getElementById('tel3'),NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());){const k=n.data.replace(/\\s+/g,' ').trim();
+  if(DIC[k])n.data=n.data.replace(n.data.trim(),DIC[k]);else n.data=n.data.replace(/^(\\d+)(?:,(\\d+))? €$/,(_,a,b)=>'€'+a+(b?'.'+b:''))}};
+'''
+    js_ins=js_ins.replace('window.__demos=demos;','traducir();window.__demos=demos;')
+open(D+'/assets/inspirate/demos.js','w').write(cabeza+js_ins)
 NOMBRES={'cafe':('Cafetería de especialidad','Parallax por capas'),'futsal':('Torneo de fútbol sala','Cancha 3D y marcador'),
  'pulso':('Lanzamiento de producto','Producto fijo con historia'),'moto':('Taller de motos','Parallax lateral'),
  'lumbre':('Portafolio de arquitectura','Galería horizontal'),'huerto':('Causa social','Trazo y contadores'),
  'rifa':('Rifa escolar','Meta de recaudación animada'),'aire':('Estudio de yoga','Revelado con máscara')}
+
+if L=='en': NOMBRES={'cafe':('Specialty coffee shop','Layered parallax'),'futsal':('Futsal tournament','3D court and scoreboard'),
+ 'pulso':('Product launch','Pinned product story'),'moto':('Motorcycle workshop','Sideways parallax'),
+ 'lumbre':('Architecture portfolio','Horizontal gallery'),'huerto':('Social cause','Line drawing and counters'),
+ 'rifa':('School raffle','Animated fundraising goal'),'aire':('Yoga studio','Mask reveal')}
 
 # ---- maquetación
 K=1.9;CEL=round(444*K)                   # hoja de escritura v2: fila 1 vista cenital, fila 2 perfil
@@ -50,10 +68,11 @@ zona=lambda i,top,h,cont:f'<div id="{i}" class="zona" style="top:{top}px;height:
 
 # 1. vista cenital; la pregunta cae letra a letra
 _,_,za=colocar(0)
-sec('e1',0,8,'<div class="fondo amarilloF"></div>'+mascota('m1',0)+zona('z1',za,ZONA_H,'<h2 class="gr" style="font-size:80px">'+''.join(f'<span class="ren">{letras(w)}</span>' for w in ['¿Quieres que tu web','llame la atención?'])+'</h2>'),2,1)
+sec('e1',0,8,'<div class="fondo amarilloF"></div>'+mascota('m1',0)+zona('z1',za,ZONA_H,'<h2 class="gr" style="font-size:80px">'+''.join(f'<span class="ren">{letras(w)}</span>' for w in x(['¿Quieres que tu web','llame la atención?'],['Want your website','to stand out?']))+'</h2>'),2,1)
 # 2. corte a perfil; «Le doy movimiento» sube letra a letra y la cámara entra por la «o»
 _,_,zb=colocar(1)
 mov='<span class="ren">'+letras('Le doy')+'</span><span class="ren">'+letras('m')+'<span class="l" id="ojo">o</span>'+letras('vimiento')+'</span>'
+if L=='en': mov='<span class="ren">'+letras('I make')+'</span><span class="ren">'+letras('it m')+'<span class="l" id="ojo">o</span>'+letras('ve')+'</span>'
 sec('e2',8,16,f'<div class="fondo suave"></div><div id="cam2">'+mascota('m2',1)+zona('z2',zb,ZONA_H,f'<h2 class="gr" style="font-size:104px">{mov}</h2>')+'</div>',3,2)
 # 3. las ocho demos dentro del teléfono
 pantallas=''.join(f'<div class="capa" id="d_{k}"><div class="demo" data-s="{k}"><div class="stick"><div class="meter"><i></i></div>{w}</div></div></div>' for k,w in DEMOS)
@@ -62,15 +81,17 @@ telefono=lambda i,cont:f'<div id="{i}" class="tel" style="left:{PH_L}px;top:{PH_
 sec('e3',16,64,'<div class="fondo" style="background:#2b44ff"></div>'+telefono('tel3',pantallas)+f'<div class="zona blanco" style="top:{Z3}px;height:300px">{textos}</div>',4,1)
 # 4. chat en el teléfono y un comentario de la marca
 CHAT=[('yo','¿Puedes hacer algo así para mi negocio?',66),('el','¡Claro! Cualquier web puede llevar animaciones.',70),('yo','¿Y se ve bien en el móvil?',74),('el','Sí, en todas las pantallas.',78)]
-chat='<div class="chat"><div class="cab"><b>W</b><div><strong>Tu web a precio de estudiante</strong><small>en línea</small></div></div><div class="hilo">'+''.join(
-    f'<p class="bur {q}" id="b{j}">{x}</p>'+(f'<p class="bur el escribe" id="w{j}"><i></i><i></i><i></i></p>' if q=='yo' else '') for j,(q,x,_) in enumerate(CHAT))+'</div></div>'
-coment='<div class="com" id="com"><b class="av">W</b><div><strong>Tu web a precio de estudiante</strong><p id="comt">'+' '.join(letras(w,'c') for w in '¿Cuál te gustó más? Te leo en los comentarios'.split())+'</p><span class="meg"><i id="cor">♥</i> Responder</span></div></div>'
+if L=='en': CHAT=[(q,e,b) for (q,_,b),e in zip(CHAT,['Can you make something like this for my business?','Of course! Any website can have animations.','And does it look good on mobile?','Yes, on every screen.'])]
+NEGOCIO=x('Tu web a precio de estudiante','Your website at a student price')
+chat='<div class="chat"><div class="cab"><b>W</b><div><strong>'+NEGOCIO+'</strong><small>'+x('en línea','online')+'</small></div></div><div class="hilo">'+''.join(
+    f'<p class="bur {q}" id="b{j}">{tx}</p>'+(f'<p class="bur el escribe" id="w{j}"><i></i><i></i><i></i></p>' if q=='yo' else '') for j,(q,tx,_) in enumerate(CHAT))+'</div></div>'
+coment='<div class="com" id="com"><b class="av">W</b><div><strong>'+NEGOCIO+'</strong><p id="comt">'+' '.join(letras(w,'c') for w in x('¿Cuál te gustó más? Te leo en los comentarios','Which one is your favourite? Tell me in the comments').split())+'</p><span class="meg"><i id="cor">♥</i> '+x('Responder','Reply')+'</span></div></div>'
 sec('e4',64,88,'<div class="fondo amarilloF"></div>'+telefono('tel4',chat)+f'<div class="zona" style="top:{Z3}px;height:300px">{coment}</div>',5,2)
 # 5. zoom hacia atrás: vuelve la mascota y la llamada a Inspírate
-sec('e5',88,101,'<div class="fondo suave"></div>'+mascota('m5',0)+zona('z5',za,ZONA_H,'<h2 class="gr" style="font-size:92px"><span class="ren">Inspírate</span><span class="ren azulT">con 8 ideas</span></h2><p class="sub2">En la web, sección Inspírate</p>')+telefono('tel5','<div style="position:absolute;inset:0;background:#2b44ff"></div>'),6,1)
+sec('e5',88,101,'<div class="fondo suave"></div>'+mascota('m5',0)+zona('z5',za,ZONA_H,'<h2 class="gr" style="font-size:92px">'+x('<span class="ren">Inspírate</span><span class="ren azulT">con 8 ideas</span></h2><p class="sub2">En la web, sección Inspírate</p>','<span class="ren">Get inspired</span><span class="ren azulT">by 8 ideas</span></h2><p class="sub2">On the website, “Get inspired” section</p>')+'')+telefono('tel5','<div style="position:absolute;inset:0;background:#2b44ff"></div>'),6,1)
 
-CRED='Música: «Deliberate Thought», Kevin MacLeod (incompetech.com), CC BY 4.0'
-jsfin=f.cierre(100,CRED)
+CRED=credito(L,'Deliberate Thought')
+jsfin=f.cierre(100,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
 # sonido sutil: cambios de texto, cortes, burbujas
 son=[('cae','click-soft',1,.37,.25),('corte2','whoosh-short',8,.55,.25),('sube2','click-soft',9,.37,.22),('entra','whoosh',15.5,.55,.3)]
 son+=[(f'demo{j}','click-soft' if j%2 else 'whoosh-short',16+j*6,.37 if j%2 else .5,.2) for j in range(1,8)]
@@ -161,7 +182,7 @@ tl.fromTo('#z5 .ren',{{yPercent:60,opacity:0,filter:'blur(14px)'}},{{yPercent:0,
 '''
 # la música suena todo el video
 musica=f'<audio id="musica" class="clip" src="assets/bgm/deliberate-thought.mp3" data-start="0" data-duration="{f.dur}" data-track-index="8" data-volume="1" data-fade-out="1.4"></audio>\n'
-pagina=escribir(f,'Inspírate: webs que llaman la atención',css,js+jsfin,CRED,None,audio=musica)
+pagina=escribir(f,x('Inspírate: webs que llaman la atención','Get inspired: websites that stand out'),css,js+jsfin,CRED,None,audio=musica,llamada=x('Pide tu presupuesto',LLAMADA_EN),lang=L)
 pagina=pagina.replace('<script src="assets/gsap.min.js"></script>','<script src="assets/gsap.min.js"></script>')
 pagina=pagina.replace('<script>\nconst B=','<script src="assets/inspirate/demos.js"></script>\n<script>\nconst B=',1)
 open(D+'/index.html','w').write(pagina)

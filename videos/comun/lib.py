@@ -1,10 +1,23 @@
 # Piezas comunes de los tres reels. El cierre es idéntico en todos: solo cambia el crédito de la música.
-import os,shutil,json,re
+import os,sys,shutil,json,re
 FONDO=r'<div (?:id="[^"]*" )?class="fondo[^"]*"(?: style="[^"]*")?></div>'
 def centrar(html,dy):
     fondos=''.join(re.findall(FONDO,html)); resto=re.sub(FONDO,'',html)
     return f'{fondos}<div class="cont" style="top:{dy}px">{resto}</div>'
 COMUN=os.path.dirname(os.path.abspath(__file__))
+def idioma(archivo):
+    """python3 build.py [es|en] → idioma, carpeta de salida y x(es,en), que elige el texto.
+    El inglés se genera en la carpeta <proyecto>-en, con una copia de los recursos y de la configuración."""
+    L=sys.argv[1] if len(sys.argv)>1 else 'es'
+    aqui=os.path.dirname(os.path.abspath(archivo))
+    if L=='es': return L,aqui,lambda es,en:es
+    D=aqui+'-en';n=os.path.basename(aqui)
+    shutil.copytree(aqui+'/assets',D+'/assets',dirs_exist_ok=True)
+    for a in ['hf.sh','hyperframes.json']: shutil.copy(f'{aqui}/{a}',f'{D}/{a}')
+    for a in ['meta.json','package.json']: open(f'{D}/{a}','w').write(open(f'{aqui}/{a}').read().replace(f'"{n}"',f'"{n}-en"'))
+    return L,D,lambda es,en:en
+MARCA_EN=('Your website','at a student','price');LLAMADA_EN='Get your quote'
+def credito(L,pista): return f'Música: «{pista}», Kevin MacLeod (incompetech.com), CC BY 4.0' if L=='es' else f'Music: “{pista}”, Kevin MacLeod (incompetech.com), CC BY 4.0'
 P={'alegria':(972,1158,900),'atencion-cliente':(841,1239,820),'brazo-extendido':(607,1288,960),'confianza':(501,1384,1000),'movil':(759,1191,800),'pensando':(419,1199,900),'perfil':(523,1438,960),'pulgar-arriba':(486,1200,900),'regalo':(454,1224,920),'relajado':(944,1321,860),'saludo':(676,1192,700),'senalando-abajo':(530,1088,900),'senalando-arriba':(588,1245,820),'senalando-derecha':(715,1089,900),'sorprendido':(434,1196,900),'trabajando':(878,1193,760),'trato-cerrado':(637,1203,900)}
 def pose(i,n,cx,bottom,h=None,extra=''):
     w,hh,d=P[n]; h=h or d; ww=round(w*h/hh); return f'<img id="{i}" class="pose" src="assets/poses/{n}.svg" alt="" style="left:{round(cx-ww/2)}px;top:{bottom-h}px;width:{ww}px;height:{h}px{extra}">'
@@ -76,6 +89,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#2b44ff}
 .mini .c{display:flex;gap:4cqw;margin-top:4cqh;height:28cqh}.mini .c i{flex:1;border-radius:min(var(--r),4cqw);background:var(--c)}.mini .c i:nth-child(2){background:var(--b)}
 '''
 MINI='<div class="mini"><div class="n"><b>Tu negocio</b><i></i><i></i></div><div class="h"><b>Hola,<br>soy yo</b><span></span></div><div class="c"><i></i><i></i><i></i></div></div>'
+MINI_EN=MINI.replace('<b>Tu negocio','<b style="line-height:1.35">Your business').replace('Hola,<br>soy yo','Hi, it’s<br>me')
 HELP='''
 const B=BEAT,t=b=>b*B,tl=gsap.timeline({paused:true});
 const hop=(s,b,h=46)=>{tl.to(s,{scaleY:.9,scaleX:1.06,duration:.09,ease:'power2.out'},t(b)-.09).to(s,{y:-h,scaleY:1.05,scaleX:.97,duration:.15,ease:'power2.out'},t(b)).to(s,{y:0,scaleY:1,scaleX:1,duration:.17,ease:'power2.in'},t(b)+.15)};

@@ -1,5 +1,9 @@
 # Genera index.html: los tiempos se escriben en golpes de la música (115 por minuto)
-import re
+# Español: python3 build.py · Inglés: python3 build.py en (sale en ../1-tu-pagina-en)
+import re,sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','comun'))
+from lib import idioma,credito,MARCA_EN,LLAMADA_EN
+L,D,x=idioma(__file__)
+DOM=x('tunegocio.es','yourbusiness.com');MARCA=x(('Tu web','a precio de','estudiante'),MARCA_EN);LLAMADA=x('Pide tu presupuesto',LLAMADA_EN);CRED=credito(L,'Disco con Tutti')
 FONDO=r'<div (?:id="[^"]*" )?class="fondo[^"]*"(?: style="[^"]*")?></div>'
 def centrar(html,dy):
     fondos=''.join(re.findall(FONDO,html)); resto=re.sub(FONDO,'',html)
@@ -14,16 +18,16 @@ DY={'s1':-117,'s2':-60,'s3':-150,'s4':-130,'s5':-137,'s6':-130}
 def sec(i,a,b,html,z):
     html=centrar(html,DY[i]); return f'<section id="{i}" class="clip esc" data-start="{t(a)}" data-duration="{round((DUR if b==48 else t(b+1))-t(a),3)}" data-track-index="{1+z%2}" data-track-kind="graphics" data-beat style="z-index:{z}">{html}</section>\n'
 nav=lambda u:f'<div class="barra"><i></i><i></i><i></i><span>{u}</span></div>'
-proy=[('hojea','Hojea','hojea.lienzoweb',2),('torneo','Torneo Al-Ándalus','torneoescolar',2),('lab','Laboratorio virtual','laboratoriovirtual',2),('tierra','Historia de nuestro planeta','erasdelatierra',1)]
+proy=[(x('hojea-0 hojea-1','hojea-0-en hojea-1-en'),'Hojea','hojea.lienzoweb',2),(x('torneo-0 torneo-1','torneo-0-en torneo-1-en'),x('Torneo Al-Ándalus','Al-Ándalus Tournament'),'torneoescolar',2),('lab-0 lab-1',x('Laboratorio virtual','Virtual laboratory'),'laboratoriovirtual',2),('tierra-0',x('Historia de nuestro planeta','History of our planet'),'erasdelatierra',1)]
 body=''
-body+=sec('s1',0,8,'<div class="fondo azul"></div><h1 id="t1" class="tit blanco">¿Tu negocio<br>aún no<br>tiene web?</h1><div id="v1" class="ven" style="top:700px;height:660px">'+nav('tunegocio.es')+'<div class="vacia"><b>404</b><span>Aquí no hay nada</span></div></div><div id="q1" class="bloque coral">¿Muy cara?</div><div id="q2" class="bloque amarillo">¿Muy difícil?</div>'+pose('m1','sorprendido',700,1850)+pose('m2','pensando',700,1850),1)
-body+=sec('s2',8,12,'<div id="f2" class="fondo amarilloF"></div><h1 class="tit grande"><span id="t2a">Tu web</span><br><span id="t2b">a precio de</span><br><span id="t2c">estudiante</span></h1>'+pose('m3','alegria',540,1730,960),2)
-pv=''.join(f'<div id="p{k}" class="ven foto" style="top:470px;height:940px">{nav(n)}<div class="pag"><div id="pi{k}">'+''.join(f'<img src="assets/img/{f}-{j}.jpg" alt="">' for j in range(c))+f'</div></div></div>' for k,(f,n,u,c) in enumerate(proy))
-body+=sec('s3',12,28,''.join(f'<div id="g{k}" class="fondo" style="background:{c}"></div>' for k,c in enumerate(['#2b44ff','#ff5a4e','#eef0ff','#ffd23f']))+'<h2 id="t3" class="tit medio">Proyectos reales</h2>'+pv+pose('m4','movil',690,1890,560)+pose('m5','brazo-extendido',720,1895,640),3)
-body+=sec('s4',28,36,'<div class="fondo coralF"></div><div id="g4" class="fondo azul"></div><p id="t4a" class="tit blanco" style="top:300px;font-size:92px">Desde</p><p id="num" class="blanco"><span id="n">0</span> €</p><p id="t4c" class="sub blanco" style="top:800px">Web personal o CV</p>'+pose('m6','senalando-arriba',500,1880,900),4)
-body+=sec('s5',36,40,'<div class="fondo" style="background:#eef0ff"></div><h2 id="t5" class="tit" style="font-size:96px">Hecha a<br>tu medida</h2><div id="v5" class="ven" style="top:590px;height:800px">'+nav('tunegocio.es')+'<div id="web"><div class="w-n"><b>Tu negocio</b><i></i><i></i></div><div class="w-h"><b>Hola,<br>soy yo</b><span></span></div><div class="w-c"><i></i><i></i><i></i></div></div></div>'+pose('m7','pulgar-arriba',720,1890,620),5)
+body+=sec('s1',0,8,'<div class="fondo azul"></div><h1 id="t1" class="tit blanco">'+x('¿Tu negocio<br>aún no<br>tiene web?','No website<br>for your<br>business?')+'</h1><div id="v1" class="ven" style="top:700px;height:660px">'+nav(DOM)+'<div class="vacia"><b>404</b><span>'+x('Aquí no hay nada','Nothing here')+'</span></div></div><div id="q1" class="bloque coral">'+x('¿Muy cara?','Too pricey?')+'</div><div id="q2" class="bloque amarillo">'+x('¿Muy difícil?','Too hard?')+'</div>'+pose('m1','sorprendido',700,1850)+pose('m2','pensando',700,1850),1)
+body+=sec('s2',8,12,'<div id="f2" class="fondo amarilloF"></div><h1 class="tit grande"'+x('',' style="font-size:92px"')+f'><span id="t2a">{MARCA[0]}</span><br><span id="t2b">{MARCA[1]}</span><br><span id="t2c">{MARCA[2]}</span></h1>'+pose('m3','alegria',540,1730,960),2)
+pv=''.join(f'<div id="p{k}" class="ven foto" style="top:470px;height:940px">{nav(n)}<div class="pag"><div id="pi{k}">'+''.join(f'<img src="assets/img/{i}.jpg" alt="">' for i in f.split())+f'</div></div></div>' for k,(f,n,u,c) in enumerate(proy))
+body+=sec('s3',12,28,''.join(f'<div id="g{k}" class="fondo" style="background:{c}"></div>' for k,c in enumerate(['#2b44ff','#ff5a4e','#eef0ff','#ffd23f']))+'<h2 id="t3" class="tit medio">'+x('Proyectos reales','Real projects')+'</h2>'+pv+pose('m4','movil',690,1890,560)+pose('m5','brazo-extendido',720,1895,640),3)
+body+=sec('s4',28,36,'<div class="fondo coralF"></div><div id="g4" class="fondo azul"></div><p id="t4a" class="tit blanco" style="top:300px;font-size:92px">'+x('Desde','From')+'</p><p id="num" class="blanco">'+x('<span id="n">0</span> €','€<span id="n">0</span>')+'</p><p id="t4c" class="sub blanco" style="top:800px">'+x('Web personal o CV','Personal site or CV')+'</p>'+pose('m6','senalando-arriba',500,1880,900),4)
+body+=sec('s5',36,40,'<div class="fondo" style="background:#eef0ff"></div><h2 id="t5" class="tit" style="font-size:96px">'+x('Hecha a<br>tu medida','Tailored<br>to you')+'</h2><div id="v5" class="ven" style="top:590px;height:800px">'+nav(DOM)+'<div id="web"><div class="w-n"><b>'+x('Tu negocio','Your business')+'</b><i></i><i></i></div><div class="w-h"><b>'+x('Hola,<br>soy yo','Hi, it’s<br>me')+'</b><span></span></div><div class="w-c"><i></i><i></i><i></i></div></div></div>'+pose('m7','pulgar-arriba',720,1890,620),5)
 W='<svg id="logo" viewBox="4 1.5 27 27" aria-hidden="true"><path id="w" d="M6 12 10.4 25 15 16 19.6 25 24 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path id="r1" d="M21.5 8 23.5 3.5" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/><path id="r2" d="M26.4 9.6 29.5 7.8" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/></svg>'
-body+=sec('s6',40,48,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+'<p id="t6" class="blanco marca"><span>Tu web</span><br><span>a precio de</span><br><span>estudiante</span></p><p id="cta" data-var-text="llamada">Pide tu presupuesto</p><p id="cred" data-var-text="credito">Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0</p>'+pose('m8','saludo',540,1890,590),6)
+body+=sec('s6',40,48,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+'<p id="t6" class="blanco marca">'+'<br>'.join(f'<span>{m}</span>' for m in MARCA)+'</p><p id="cta" data-var-text="llamada">'+LLAMADA+'</p><p id="cred" data-var-text="credito">'+CRED+'</p>'+pose('m8','saludo',540,1890,590),6)
 au=f'<audio id="musica" class="clip" src="assets/bgm/disco-con-tutti.mp3" data-start="0" data-duration="{DUR}" data-track-index="8" data-volume="1" data-fade-out="1.4"></audio>\n'
 def sfx(i,f,b,lead,dur,vol,ms=0): return f'<audio id="{i}" class="clip" src="assets/sfx/{f}.mp3" data-start="{max(0,round(t(b)+.033-lead,3))}" data-duration="{dur}" data-media-start="{ms}" data-track-index="{9 if len(sfxs)%2==0 else 10}" data-volume="{vol}"></audio>\n'
 sfxs=[]
@@ -115,12 +119,12 @@ tl.fromTo('#t6 span',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)
 hop('#m8',44,30);hop('#m8',46,30);
 window.__timelines=window.__timelines||{};window.__timelines.main=tl;
 '''
-open('index.html','w').write(f'''<!doctype html>
-<html lang="es" data-composition-variables='[{{"id":"llamada","type":"string","label":"Llamada final","default":"Pide tu presupuesto"}},{{"id":"credito","type":"string","label":"Crédito de la música","default":"Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"}}]'>
+open(D+'/index.html','w').write(f'''<!doctype html>
+<html lang="{L}" data-composition-variables='[{{"id":"llamada","type":"string","label":"Llamada final","default":"{LLAMADA}"}},{{"id":"credito","type":"string","label":"Crédito de la música","default":"{CRED}"}}]'>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1080, height=1920">
-<title>Tu página a precio de estudiante</title>
+<title>{x('Tu página a precio de estudiante','Your website at a student price')}</title>
 <script src="assets/gsap.min.js"></script>
 <style>{css}</style>
 </head>
