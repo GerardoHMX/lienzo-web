@@ -30,9 +30,9 @@ class Film:
         s.secs+=f'<section id="{i}" class="clip esc" data-start="{s.t(a)}" data-duration="{round((s.dur if b>=s.beats else s.t(b+1))-s.t(a),3)}" data-track-index="{1+z%2}" data-track-kind="graphics" data-beat style="z-index:{z}">{html}</section>\n'
     def son(s,i,f,b,dur,vol,ms=0):
         s.sfx.append(f'<audio id="{i}" class="clip" src="assets/sfx/{f}.mp3" data-start="{max(0,round(s.t(b)+.033-LEAD[f],3))}" data-duration="{dur}" data-media-start="{ms}" data-track-index="{9+len(s.sfx)%2}" data-volume="{vol}"></audio>\n')
-    def cierre(s,S,credito):
+    def cierre(s,S,credito,marca=('Tu web','a precio de','estudiante'),llamada='Pide tu presupuesto'):
         W='<svg id="logo" viewBox="4 1.5 27 27" aria-hidden="true"><path id="w" d="M6 12 10.4 25 15 16 19.6 25 24 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path id="r1" d="M21.5 8 23.5 3.5" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/><path id="r2" d="M26.4 9.6 29.5 7.8" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/></svg>'
-        s.sec('fin',S,S+8,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+f'<p id="t6" class="blanco marca"><span>Tu web</span><br><span>a precio de</span><br><span>estudiante</span></p><p id="cta" data-var-text="llamada">Pide tu presupuesto</p><p id="cred" data-var-text="credito">{credito}</p>'+pose('m8','saludo',540,1890,590),20)
+        s.sec('fin',S,S+8,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+f'<p id="t6" class="blanco marca">'+'<br>'.join(f'<span>{m}</span>' for m in marca)+f'</p><p id="cta" data-var-text="llamada">{llamada}</p><p id="cred" data-var-text="credito">{credito}</p>'+pose('m8','saludo',540,1890,590),20)
         for a in [('logo-cae','impact-bass-2',S+1,.8,.18),('destello1','pop',S+1.5,.6,.6),('destello2','pop',S+2,.6,.55),('brillo','sparkle',S+4,1.6,.55)]: s.son(*a)
         return f'''
 // cierre común (idéntico en los tres videos)
@@ -83,11 +83,11 @@ const pulso=(s,a,z)=>{for(let b=a;b<z;b++)tl.to(s,{scaleY:.965,scaleX:1.018,dura
 const golpe=(s,b,d=16)=>tl.to(s,{y:d,duration:.05,ease:'none'},t(b)).to(s,{y:0,duration:.45,ease:'elastic.out(1,.4)'},t(b)+.05);
 const cambia=(a,b,beat)=>tl.set(a,{opacity:0},t(beat)).set(b,{opacity:1},t(beat)).fromTo(b,{scaleY:.8,scaleX:1.1},{scaleY:1,scaleX:1,duration:.45,ease:'elastic.out(1,.45)',immediateRender:false},t(beat));
 '''
-def escribir(f,titulo,css,js,vars_credito,musica):
-    au=f'<audio id="musica" class="clip" src="assets/bgm/{musica}" data-start="0" data-duration="{f.dur}" data-track-index="8" data-volume="1" data-fade-out="1.4"></audio>\n'
-    v=json.dumps([{"id":"llamada","type":"string","label":"Llamada final","default":"Pide tu presupuesto"},{"id":"credito","type":"string","label":"Crédito de la música","default":vars_credito}],ensure_ascii=False)
+def escribir(f,titulo,css,js,vars_credito,musica,audio=None,llamada='Pide tu presupuesto',lang='es'):
+    au=audio or f'<audio id="musica" class="clip" src="assets/bgm/{musica}" data-start="0" data-duration="{f.dur}" data-track-index="8" data-volume="1" data-fade-out="1.4"></audio>\n'
+    v=json.dumps([{"id":"llamada","type":"string","label":"Llamada final","default":llamada},{"id":"credito","type":"string","label":"Crédito de la música","default":vars_credito}],ensure_ascii=False)
     return f'''<!doctype html>
-<html lang="es" data-composition-variables='{v}'>
+<html lang="{lang}" data-composition-variables='{v}'>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1080, height=1920">

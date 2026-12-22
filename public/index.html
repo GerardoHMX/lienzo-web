@@ -151,15 +151,14 @@
 @media(max-width:900px){.limites{grid-template-columns:minmax(0,1fr);margin-top:28px}}
 @media(max-width:700px){.elige{grid-template-columns:minmax(0,1fr)}}
 /* videos para compartir */
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,280px));justify-content:center;gap:28px;margin-top:40px}
-@media(max-width:1180px){.vids{grid-template-columns:repeat(2,minmax(0,310px));gap:40px}}
+.vids{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin-top:40px}.vids .vid{flex:0 0 300px}
 .vid{margin:0;display:flex;flex-direction:column;gap:12px}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;background:#015273;box-shadow:0 0 0 1px var(--line),0 24px 40px -24px rgba(10,14,60,.45)}
 .vid figcaption{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:calc(2 * 1.2em);font-size:19px}.vid figcaption b{flex:1;font-size:inherit}.vid figcaption span{flex:none}.vid figcaption b{font:800 19px/1.2 Unbounded,sans-serif}.vid figcaption span{color:var(--mute);font-size:15px}
 .vid .acc{display:flex;gap:10px;flex-wrap:wrap}.vid .acc .btn{flex:1 1 140px;min-width:0;padding:0 14px}
 .credito{font-size:14px;color:var(--mute)}
 #vidOk{margin-top:16px;font-weight:600;color:var(--mute);min-height:1.5em}
-@media(max-width:800px){.vids{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.vid{flex:0 0 min(78vw,340px);scroll-snap-align:start}}
+@media(max-width:800px){.vids{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.vid{flex:0 0 min(78vw,340px);scroll-snap-align:start}}
 .voz{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
 .voz img{display:block;width:120px;height:243px}
 @media(max-width:640px){.voz{grid-template-columns:minmax(0,1fr);gap:16px}.voz img{width:84px;height:170px;justify-self:center}}
@@ -536,7 +535,7 @@ form{position:relative}
   <div class="wrap">
     <div class="intro rv">
       <h2>Videos para compartir</h2>
-      <p>Cuatro videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.</p>
+      <p>Cinco videos cortos para redes. Descárgalos o compártelos directamente desde el teléfono. Si los publicas, copia el crédito de la música en la descripción.</p>
     </div>
     <div class="vids rv">
       <figure class="vid">
@@ -561,6 +560,12 @@ form{position:relative}
         <video src="videos/4-shuffle.mp4" poster="videos/4-shuffle.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="A ritmo de shuffle"></video>
         <figcaption><b>A ritmo de shuffle</b><span>30 s</span></figcaption>
         <div class="acc"><a class="btn" href="videos/4-shuffle.mp4" download="4-shuffle.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</a><button class="btn alt" type="button" data-video="videos/4-shuffle.mp4" data-titulo="A ritmo de shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
+        <p class="credito">Música: «Electrodoodle», Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+      </figure>
+      <figure class="vid" data-idioma>
+        <video src="videos/5-tipos-de-web-es.mp4" poster="videos/5-tipos-de-web-es.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Hago webs de todo tipo"></video>
+        <figcaption><b>Hago webs de todo tipo</b><span data-dur-es="49 s" data-dur-en="47 s">49 s</span></figcaption>
+        <div class="acc"><a class="btn" href="videos/5-tipos-de-web-es.mp4" download="5-tipos-de-web-es.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</a><button class="btn alt" type="button" data-video="videos/5-tipos-de-web-es.mp4" data-titulo="Hago webs de todo tipo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
         <p class="credito">Música: «Electrodoodle», Kevin MacLeod (incompetech.com), CC BY 4.0</p>
       </figure>
     </div>
@@ -674,8 +679,13 @@ fq.addEventListener('input',filtrar);
 fq.addEventListener('keydown',e=>{if(e.key==='Escape'){fq.value='';filtrar()}});
 /* videos: compartir el archivo desde el teléfono o, si no se puede, el enlace */
 const vidOk=document.getElementById('vidOk');
+/* videos con versión en cada idioma: el archivo cambia con el idioma de la página */
+const vidIdioma=()=>document.querySelectorAll('[data-idioma]').forEach(f=>{const l=LW.lang(),cambia=v=>v.replace(/-(es|en)\.(mp4|jpg)$/,'-'+l+'.$2'),vd=f.querySelector('video'),a=f.querySelector('a[download]'),b=f.querySelector('[data-video]'),d=f.querySelector('[data-dur-es]');
+  if(!vd.getAttribute('src').endsWith('-'+l+'.mp4')){vd.pause();vd.src=cambia(vd.getAttribute('src'));vd.poster=cambia(vd.getAttribute('poster'))}
+  a.href=cambia(a.getAttribute('href'));a.download=a.getAttribute('href').split('/').pop();b.dataset.video=a.getAttribute('href');d.textContent=d.dataset['dur'+(l==='en'?'En':'Es')]});
+vidIdioma();LW.onLang(vidIdioma);
 document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',async()=>{
-  const url=new URL(b.dataset.video,location.href).href,titulo=b.dataset.titulo;vidOk.textContent='';
+  const url=new URL(b.dataset.video,location.href).href,titulo=LW.t(b.dataset.titulo);vidOk.textContent='';
   try{
     if(navigator.canShare){const r=await fetch(url),file=new File([await r.blob()],url.split('/').pop(),{type:'video/mp4'});
       if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:titulo});return}}

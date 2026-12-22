@@ -1,0 +1,110 @@
+{
+ "es": {
+  "voz": "em_alex",
+  "idioma": "es",
+  "lineas": [
+   "¡Hola, mucho gusto en conocerte!",
+   "¿Qué tipo de web necesitas? Para ayudarte, puedo ofrecerte:",
+   "Una página de presentación, para lanzar tu idea.",
+   "Una web de empresa, con todo lo que tu cliente busca.",
+   "Una tienda onlain, para vender y cobrar.",
+   "Reservas y citas, sin llamadas para cuadrar horarios.",
+   "Un catálogo o menú digital, con su código cu erre.",
+   "Un portafolio para lucir tus trabajos, o tu web personal para buscar empleo.",
+   "Eventos con inscripciones, y hasta sistemas a medida para tu negocio.",
+   "Tú me cuentas tu idea, y yo te ayudo a elegir lo que de verdad necesitas.",
+   "Con la información que me des, te preparo un presupuesto."
+  ],
+  "cortes": {
+   "7": "o tu web personal",
+   "8": "y hasta sistemas"
+  },
+  "titulo": "Hago webs de todo tipo",
+  "hola": "¡Mucho gusto!",
+  "pregunta": [
+   "¿Qué web",
+   "necesitas?"
+  ],
+  "tipos": [
+   "Página de presentación",
+   "Web de empresa",
+   "Tienda online",
+   "Reservas y citas",
+   "Catálogo o menú digital",
+   "Portfolio",
+   "Web personal o CV",
+   "Eventos e inscripciones",
+   "Sistemas a medida"
+  ],
+  "elegir": [
+   "Te ayudo",
+   "a elegir"
+  ],
+  "presupuesto": [
+   "Te preparo",
+   "tu presupuesto"
+  ],
+  "marca": [
+   "Tu web",
+   "a precio de",
+   "estudiante"
+  ],
+  "llamada": "Pide tu presupuesto",
+  "credito": "Música: «Electrodoodle», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "titulo_doc": "Hago webs de todo tipo"
+ },
+ "en": {
+  "voz": "am_puck",
+  "idioma": "en-us",
+  "lineas": [
+   "Hi, it's great to meet you!",
+   "What kind of website do you need? To help you out, I can offer you:",
+   "A landing page, to launch your idea.",
+   "A business website, with everything your customers look for.",
+   "An online shop, to sell and get paid.",
+   "Bookings and appointments, with no phone calls to arrange times.",
+   "A digital catalogue or menu, with its own QR code.",
+   "A portfolio to show off your work, or a personal site to find a job.",
+   "Events with registrations, and even custom systems for your business.",
+   "You tell me your idea, and I'll help you choose what you really need.",
+   "With the information you give me, I'll prepare a quote for you."
+  ],
+  "cortes": {
+   "7": "or a personal site",
+   "8": "and even custom"
+  },
+  "titulo": "I build all kinds of websites",
+  "hola": "Nice to meet you!",
+  "pregunta": [
+   "What website",
+   "do you need?"
+  ],
+  "tipos": [
+   "Landing page",
+   "Business website",
+   "Online shop",
+   "Bookings and appointments",
+   "Digital catalogue or menu",
+   "Portfolio",
+   "Personal site or CV",
+   "Events and registrations",
+   "Custom systems"
+  ],
+  "elegir": [
+   "I'll help you",
+   "choose"
+  ],
+  "presupuesto": [
+   "I'll prepare",
+   "your quote"
+  ],
+  "marca": [
+   "Your website",
+   "at a student",
+   "price"
+  ],
+  "llamada": "Get your quote",
+  "credito": "Music: “Electrodoodle”, Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "titulo_doc": "I build all kinds of websites"
+ }
+}
