@@ -65,7 +65,29 @@ Con `data-feedback="on"` aparece también el botón «Opinar», en la esquina co
 
 Con `data-feedback="auto"` además se abre solo, 20 segundos después de la promoción. Para no repetirse guarda una fecha en `localStorage` (7 días si se cierra, 30 si se responde): **antes de usarlo hay que confirmar si necesita consentimiento**. Con `on` no se guarda nada en el navegador.
 
-En MedTime y Torneo Escolar solo se pide la nota (`RATING_ONLY` en `v1.js` y `SOLO_NOTA` en `feedback-hub`).
+Con `data-feedback="manual"` no hay botón flotante: el sitio pone el suyo y abre el formulario con `document.dispatchEvent(new Event('lienzo-opinar'))`. Conviene mostrarlo solo cuando `<html>` tenga el atributo `data-lienzo-opinar`, que indica que el widget cargó.
+
+### Apps y barras fijas
+
+- `data-when="selector"`: solo se muestra mientras algo de la página cumpla ese selector. Al cambiar de pantalla se oculta y el tiempo se pausa.
+- `data-position="top-right"` o `top-left`: la promoción sale arriba.
+- `--lienzo-arriba` y `--lienzo-abajo`: variables CSS del sitio, en px, para separarlo de cabeceras o barras.
+
+En `gerardohmx.github.io` todos los sitios comparten dominio: sus service workers deben dejar fuera `/lienzo-web/` para no guardar una versión vieja del widget.
+
+En MedTime, Torneo Escolar y Cepillado solo se pide la nota (`RATING_ONLY` en `v1.js` y `SOLO_NOTA` en `feedback-hub`).
+
+### Cómo se ve en los sitios
+
+De izquierda a derecha y de arriba abajo: Tabla Periódica, Eras de la Tierra, Ecualizador, Calculadora, Laboratorio de materiales, Hojea, Búho Focus, Hora de cepillarse, MedTime y Torneo Escolar.
+
+**En computadora**
+
+![El widget en los diez sitios, vistos en computadora](docs/widget/computadora.jpg)
+
+**En el móvil**
+
+![El widget en los diez sitios, vistos en el móvil](docs/widget/movil.jpg)
 
 ## Buscador de preguntas
 

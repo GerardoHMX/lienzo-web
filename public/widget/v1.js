@@ -4,14 +4,20 @@
      data-theme     white | black | glass          (glass)
      data-tone      auto | light | dark            (auto; solo afecta a glass)
      data-lang      auto | es | en                 (auto: idioma de la página)
-     data-position  bottom-right | bottom-left     (bottom-right)
+     data-position  bottom-right | bottom-left | top-right | top-left   (bottom-right)
+     data-when      selector CSS: solo se muestra mientras algo de la página lo cumpla
      data-delay     ms antes de aparecer           (5000)
      data-duration  ms visible                     (15000)
      data-site      nombre del sitio               (se deduce de la URL)
-     data-feedback  off | on | auto                (off)
+     data-feedback  off | on | auto | manual       (off)
                     on: botón «Opinar». auto: además se abre solo tras la promoción.
                     auto recuerda en localStorage hasta cuándo no volver a abrirse;
                     on no guarda nada en el navegador.
+                    manual: sin botón flotante; el sitio pone el suyo y abre el formulario con
+                    document.dispatchEvent(new Event('lienzo-opinar')). Cuando está listo,
+                    <html> tiene el atributo data-lienzo-opinar.
+   Para no tapar barras fijas, el sitio puede dar en su CSS --lienzo-abajo y --lienzo-arriba
+   (px que se suman al margen).
    Emite en document el evento «lienzo-widget» con detail {type, site, theme, lang};
    type: shown | click | close | timeout. También lo envía a la API de estadísticas,
    que solo guarda totales diarios. */
@@ -36,15 +42,16 @@
     theme: oneOf(data.theme, ['glass', 'white', 'black']),
     tone: oneOf(data.tone, ['auto', 'light', 'dark']),
     lang: oneOf(data.lang, ['auto', 'es', 'en']),
-    position: oneOf(data.position, ['bottom-right', 'bottom-left']),
+    position: oneOf(data.position, ['bottom-right', 'bottom-left', 'top-right', 'top-left']),
     delay: ms(data.delay, 5000),
     duration: ms(data.duration, 15000),
     site: data.site || defaultSite(),
-    feedback: oneOf(data.feedback, ['off', 'on', 'auto']),
+    feedback: oneOf(data.feedback, ['off', 'on', 'auto', 'manual']),
+    when: data.when || '',
   };
 
   // Posibles datos de salud o de menores: solo nota, sin comentario. La API también lo exige.
-  const RATING_ONLY = ['MedTime', 'TorneoEscolar'].includes(config.site);
+  const RATING_ONLY = ['MedTime', 'TorneoEscolar', 'cepillado-familia.web.app'].includes(config.site);
   const AUTO_DELAY = 20000;
   const DAY = 86400000;
 
@@ -107,9 +114,12 @@
   };
 
   const CSS = `
-:host{all:initial!important;position:fixed!important;z-index:2147483000!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;width:min(350px,calc(100vw - 32px))!important}
-:host([data-position=bottom-right]){right:calc(16px + env(safe-area-inset-right,0px))!important}
-:host([data-position=bottom-left]){left:calc(16px + env(safe-area-inset-left,0px))!important}
+:host{all:initial!important;position:fixed!important;z-index:2147483000!important;width:min(350px,calc(100vw - 32px))!important}
+:host([data-position^=bottom]){bottom:calc(16px + var(--lienzo-abajo,0px) + env(safe-area-inset-bottom,0px))!important}
+:host([data-position^=top]){top:calc(16px + var(--lienzo-arriba,0px) + env(safe-area-inset-top,0px))!important}
+:host([data-away]){visibility:hidden!important}
+:host([data-position$=right]){right:calc(16px + env(safe-area-inset-right,0px))!important}
+:host([data-position$=left]){left:calc(16px + env(safe-area-inset-left,0px))!important}
 *{box-sizing:border-box}
 .card{position:relative;padding:18px;border-radius:20px;border:1px solid var(--edge);overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:0 18px 44px -12px rgba(10,14,60,.5);font:400 15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;animation:in .45s cubic-bezier(.2,.8,.2,1)}
 .card.out{opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
@@ -144,12 +154,12 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 :host([data-hidden]){display:none!important}
 .open,.card{pointer-events:auto}
 [hidden]{display:none!important}
-:host([data-position=bottom-right]) .open{margin-left:auto}
+:host([data-position$=right]) .open{margin-left:auto}
 .open{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:99px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);box-shadow:0 10px 28px -10px rgba(10,14,60,.55);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
 .form,.more{display:grid;gap:14px}
 .card.glass{--bg:rgba(255,255,255,.66)}
 .card.glass.dark{--bg:rgba(22,25,48,.78)}
-.card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+.card{max-height:calc(100vh - 32px - var(--lienzo-abajo,0px));max-height:calc(100dvh - 32px - var(--lienzo-abajo,0px));overflow:auto}
 .title{padding-right:36px}
 .faces{display:flex;gap:6px}
 .faces button{flex:1;display:grid;place-items:center;height:52px;padding:0;border-radius:14px}
@@ -194,6 +204,22 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
     return scheme.includes('dark') &&
       (!scheme.includes('light') || matchMedia('(prefers-color-scheme: dark)').matches);
   }
+
+  // Avisa cuando cambia si se puede mostrar: pestaña visible y, con data-when, la pantalla indicada.
+  const inPlace = () => {
+    if (!config.when) return true;
+    try { return Boolean(document.querySelector(config.when)); } catch { return false; }
+  };
+  const watchers = new Set();
+  let place = inPlace();
+  document.addEventListener('visibilitychange', () => watchers.forEach(run => run()));
+  if (config.when) {
+    new MutationObserver(() => {
+      if (place === (place = inPlace())) return;
+      watchers.forEach(run => run());
+    }).observe(document.documentElement, { attributes: true, childList: true, subtree: true });
+  }
+  const canShow = () => place && !document.hidden;
 
   // Temporizador que conserva el tiempo restante al pausarse.
   function createTimer(duration, done) {
@@ -326,7 +352,8 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
 
     function update() {
       if (finished) return;
-      const paused = hover || focus || document.hidden;
+      const paused = hover || focus || !canShow();
+      host.toggleAttribute('data-away', !place);
       card.classList.toggle('paused', paused);
       paused ? timer.pause() : timer.run();
     }
@@ -335,8 +362,8 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
       if (finished) return;
       finished = true;
       timer.pause();
-      document.removeEventListener('visibilitychange', update);
-      emit(type);
+      watchers.delete(update);
+      if (type) emit(type);
       if (type === 'close' && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
       card.classList.add('out');
       setTimeout(() => host.remove(), 320);
@@ -348,13 +375,14 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
     card.addEventListener('pointerleave', () => { hover = false; update(); });
     host.addEventListener('focusin', e => { previousFocus = e.relatedTarget || previousFocus; focus = true; update(); });
     host.addEventListener('focusout', () => { focus = false; update(); });
-    document.addEventListener('visibilitychange', update);
+    watchers.add(update);
     close.addEventListener('click', () => finish('close'));
     cta.addEventListener('click', () => finish('click'));
 
     document.body.append(host);
     emit('shown');
     update();
+    return () => finish();
   }
 
   const FACES = [
@@ -389,16 +417,17 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
     const lang = pickLang();
     const text = TEXT[lang].feedback;
     const host = el('lienzo-opinar');
-    host.dataset.position = config.position === 'bottom-right' ? 'bottom-left' : 'bottom-right';
+    host.dataset.position = config.position.endsWith('right') ? 'bottom-left' : 'bottom-right';
+    const manual = config.feedback === 'manual';
     const root = host.attachShadow({ mode: 'open' });
     addStyles(root, CSS + FEEDBACK_CSS);
 
     const open = button(`open ${themeClass()}`, '');
     open.lang = lang;
     open.append(icon('M4 5h16v11H9l-5 4z'), text.open);
-    root.append(open);
+    if (!manual) root.append(open);
 
-    let card = null, thanksTimer = 0;
+    let card = null, thanksTimer = 0, opener = null;
 
     function hide() {
       if (!card) return;
@@ -406,7 +435,7 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
       const hadFocus = root.activeElement;
       card.hidden = true;
       open.hidden = false;
-      if (hadFocus) open.focus({ preventScroll: true });
+      if (hadFocus) (manual ? opener : open)?.focus({ preventScroll: true });
     }
 
     function build() {
@@ -546,6 +575,7 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
       card.hidden = false;
       open.hidden = true;
       if (byHand) {
+        opener = document.activeElement;
         onOpen();
         card.querySelector('.faces button').focus({ preventScroll: true });
       }
@@ -559,19 +589,26 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
         if (type === 'keydown' && e.key === 'Escape') card?.querySelector('.close').click();
       });
     }
+    const update = () => host.toggleAttribute('data-away', !place);
+    watchers.add(update);
+    update();
     document.body.append(host);
-    return { show, isOpen: () => Boolean(card && !card.hidden), hideButton: value => host.toggleAttribute('data-hidden', value) };
+    if (manual) {
+      document.addEventListener('lienzo-opinar', () => show(true));
+      document.documentElement.setAttribute('data-lienzo-opinar', '');
+    }
+    return { show, hideButton: value => { if (!manual) host.toggleAttribute('data-hidden', value); } };
   }
 
-  // Espera un tiempo con la pestaña visible.
+  // Espera un tiempo mientras se pueda mostrar.
   function visibleDelay(duration, done) {
     const timer = createTimer(duration, () => { stop(); done(); });
-    const update = () => (document.hidden ? timer.pause() : timer.run());
+    const update = () => (canShow() ? timer.run() : timer.pause());
     function stop() {
       timer.pause();
-      document.removeEventListener('visibilitychange', update);
+      watchers.delete(update);
     }
-    document.addEventListener('visibilitychange', update);
+    watchers.add(update);
     update();
     return stop;
   }
@@ -595,10 +632,12 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
     cancelPromo = visibleDelay(config.delay, () => {
       // En pantallas estrechas la tarjeta taparía el botón «Opinar».
       feedback?.hideButton(innerWidth < 760);
-      showPromo(type => {
+      const remove = showPromo(type => {
         feedback?.hideButton(false);
-        if (type !== 'click') autoOpen();
+        if (type && type !== 'click') autoOpen();
       });
+      // Con el botón propio del sitio se puede opinar con la promoción a la vista: se retira.
+      if (config.feedback === 'manual') cancelPromo = remove;
     });
   }
 
