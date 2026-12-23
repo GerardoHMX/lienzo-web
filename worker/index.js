@@ -7,6 +7,7 @@
 ========================================================= */
 
 import { handleContact } from './contacto/handler.js';
+import { handleQuote } from './presupuesto/handler.js';
 
 export default {
     async fetch(request, env) {
@@ -14,6 +15,10 @@ export default {
 
         if (pathname === '/api/contacto') {
             return handleContact(request, env);
+        }
+
+        if (pathname === '/api/presupuesto') {
+            return handleQuote(request, env);
         }
 
         return env.ASSETS.fetch(request);

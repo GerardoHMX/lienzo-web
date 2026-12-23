@@ -29,7 +29,3 @@ Hacer un video con HyperFrames.
 - [ ] Añadir el cierre «Pide tu presupuesto. Enlace en la bio» cuando haya dominio. Los publican compañeros de clase.
 - [ ] Pueden salir los proyectos propios, el torneo y la rifa.
 - [ ] Separar brazos, piernas y ojos si la mascota va a caminar, parpadear o moverse por partes.
-
-## Envío directo del asistente de presupuesto
-
-Al pasar a Cloudflare, enviar el resumen por el worker en vez de abrir el correo del visitante.

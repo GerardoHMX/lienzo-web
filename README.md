@@ -2,7 +2,7 @@
 
 **Visita la web: https://gerardohmx.github.io/lienzo-web/**
 
-Landing promocional: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y lo envía por correo.
+Landing promocional: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y el asistente de presupuesto (`POST /api/presupuesto`) y los envía por correo.
 
 ## Estructura
 
@@ -25,7 +25,9 @@ worker/index.js              Solo atiende /api/*; el resto lo sirve Cloudflare d
 worker/contacto/handler.js   Recibe, valida y envía (Resend o Cloudflare Email)
 worker/contacto/validate.js  Validación y opciones permitidas (deben coincidir con el formulario)
 worker/contacto/email.js     Asunto, texto y HTML del correo
-test/contacto.test.js        Pruebas (npm test)
+worker/presupuesto/          Lo mismo para el asistente: opciones, validación y los dos correos
+worker/comun/enviar.js       Envío con Resend o Cloudflare Email
+test/                        Pruebas (npm test)
 wrangler.jsonc               Configuración de Cloudflare
 ```
 
@@ -134,7 +136,9 @@ Requiere un dominio en Cloudflare con Email Routing y los destinos verificados. 
 
 ## Asistente de presupuesto
 
-`public/presupuesto.html` tiene tres caminos («Tengo una idea», «Sé lo que necesito» y «Sorpréndeme»). Las preguntas y opciones, en español e inglés, están al principio de `public/presupuesto.js`. Al terminar abre el correo del visitante con el resumen escrito; no usa el worker. Los botones de precios lo abren con `?pago=unico|plazos|urgente|gratis` o `?extra=mantenimiento`.
+`public/presupuesto.html` tiene tres caminos («Tengo una idea», «Sé lo que necesito» y «Sorpréndeme»). Las preguntas y opciones, en español e inglés, están al principio de `public/presupuesto.js`. Al terminar envía la solicitud al worker, que te la manda a ti y, si `RESEND_FROM` está configurado (dominio verificado), envía una copia al cliente en su idioma. La copia solo lleva su nombre y las opciones marcadas, no los textos que escribió. En GitHub Pages, o si el envío falla, abre el correo del visitante con el resumen escrito.
+
+Las opciones se repiten en `worker/presupuesto/opciones.js`; `npm test` comprueba que coinciden. Los botones de precios lo abren con `?pago=unico|plazos|urgente|gratis` o `?extra=mantenimiento`.
 
 ## Cambiar las opciones del formulario
 

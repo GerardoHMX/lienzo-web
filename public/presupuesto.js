@@ -4,6 +4,7 @@
 {
   const MAIL = 'familiahuizarcastro@gmail.com';
   const KEY = 'lw-presupuesto';
+  const API = !location.hostname.endsWith('github.io'); // GitHub Pages no ejecuta el worker
   const app = document.getElementById('app'), win = document.getElementById('win'), side = document.getElementById('side');
   const L = p => LW.lang() === 'en' ? p[1] : p[0];
 
@@ -89,7 +90,7 @@
   };
 
   /* ---------- estado ---------- */
-  let st = { path: null, i: 0, a: {} }, consent = false;
+  let st = { path: null, i: 0, a: {} }, consent = false, sent = null; // sent: último envío, para la pantalla de gracias
   // Al entrar desde un botón o un enlace se empieza de cero; solo se recupera al recargar o al volver atrás.
   const nav0 = performance.getEntriesByType('navigation')[0];
   if (!nav0 || !['reload', 'back_forward'].includes(nav0.type)) try { sessionStorage.removeItem(KEY) } catch (e) {}
@@ -109,9 +110,9 @@
   if (st.path) st.i = Math.min(Math.max(0, st.i | 0), steps().length - 1); // el resumen se vuelve a pedir: faltan nombre y correo
   const shown = id => !Q[id].when || Q[id].when(st.a);
   const fields = () => steps().flatMap(s => s.f).filter(shown);
-  const go = (path, i) => { st.path = path; st.i = i; save(); history.pushState({ path, i }, ''); render(true) };
+  const go = (path, i) => { sent = null; st.path = path; st.i = i; save(); history.pushState({ path, i }, ''); render(true) };
   history.replaceState({ path: st.path, i: st.i }, '');
-  addEventListener('popstate', e => { if (!e.state || !('path' in e.state)) return; st.path = e.state.path; st.i = e.state.i; save(); render(true) });
+  addEventListener('popstate', e => { if (!e.state || !('path' in e.state)) return; sent = null; st.path = e.state.path; st.i = e.state.i; save(); render(true) });
 
   /* ---------- utilidades ---------- */
   const el = (tag, props = {}, ...kids) => {
@@ -205,6 +206,16 @@
     let ok = false; try { ok = document.execCommand('copy') } catch (e) {} t.remove(); return ok;
   };
 
+  const send = async () => {
+    const respuestas = Object.fromEntries(fields().map(id => [id, st.a[id]]));
+    if ((st.a.tipo || []).includes('Otro')) respuestas.tipo_otro = st.a.tipo_otro;
+    try {
+      const r = await fetch('/api/presupuesto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ camino: st.path, idioma: LW.lang(), ms: Math.round(performance.now()), consentimiento: consent, respuestas }) });
+      return await r.json();
+    } catch (e) { return { ok: false } }
+  };
+
   /* ---------- pantallas ---------- */
   const nav = (...c) => el('div', { class: 'nav' }, ...c);
   const back = () => el('button', { type: 'button', class: 'btn alt', onclick: () => st.i ? go(st.path, st.i - 1) : go(null, 0) }, LW.T('Atrás', 'Back'));
@@ -226,7 +237,12 @@
   const render = focus => {
     const S = steps(), n = S.length, step = S[st.i];
     side.dataset.start = String(!st.path);
-    if (!st.path) {
+    if (sent) {
+      app.replaceChildren(h1(LW.T('Solicitud enviada', 'Request sent')),
+        el('p', { class: 'lead' }, LW.T('Gracias por contármelo. Te contesto con un presupuesto cerrado y sin compromiso a ', "Thanks for telling me about it. I'll reply with a fixed quote, no strings attached, to "), el('strong', {}, sent.correo), '.'),
+        ...(sent.copia ? [el('p', { class: 'alcance' }, LW.T('Te he enviado una copia. Si no la ves en unos minutos, mira en la carpeta de correo no deseado.', "I've sent you a copy. If you don't see it in a few minutes, check your spam folder."))] : []),
+        nav(el('a', { class: 'btn', href: 'index.html' }, LW.T('Volver a la web', 'Back to the site')), el('button', { type: 'button', class: 'btn alt', onclick: () => go(null, 0) }, LW.T('Pedir otro presupuesto', 'Request another quote'))));
+    } else if (!st.path) {
       app.replaceChildren(h1(LW.T('Monta tu web y mira cómo va quedando', 'Build your website and watch it take shape')),
         el('p', { class: 'lead' }, LW.T('Elige cómo quieres empezar. Son pasos cortos y puedes saltarte casi todo lo que no sepas.', "Choose how you want to start. The steps are short, and you can skip almost anything you're not sure about.")),
         el('div', { class: 'paths' }, Object.entries(PATHS).map(([k, p]) => {
@@ -249,22 +265,33 @@
     } else {
       const msg = el('p', { class: 'say', role: 'status' });
       const at = id => S.findIndex(s => s.f.includes(id));
+      // Abre el correo del visitante con el resumen: única vía sin worker y recambio si el envío falla
+      const mailBtn = el('button', { type: 'button', class: API ? 'btn alt' : 'btn', hidden: API, onclick: async () => {
+        const txt = summary(), subj = LW.T('Presupuesto web: ', 'Website quote: ') + (st.a.nombre || '').trim();
+        const ok = copy(txt); // antes de abrir el correo, por si la página pierde el foco
+        // en una pestaña nueva, para que el asistente no se pierda si el navegador abre el correo en la web
+        const m = el('a', { href: `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`, target: '_blank', rel: 'noopener', class: 'off' });
+        document.body.append(m); m.click(); m.remove();
+        msg.textContent = LW.T('Se abrirá tu correo con todo escrito: solo falta pulsar Enviar.', 'Your email app will open with everything written: just press Send.') + ' ' +
+          (await ok ? LW.T(`Si no se abre o falta texto, pega el resumen, que ya está copiado, en un correo a ${MAIL}.`, `If it doesn't open or text is missing, paste the summary, already copied, into an email to ${MAIL}.`)
+            : LW.T(`Si no se abre, escríbeme a ${MAIL}.`, `If it doesn't open, write to me at ${MAIL}.`));
+      } }, API ? LW.T('Enviar desde mi correo', 'Send from my email') : LW.T('Enviar por correo', 'Send by email'));
+      const sendBtn = el('button', { type: 'button', class: 'btn', onclick: async () => {
+        if (sendBtn.disabled) return;
+        sendBtn.disabled = true; msg.textContent = LW.T('Enviando…', 'Sending…');
+        const correo = st.a.correo.trim(), r = await send();
+        if (r.ok) { sent = { correo, copia: r.copia }; st = { path: null, i: 0, a: {} }; consent = false; save(); history.replaceState({ path: null, i: 0 }, ''); return render(true) }
+        sendBtn.disabled = false; mailBtn.hidden = false;
+        msg.textContent = r.error === 'rate' ? LW.T('Has hecho varios envíos seguidos. Espera un minuto y vuelve a intentarlo.', 'You have sent several requests in a row. Wait a minute and try again.')
+          : LW.T('No he podido enviar tu solicitud. Inténtalo otra vez o envíamela desde tu correo.', "I couldn't send your request. Try again or send it from your own email.");
+      } }, LW.T('Enviar solicitud', 'Send request'));
       app.replaceChildren(el('p', { class: 'count' }, L(PATHS[st.path].t)), h1(LW.T('Así queda tu pedido', 'Your request')),
         el('p', { class: 'lead' }, LW.T('Revísalo y envíamelo. Te contesto por correo con un presupuesto cerrado y sin compromiso.', "Check it and send it to me. I'll reply by email with a fixed quote, no strings attached.")),
         el('dl', {}, rows().map(r => el('div', {}, el('dt', {}, r[1]), el('dd', {}, r[2]),
           el('button', { type: 'button', class: 'edit', 'aria-label': LW.T('Cambiar: ', 'Change: ') + r[1], onclick: () => go(st.path, at(r[0])) }, LW.T('Cambiar', 'Change'))))),
         el('p', { class: 'alcance' }, LW.T('El presupuesto cubrirá lo que aparece en esta lista. Si después quieres añadir algo, te digo antes cuánto cuesta. El plazo empieza cuando tenga el anticipo y todo tu material. ', "The quote will cover what is on this list. If you want to add something later, I'll tell you the cost first. The clock starts once I have the deposit and all your material. "),
           el('a', { href: 'ejemplo-presupuesto.html', target: '_blank' }, LW.T('Ver un ejemplo de presupuesto', 'See a sample quote'))),
-        nav(el('button', { type: 'button', class: 'btn', onclick: async () => {
-          const txt = summary(), subj = LW.T('Presupuesto web: ', 'Website quote: ') + (st.a.nombre || '').trim();
-          const ok = copy(txt); // antes de abrir el correo, por si la página pierde el foco
-          // en una pestaña nueva, para que el asistente no se pierda si el navegador abre el correo en la web
-          const m = el('a', { href: `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`, target: '_blank', rel: 'noopener', class: 'off' });
-          document.body.append(m); m.click(); m.remove();
-          msg.textContent = LW.T('Se abrirá tu correo con todo escrito: solo falta pulsar Enviar.', 'Your email app will open with everything written: just press Send.') + ' ' +
-            (await ok ? LW.T(`Si no se abre o falta texto, pega el resumen, que ya está copiado, en un correo a ${MAIL}.`, `If it doesn't open or text is missing, paste the summary, already copied, into an email to ${MAIL}.`)
-              : LW.T(`Si no se abre, escríbeme a ${MAIL}.`, `If it doesn't open, write to me at ${MAIL}.`));
-        } }, LW.T('Enviar por correo', 'Send by email')),
+        nav(...(API ? [sendBtn, mailBtn] : [mailBtn]),
         el('button', { type: 'button', class: 'btn alt', onclick: async () => {
           msg.textContent = await copy(summary()) ? LW.T(`Resumen copiado. Pégalo en un correo a ${MAIL}.`, `Summary copied. Paste it into an email to ${MAIL}.`) : LW.T('No he podido copiarlo. Selecciona el texto y cópialo a mano.', "I couldn't copy it. Select the text and copy it by hand.");
         } }, LW.T('Copiar resumen', 'Copy summary')), back(), el('a', { class: 'btn alt', href: 'index.html' }, LW.T('Volver a la web', 'Back to the site'))), msg,
@@ -322,7 +349,7 @@
       return d;
     }));
     win.querySelector('.none').hidden = items.length > 0;
-    win.querySelector('.none p').textContent = st.path === 'sorpresa' ? LW.T('Del diseño me encargo yo. ¡Será sorpresa!', "I'll take care of the design. It's a surprise!") : LW.T('Aquí iré colocando lo que elijas.', "I'll place what you choose here.");
+    win.querySelector('.none p').textContent = sent ? LW.T('¡Gracias! Ya tengo tu solicitud.', 'Thank you! I have your request.') : st.path === 'sorpresa' ? LW.T('Del diseño me encargo yo. ¡Será sorpresa!', "I'll take care of the design. It's a surprise!") : LW.T('Aquí iré colocando lo que elijas.', "I'll place what you choose here.");
     win.classList.toggle('night', items.some(x => x.v === 'Modo noche'));
     side.dataset.empty = String(!items.length);
     document.getElementById('note').textContent = LW.T('Es un esquema para orientarnos, no el diseño final.', 'This is a rough sketch, not the final design.');

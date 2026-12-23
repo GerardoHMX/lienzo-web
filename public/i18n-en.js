@@ -304,7 +304,7 @@ window.LW_EN = {
   "Este aviso legal se rige por la legislación española.": "This legal notice is governed by Spanish law.",
 
   /* privacidad */
-  "Última actualización: 22 de diciembre de 2026": "Last updated: 22 December 2026",
+  "Última actualización: 23 de diciembre de 2026": "Last updated: 23 December 2026",
   "Política de privacidad · Tu web a precio de estudiante": "Privacy policy · Your website at a student price",
   "Política de privacidad": "Privacy policy",
   "Aquí te explico qué hago con los datos que me envías a través de los formularios de esta web, conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).": "Here I explain what I do with the data you send me through the forms on this website, in accordance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).",
@@ -312,7 +312,7 @@ window.LW_EN = {
   "Responsable": "Controller",
   "Qué datos trato": "What data I process",
   "Solo los que escribes en los formularios: nombre, correo electrónico, tu WhatsApp si lo indicas, a qué te dedicas, a quién va dirigida tu web, qué quieres que tenga, tu presupuesto aproximado, la forma de pago y la fecha que prefieres, las direcciones de tu web actual y de las que te inspiran, y los mensajes con tu idea. No envíes datos especialmente sensibles.": "Only what you type in the forms: name, email address, your WhatsApp if you provide it, what you do, who your website is for, what you want it to include, your approximate budget, your preferred payment option and date, the addresses of your current website and of those that inspire you, and the messages with your idea. Please do not send especially sensitive data.",
-  "El asistente de presupuesto guarda tus respuestas en tu navegador mientras tienes la pestaña abierta, para que no las pierdas si recargas la página. No guarda ahí tu nombre, tu correo ni tu WhatsApp, y yo no recibo nada hasta que me envías el correo.": "The quote assistant keeps your answers in your browser while the tab is open, so you don't lose them if you reload the page. It does not store your name, email or WhatsApp there, and I receive nothing until you send me the email.",
+  "El asistente de presupuesto guarda tus respuestas en tu navegador mientras tienes la pestaña abierta, para que no las pierdas si recargas la página. No guarda ahí tu nombre, tu correo ni tu WhatsApp, y yo no recibo nada hasta que envías la solicitud.": "The quote assistant keeps your answers in your browser while the tab is open, so you don't lose them if you reload the page. It does not store your name, email or WhatsApp there, and I receive nothing until you send the request.",
   "Última actualización: 21 de diciembre de 2026": "Last updated: 21 December 2026",
   "Pide tu presupuesto · Tu web a precio de estudiante": "Request your quote · Your website at a student price",
   "Para qué los uso": "What I use it for",
@@ -323,8 +323,8 @@ window.LW_EN = {
   "El tiempo necesario para atender tu consulta. Si no llegamos a contratar nada, los borro como máximo 12 meses después de tu último mensaje. Si contratas, los conservo mientras dure el proyecto y después durante los plazos que exige la ley.": "As long as needed to handle your enquiry. If we don't end up working together, I delete it no later than 12 months after your last message. If you hire me, I keep it for the duration of the project and afterwards for the periods required by law.",
   "Quién más interviene": "Who else is involved",
   "No cedo tus datos a nadie. Para que la web y el formulario funcionen uso estos proveedores, que tratan los datos solo por cuenta mía:": "I don't share your data with anyone. To run the website and the form I use these providers, who process the data solely on my behalf:",
-  ": aloja la web y procesa el envío del formulario.": ": hosts the website and processes form submissions.",
-  ": entrega el mensaje del formulario por correo electrónico.": ": delivers the form message by email.",
+  ": aloja la web y procesa el envío del formulario. Usa un momento tu dirección IP para limitar los envíos abusivos.": ": hosts the website and processes form submissions. It briefly uses your IP address to limit abusive submissions.",
+  ": entrega el mensaje del formulario por correo electrónico y la copia que te llega a ti.": ": delivers the form message by email, and the copy you receive.",
   ": buzón de correo donde recibo y respondo los mensajes.": ": the mailbox where I receive and answer messages.",
   "Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso lo hacen con las garantías que exige el RGPD, como el Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo aprobadas por la Comisión Europea.": "Some of these providers may process data outside the European Economic Area. In that case they do so with the safeguards required by the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses approved by the European Commission.",
   "Tus derechos": "Your rights",
