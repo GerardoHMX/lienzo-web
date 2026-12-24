@@ -21,6 +21,7 @@ public/img/compartir.jpg     Imagen al compartir el enlace (1200 × 630)
 public/img/, favicon.ico     Favicones e iconos para móvil
 public/widget/v1.js          Widget promocional para los demás sitios
 public/widget/demo.html      Página para probarlo y generar su etiqueta
+public/widget/pago-prueba.html  Destino provisional del café mientras no hay enlaces de Stripe
 worker/index.js              Solo atiende /api/*; el resto lo sirve Cloudflare desde public/
 worker/contacto/handler.js   Recibe, valida y envía (Resend o Cloudflare Email)
 worker/contacto/validate.js  Validación y opciones permitidas (deben coincidir con el formulario)
@@ -60,6 +61,12 @@ Aparece a los 5 segundos en cada carga y dura 15. El resto de opciones (idioma, 
 Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardohmx.github.io` en `script-src`, `img-src` y `font-src`, y `https://feedback-hub.lienzoweb.workers.dev` en `connect-src` para las estadísticas.
 
 Cada aparición, clic y cierre se suma en la API del proyecto `feedback-hub`. El sitio debe estar en su lista de sitios permitidos.
+
+### Invítame a un café
+
+Sale 8 segundos después de ocultarse la promoción, en su misma esquina, y dura lo mismo. No aparece si la persona ya abrió «Opinar» ni en apps instaladas. Se desactiva en un sitio con `data-coffee="off"`.
+
+Los importes y los enlaces de pago de Stripe están en `COFFEE_PRICES` y `COFFEE_LINKS`, al principio de `v1.js`. **Mientras falte un enlace o alguno sea de prueba (`buy.stripe.com/test_…`), la tarjeta solo se ve en local.** Al poner los tres enlaces de cobro real se activa en todos los sitios a la vez. Antes hay que publicar la API de `feedback-hub`, que debe aceptar el widget `coffee`.
 
 ### Opiniones
 

@@ -1,4 +1,4 @@
-/* Widgets de Lienzo Web: promoción y, si el sitio lo pide, opiniones.
+/* Widgets de Lienzo Web: promoción, «Invítame a un café» y, si el sitio lo pide, opiniones.
    Uso: <script src="https://gerardohmx.github.io/lienzo-web/widget/v1.js" data-theme="glass" defer></script>
    Opciones (todas opcionales):
      data-theme     white | black | glass          (glass)
@@ -8,6 +8,9 @@
      data-when      selector CSS: solo se muestra mientras algo de la página lo cumpla
      data-delay     ms antes de aparecer           (5000)
      data-duration  ms visible                     (15000)
+     data-coffee    on | off                       (on)
+                    tarjeta «Invítame a un café», unos segundos después de la promoción.
+                    En público solo sale si COFFEE_LINKS tiene enlaces de cobro real.
      data-site      nombre del sitio               (se deduce de la URL)
      data-feedback  off | on | auto | manual       (off)
                     on: botón «Opinar». auto: además se abre solo tras la promoción.
@@ -18,8 +21,8 @@
                     <html> tiene el atributo data-lienzo-opinar.
    Para no tapar barras fijas, el sitio puede dar en su CSS --lienzo-abajo y --lienzo-arriba
    (px que se suman al margen).
-   Emite en document el evento «lienzo-widget» con detail {type, site, theme, lang};
-   type: shown | click | close | timeout. También lo envía a la API de estadísticas,
+   Emite en document el evento «lienzo-widget» con detail {widget, type, site, theme, lang};
+   widget: promo | coffee. type: shown | click | close | timeout. También lo envía a la API de estadísticas,
    que solo guarda totales diarios. */
 (() => {
   'use strict';
@@ -30,9 +33,17 @@
 
   // Únicas direcciones que hay que cambiar al estrenar dominio.
   const DESTINATION = 'https://gerardohmx.github.io/lienzo-web/';
-  const API = /^(localhost|127\.0\.0\.1)$/.test(new URL(script.src).hostname)
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(new URL(script.src).hostname);
+  const API = LOCAL
     ? 'http://localhost:8788'
     : 'https://feedback-hub.lienzoweb.workers.dev';
+
+  // Enlaces de pago de Stripe para 1, 2 y 3 cafés. El importe se fija en Stripe y debe coincidir.
+  // Vacíos o de prueba (buy.stripe.com/test_…), la tarjeta solo se ve en local.
+  const COFFEE_PRICES = [0.5, 1, 1.5];
+  const COFFEE_LINKS = ['', '', ''];
+  const COFFEE_LIVE = COFFEE_LINKS.every(link => /^https:\/\/buy\.stripe\.com\/(?!test_)./.test(link));
+  const COFFEE_DELAY = 8000;
 
   const data = script.dataset;
   const oneOf = (value, options) => (options.includes(value) ? value : options[0]);
@@ -47,6 +58,7 @@
     duration: ms(data.duration, 15000),
     site: data.site || defaultSite(),
     feedback: oneOf(data.feedback, ['off', 'on', 'auto', 'manual']),
+    coffee: oneOf(data.coffee, ['on', 'off']),
     when: data.when || '',
   };
 
@@ -64,6 +76,15 @@
       cta: 'Visitar sitio web',
       newTab: '(se abre en otra pesta\u00f1a)',
       close: 'Cerrar promoci\u00f3n',
+      coffee: {
+        label: 'Inv\u00edtame a un caf\u00e9',
+        title: 'Rec\u00e1rgame la taza',
+        body: 'Esta p\u00e1gina funciona a base de cafe\u00edna. Si te ha sido \u00fatil, ay\u00fadame a mantenerla despierta.',
+        group: 'Cu\u00e1ntos caf\u00e9s',
+        options: ['1 caf\u00e9', '2 caf\u00e9s', '3 caf\u00e9s'],
+        cta: ['Invitar a un caf\u00e9', 'Invitar a dos caf\u00e9s', 'Invitar a tres caf\u00e9s'],
+        close: 'Cerrar',
+      },
       feedback: {
         open: 'Opinar',
         close: 'Cerrar opini\u00f3n',
@@ -91,6 +112,15 @@
       cta: 'Visit website',
       newTab: '(opens in a new tab)',
       close: 'Close promotion',
+      coffee: {
+        label: 'Buy me a coffee',
+        title: 'Refill my cup',
+        body: 'This page runs on caffeine. If you found it useful, help me keep it awake.',
+        group: 'How many coffees',
+        options: ['1 coffee', '2 coffees', '3 coffees'],
+        cta: ['Buy me a coffee', 'Buy me two coffees', 'Buy me three coffees'],
+        close: 'Close',
+      },
       feedback: {
         open: 'Feedback',
         close: 'Close feedback',
@@ -148,6 +178,16 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 @keyframes run{to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.card.out{transition:none}.bar{display:none}}
 @media print{:host{display:none!important}}`;
+
+  const COFFEE_CSS = `
+.card{--pick:#121429;--pick-ink:#fff}
+.black,.dark{--pick:#fff;--pick-ink:#121429}
+.cup{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#ffd23f;color:#121429}
+.cup svg{width:34px;height:34px;stroke-width:2}
+.title{font-size:16px}
+.amounts{display:flex;gap:8px;margin-bottom:14px}
+.amounts button{flex:1;min-height:48px;padding:0 4px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:700 15px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.amounts [aria-pressed=true]{border-color:var(--pick);background:var(--pick);color:var(--pick-ink)}`;
 
   const FEEDBACK_CSS = `
 :host{z-index:2147482999!important;pointer-events:none!important}
@@ -301,61 +341,52 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
     return config.theme + (dark ? ' dark' : '');
   }
 
-  function showPromo(done) {
+  // Tarjeta temporal común a la promoción y al café. fill(card, lang) devuelve su contenido y su enlace.
+  function showCard({ widget, css, label, closeLabel, fill }, done) {
     const lang = pickLang();
-    const text = TEXT[lang];
-
     const host = el('lienzo-widget');
     host.dataset.position = config.position;
     const root = host.attachShadow({ mode: 'open' });
-    addStyles(root, CSS);
+    addStyles(root, css);
 
     const card = el('aside', `card ${themeClass()}`);
     card.lang = lang;
-    card.setAttribute('aria-label', text.label);
-
-    const logo = el('div', 'logo');
-    const img = el('img');
-    img.alt = '';
-    img.addEventListener('error', () => logo.remove());
-    img.src = new URL('../img/favicon.svg?v=2', script.src);
-    logo.append(img);
-    const top = el('div', 'top');
-    top.append(logo, el('p', 'title', text.title));
-
-    const cta = el('a', 'cta', text.cta);
-    const url = new URL(DESTINATION);
-    url.searchParams.set('ref', config.site);
-    cta.href = url;
-    cta.target = '_blank';
-    cta.rel = 'noopener';
-    cta.append(icon('M7 17L17 7M8 7h9v9'), el('span', 'sr', text.newTab));
+    card.setAttribute('aria-label', label);
 
     const close = button('close');
-    close.setAttribute('aria-label', text.close);
+    close.setAttribute('aria-label', closeLabel);
     close.append(icon('M6 6l12 12M18 6L6 18'));
 
     const bar = el('div', 'bar');
     bar.style.animationDuration = `${config.duration}ms`;
 
-    card.append(top, el('p', 'body', text.body), cta, close, bar);
+    const { nodes, cta } = fill(lang, hold);
+    cta.target = '_blank';
+    cta.rel = 'noopener';
+    card.append(...nodes, cta, close, bar);
     root.append(card);
 
     const emit = type => {
-      const detail = { type, site: config.site, theme: config.theme, lang };
+      const detail = { widget, type, site: config.site, theme: config.theme, lang };
       document.dispatchEvent(new CustomEvent('lienzo-widget', { detail }));
-      send({ widget: 'promo', ...detail });
+      send(detail);
     };
 
-    let hover = false, focus = false, finished = false, previousFocus = null;
+    let hover = false, focus = false, held = false, finished = false, previousFocus = null;
     const timer = createTimer(config.duration, () => finish('timeout'));
 
     function update() {
       if (finished) return;
-      const paused = hover || focus || !canShow();
+      const paused = held || hover || focus || !canShow();
       host.toggleAttribute('data-away', !place);
       card.classList.toggle('paused', paused);
       paused ? timer.pause() : timer.run();
+    }
+
+    // Quien ya está eligiendo no pierde la tarjeta: espera hasta que la cierre.
+    function hold() {
+      held = true;
+      update();
     }
 
     function finish(type) {
@@ -383,6 +414,63 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
     emit('shown');
     update();
     return () => finish();
+  }
+
+  function showPromo(done) {
+    const text = TEXT[pickLang()];
+    return showCard({
+      widget: 'promo', css: CSS, label: text.label, closeLabel: text.close,
+      fill() {
+        const logo = el('div', 'logo');
+        const img = el('img');
+        img.alt = '';
+        img.addEventListener('error', () => logo.remove());
+        img.src = new URL('../img/favicon.svg?v=2', script.src);
+        logo.append(img);
+        const top = el('div', 'top');
+        top.append(logo, el('p', 'title', text.title));
+
+        const cta = el('a', 'cta', text.cta);
+        const url = new URL(DESTINATION);
+        url.searchParams.set('ref', config.site);
+        cta.href = url;
+        cta.append(icon('M7 17L17 7M8 7h9v9'), el('span', 'sr', text.newTab));
+        return { nodes: [top, el('p', 'body', text.body)], cta };
+      },
+    }, done);
+  }
+
+  function showCoffee(done) {
+    const text = TEXT[pickLang()].coffee;
+    return showCard({
+      widget: 'coffee', css: CSS + COFFEE_CSS, label: text.label, closeLabel: text.close,
+      fill(lang, hold) {
+        const cup = el('div', 'cup');
+        cup.append(icon('M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z', 'M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5'));
+        const top = el('div', 'top');
+        top.append(cup, el('p', 'title', text.title));
+
+        const cta = el('a', 'cta');
+        const amounts = el('div', 'amounts');
+        amounts.setAttribute('role', 'group');
+        amounts.setAttribute('aria-label', text.group);
+        const options = text.options.map(name => button('', name));
+
+        function pick(i) {
+          options.forEach((option, n) => option.setAttribute('aria-pressed', String(n === i)));
+          const price = COFFEE_PRICES[i].toLocaleString(lang, {
+            style: 'currency', currency: 'EUR', minimumFractionDigits: COFFEE_PRICES[i] % 1 ? 2 : 0,
+          });
+          cta.replaceChildren(`${text.cta[i]} \u00b7 ${price}`, el('span', 'sr', ` ${TEXT[lang].newTab}`));
+          cta.href = COFFEE_LINKS[i] || new URL(`pago-prueba.html?cafes=${i + 1}`, script.src);
+        }
+
+        options.forEach((option, i) => option.addEventListener('click', () => { pick(i); hold(); }));
+        amounts.append(...options);
+        pick(0);
+        return { nodes: [top, el('p', 'body', text.body), amounts], cta };
+      },
+    }, done);
   }
 
   const FACES = [
@@ -614,10 +702,11 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
   }
 
   function start() {
-    let cancelPromo = () => {}, cancelAuto = () => {}, usedByHand = false;
+    // cancelCard retira la tarjeta a la vista o la que está por salir.
+    let cancelCard = () => {}, cancelAuto = () => {}, usedByHand = false;
     const feedback = config.feedback === 'off' ? null : createFeedback(() => {
       usedByHand = true;
-      cancelPromo();
+      cancelCard();
       cancelAuto();
     });
 
@@ -626,18 +715,28 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
       cancelAuto = visibleDelay(AUTO_DELAY, () => feedback.show(false));
     }
 
+    function schedule(delay, show, next) {
+      cancelCard = visibleDelay(delay, () => {
+        // En pantallas estrechas la tarjeta taparía el botón «Opinar».
+        feedback?.hideButton(innerWidth < 760);
+        const remove = show(type => {
+          feedback?.hideButton(false);
+          next(type);
+        });
+        // Con el botón propio del sitio se puede opinar con la tarjeta a la vista: se retira.
+        cancelCard = config.feedback === 'manual' ? remove : () => {};
+      });
+    }
+
     // En una app instalada no se muestra publicidad.
     if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return autoOpen();
 
-    cancelPromo = visibleDelay(config.delay, () => {
-      // En pantallas estrechas la tarjeta taparía el botón «Opinar».
-      feedback?.hideButton(innerWidth < 760);
-      const remove = showPromo(type => {
-        feedback?.hideButton(false);
-        if (type && type !== 'click') autoOpen();
-      });
-      // Con el botón propio del sitio se puede opinar con la promoción a la vista: se retira.
-      if (config.feedback === 'manual') cancelPromo = remove;
+    const coffee = config.coffee === 'on' && (COFFEE_LIVE || LOCAL);
+    schedule(config.delay, showPromo, promoEnd => {
+      // Quien ya está opinando no recibe más tarjetas.
+      if (usedByHand) return;
+      const finish = type => { if (promoEnd !== 'click' && type !== 'click') autoOpen(); };
+      coffee ? schedule(COFFEE_DELAY, showCoffee, finish) : finish();
     });
   }
 

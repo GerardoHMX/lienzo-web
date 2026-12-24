@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pago de prueba</title>
+<style>
+body{margin:0;padding:48px max(5vw,16px);font:18px/1.5 system-ui,sans-serif;background:#ffd23f;color:#121429}
+</style>
+</head>
+<body>
+<h1>Pago de prueba</h1>
+<p id="pedido"></p>
+<p>Esta página es provisional y no cobra nada. Aquí irá el enlace de pago de Stripe.</p>
+<script>
+const n = { 1: '1 café · 0,50 €', 2: '2 cafés · 1 €', 3: '3 cafés · 1,50 €' }[new URLSearchParams(location.search).get('cafes')];
+document.getElementById('pedido').textContent = n ? `Has elegido: ${n}` : 'No has elegido ningún café.';
+</script>
+</body>
+</html>
