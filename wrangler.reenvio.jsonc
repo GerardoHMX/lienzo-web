@@ -1,0 +1,10 @@
+{
+  // Reenvía contacto@tuwebapp.es a varios correos. Se publica con: npm run deploy:reenvio
+  // Los destinos son un secreto, separados por comas:
+  //   npx wrangler secret put CONTACTO_DESTINO -c wrangler.reenvio.jsonc
+  "name": "lienzo-web-reenvio",
+  "compatibility_date": "2026-09-01",
+  "main": "./worker/reenvio/index.js",
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

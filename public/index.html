@@ -9,9 +9,9 @@
 <meta property="og:site_name" content="Tu web a precio de estudiante">
 <meta property="og:title" content="Tu web a precio de estudiante">
 <meta property="og:description" content="Soy estudiante de informática y creo webs modernas a precios muy económicos para emprendedores, estudiantes y proyectos que empiezan.">
-<meta property="og:url" content="https://gerardohmx.github.io/lienzo-web/">
+<meta property="og:url" content="https://tuwebapp.es/">
 <meta property="og:locale" content="es_ES">
-<meta property="og:image" content="https://gerardohmx.github.io/lienzo-web/img/compartir.jpg?v=3">
+<meta property="og:image" content="https://tuwebapp.es/img/compartir.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <link rel="manifest" href="site.webmanifest?v=2">
 <meta name="theme-color" content="#2b44ff">
 <script src="site.js?v=4"></script>
-<script src="i18n-en.js?v=26" defer></script>
+<script src="i18n-en.js?v=27" defer></script>
 <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web.css?v=3">
@@ -524,7 +524,7 @@ form{position:relative}
       </div>
     </div>
     <div class="msg">
-      <p id="shareTxt">Conozco a un estudiante de informática que hace webs a precio de estudiante para emprendedores y proyectos que empiezan. Tú consigues tu web y él suma un proyecto a su portfolio. Escríbele a familiahuizarcastro@gmail.com</p>
+      <p id="shareTxt">Conozco a un estudiante de informática que hace webs a precio de estudiante para emprendedores y proyectos que empiezan. Tú consigues tu web y él suma un proyecto a su portfolio. Escríbele a contacto@tuwebapp.es</p>
       <div class="cta" style="margin-top:0"><button class="btn" type="button" id="copyBtn">Copiar mensaje</button><button class="btn alt" type="button" data-act="share" data-share-text="#shareTxt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
       <span id="copyOk" role="status"></span>
     </div>
@@ -586,7 +586,7 @@ form{position:relative}
       <h2>¿Tienes algo entre manos? Cuéntamelo</h2>
       <p class="lead">Una web nueva, renovar la que ya tienes o hacerle cambios: escríbeme y te preparo una propuesta con presupuesto, sin compromiso.</p>
       <ol class="after"><li>Me cuentas tu idea con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
-      <dl><dt>Correo</dt><dd><a href="mailto:familiahuizarcastro@gmail.com" target="_blank" rel="noopener">familiahuizarcastro@gmail.com</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
+      <dl><dt>Correo</dt><dd><a href="mailto:contacto@tuwebapp.es" target="_blank" rel="noopener">contacto@tuwebapp.es</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>En remoto, para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
     </div>
     <form id="f" class="rv" novalidate>
       <div class="two">
@@ -707,7 +707,7 @@ copyBtn.addEventListener('click',async()=>{const t=document.getElementById('shar
   try{await navigator.clipboard.writeText(t);copyOk.textContent=T('Mensaje copiado. ¡Gracias por compartir!','Message copied. Thanks for sharing!')}
   catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('shareTxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copyOk.textContent=T('Texto seleccionado: cópialo con Ctrl+C o mantén pulsado en el teléfono.','Text selected: copy it with Ctrl+C, or long-press on your phone.')}});
 /* form: envía a /api/contacto (worker de Cloudflare); si no responde, ofrece el correo */
-const ENDPOINT='/api/contacto',MAIL='familiahuizarcastro@gmail.com';
+const ENDPOINT='/api/contacto',MAIL='contacto@tuwebapp.es';
 const f=document.getElementById('f'),ok=document.getElementById('ok'),fs=document.getElementById('fs'),fr=document.getElementById('fr');
 const $v=id=>document.getElementById(id).value.trim();
 fr.value=Date.now();

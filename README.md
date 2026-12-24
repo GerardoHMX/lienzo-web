@@ -1,6 +1,6 @@
 # Tu web a precio de estudiante
 
-**Visita la web: https://gerardohmx.github.io/lienzo-web/**
+**Visita la web: https://tuwebapp.es**
 
 Landing promocional: página estática en `public/` y un worker de Cloudflare que atiende el formulario de contacto (`POST /api/contacto`) y el asistente de presupuesto (`POST /api/presupuesto`) y los envía por correo.
 
@@ -23,6 +23,8 @@ public/widget/v1.js          Widget promocional para los demás sitios
 public/widget/demo.html      Página para probarlo y generar su etiqueta
 public/widget/pago-prueba.html  Destino provisional del café mientras no hay enlaces de Stripe
 worker/index.js              Solo atiende /api/*; el resto lo sirve Cloudflare desde public/
+worker/redireccion/index.js  Lleva el .com y los www a tuwebapp.es (wrangler.redireccion.jsonc)
+worker/reenvio/index.js      Reenvía contacto@tuwebapp.es a varios correos (wrangler.reenvio.jsonc)
 worker/contacto/handler.js   Recibe, valida y envía (Resend o Cloudflare Email)
 worker/contacto/validate.js  Validación y opciones permitidas (deben coincidir con el formulario)
 worker/contacto/email.js     Asunto, texto y HTML del correo
@@ -114,7 +116,9 @@ Las tipografías (Inter y Unbounded, licencia OFL) están en `public/fonts/`: la
 
 ## Publicación actual
 
-Cada push a `main` publica `public/` en GitHub Pages (https://gerardohmx.github.io/lienzo-web/) con `.github/workflows/pages.yml`. Ahí no funciona el worker, por eso la sección de contacto está oculta en `public/index.html`.
+La web está en https://tuwebapp.es (Cloudflare) y se publica a mano con `npm run deploy`. `tuwebapp.com` y los `www` redirigen a ella; solo hay que volver a publicar ese worker (`npm run deploy:redireccion`) si cambia.
+
+Cada push a `main` publica también `public/` en GitHub Pages (https://gerardohmx.github.io/lienzo-web/) con `.github/workflows/pages.yml`. Se mantiene hasta que todos los widgets instalados carguen desde el dominio nuevo. Ahí no funciona el worker, por eso la sección de contacto está oculta en `public/index.html`.
 
 ## Publicar en Cloudflare
 
@@ -129,13 +133,17 @@ Los destinatarios van como secreto, no en `wrangler.jsonc`, para que no queden p
 
 Al cambiar de dirección, actualiza `og:url` y `og:image` en `public/index.html` (necesitan la URL completa) y el enlace de este README.
 
-Al principio la web queda en `https://lienzo-web.<tu-subdominio>.workers.dev`. Cuando tengas dominio, añádelo en Cloudflare (Workers → tu worker → Dominios) y verifica ese dominio en Resend.
+Los dominios están en `routes`, en `wrangler.jsonc` y `wrangler.redireccion.jsonc`: al publicar, Cloudflare crea los registros DNS y los certificados.
 
 ### Resend
 
 - Crea la cuenta en resend.com y una API key.
 - **Sin dominio verificado** solo se puede enviar desde `onboarding@resend.dev` y **solo al correo con el que creaste la cuenta de Resend**. El resto de destinatarios fallará hasta que verifiques un dominio.
-- Con dominio verificado, añade en `wrangler.jsonc`: `"vars": { "RESEND_FROM": "Tu web a precio de estudiante <contacto@tudominio.es>" }`.
+- Con dominio verificado, añade en `wrangler.jsonc`: `"vars": { "RESEND_FROM": "Tu web a precio de estudiante <contacto@tuwebapp.es>" }`.
+
+### Correo recibido en contacto@tuwebapp.es
+
+Email Routing lo entrega al worker `lienzo-web-reenvio`, que lo reenvía a cada dirección de su secreto `CONTACTO_DESTINO` (es independiente del secreto de la web). Para añadir un destino, primero hay que verificarlo en Cloudflare (Email Routing → Destination addresses). Si cambia el código, se publica con `npm run deploy:reenvio`.
 
 ### Alternativa: Cloudflare Email
 

@@ -2,9 +2,14 @@
   "name": "lienzo-web",
   "compatibility_date": "2026-09-01",
 
+  // Dominio principal. El .com y los www se redirigen con wrangler.redireccion.jsonc.
+  "workers_dev": false,
+  "routes": [{ "pattern": "tuwebapp.es", "custom_domain": true }],
+
   // Solo /api/* pasa por el worker (formulario de contacto).
   // El resto de la web la sirve Cloudflare directamente desde public/.
   "main": "./worker/index.js",
+  "observability": { "enabled": true },
 
   "assets": {
     "directory": "./public",
@@ -15,13 +20,13 @@
   // Máximo de solicitudes de presupuesto por minuto, por IP y por correo del cliente.
   "ratelimits": [
     { "name": "LIMITE_PRESUPUESTO", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
-  ]
+  ],
+
+  // Remitente de los correos: el dominio está verificado en Resend. Sin él no sale la copia para el cliente.
+  "vars": { "RESEND_FROM": "Tu web a precio de estudiante <contacto@tuwebapp.es>" }
 
   // Los destinatarios NO van aquí para no publicarlos en el repositorio.
   // Se guardan como secretos:
   //   npx wrangler secret put CONTACTO_DESTINO   -> "correo1@gmail.com,correo2@gmail.com"
   //   npx wrangler secret put RESEND_API_KEY
-  //
-  // Remitente con dominio verificado en Resend. Sin él no sale la copia para el cliente. Se añade con:
-  // "vars": { "RESEND_FROM": "Lienzo Web <contacto@tudominio.es>" }
 }

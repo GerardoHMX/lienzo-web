@@ -14,7 +14,7 @@ import { json } from '../comun/http.js';
 
 /* A dónde contesta el cliente: el correo público de la web. No se usa
    CONTACTO_DESTINO porque puede incluir direcciones ocultas. */
-const RESPUESTA = 'familiahuizarcastro@gmail.com';
+const RESPUESTA = 'contacto@tuwebapp.es';
 
 
 export async function handleQuote(request, env) {

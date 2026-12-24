@@ -2,7 +2,7 @@
    Tres caminos con un primer paso y un final comunes. Cada texto va en español e inglés: [es, en].
    Las respuestas se guardan por su texto en español, así se puede cambiar de idioma a mitad. */
 {
-  const MAIL = 'familiahuizarcastro@gmail.com';
+  const MAIL = 'contacto@tuwebapp.es';
   const KEY = 'lw-presupuesto';
   const API = !location.hostname.endsWith('github.io'); // GitHub Pages no ejecuta el worker
   const app = document.getElementById('app'), win = document.getElementById('win'), side = document.getElementById('side');

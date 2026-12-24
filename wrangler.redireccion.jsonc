@@ -1,0 +1,12 @@
+{
+  // Redirige los dominios secundarios a tuwebapp.es. Se publica con: npm run deploy:redireccion
+  "name": "lienzo-web-redireccion",
+  "compatibility_date": "2026-09-01",
+  "main": "./worker/redireccion/index.js",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "tuwebapp.com", "custom_domain": true },
+    { "pattern": "www.tuwebapp.com", "custom_domain": true },
+    { "pattern": "www.tuwebapp.es", "custom_domain": true }
+  ]
+}
