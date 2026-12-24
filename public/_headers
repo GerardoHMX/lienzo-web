@@ -1,0 +1,3 @@
+# El widget se carga desde otros sitios: necesitan permiso para usar sus fuentes.
+/fonts/*
+  Access-Control-Allow-Origin: *

@@ -1,5 +1,5 @@
 /* Widgets de Lienzo Web: promoción, «Invítame a un café» y, si el sitio lo pide, opiniones.
-   Uso: <script src="https://gerardohmx.github.io/lienzo-web/widget/v1.js" data-theme="glass" defer></script>
+   Uso: <script src="https://tuwebapp.es/widget/v1.js" data-theme="glass" defer></script>
    Opciones (todas opcionales):
      data-theme     white | black | glass          (glass)
      data-tone      auto | light | dark            (auto; solo afecta a glass)
@@ -31,8 +31,8 @@
   if (!script || window.__lienzoWidget) return;
   window.__lienzoWidget = true;
 
-  // Únicas direcciones que hay que cambiar al estrenar dominio.
-  const DESTINATION = 'https://gerardohmx.github.io/lienzo-web/';
+  // Direcciones de la web y de la API.
+  const DESTINATION = 'https://tuwebapp.es/';
   const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(new URL(script.src).hostname);
   const API = LOCAL
     ? 'http://localhost:8788'

@@ -19,6 +19,7 @@ public/videos/                Videos para compartir (versión web, 720 px) y sus
 videos/N-*/build.py           Genera cada video: python3 build.py (español) o python3 build.py en (inglés)
 public/img/compartir.jpg     Imagen al compartir el enlace (1200 × 630)
 public/img/, favicon.ico     Favicones e iconos para móvil
+public/_headers              Permite a otros sitios usar las fuentes del widget (Cloudflare)
 public/widget/v1.js          Widget promocional para los demás sitios
 public/widget/demo.html      Página para probarlo y generar su etiqueta
 public/widget/pago-prueba.html  Destino provisional del café mientras no hay enlaces de Stripe
@@ -55,12 +56,12 @@ Sin `RESEND_API_KEY` el formulario responde 503 y la web ofrece al visitante env
 Se instala con una etiqueta y cada sitio elige su diseño con `data-theme`: `glass` (cristal), `white` o `black`.
 
 ```html
-<script src="https://gerardohmx.github.io/lienzo-web/widget/v1.js" data-theme="glass" defer></script>
+<script src="https://tuwebapp.es/widget/v1.js" data-theme="glass" defer></script>
 ```
 
 Aparece a los 5 segundos en cada carga y dura 15. El resto de opciones (idioma, posición, tiempos) está al principio de `v1.js`. No se muestra en apps instaladas.
 
-Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://gerardohmx.github.io` en `script-src`, `img-src` y `font-src`, y `https://feedback-hub.lienzoweb.workers.dev` en `connect-src` para las estadísticas.
+Si el sitio está en otro dominio y tiene CSP, hay que permitir `https://tuwebapp.es` en `script-src`, `img-src` y `font-src`, y `https://feedback-hub.lienzoweb.workers.dev` en `connect-src` para las estadísticas.
 
 Cada aparición, clic y cierre se suma en la API del proyecto `feedback-hub`. El sitio debe estar en su lista de sitios permitidos.
 
