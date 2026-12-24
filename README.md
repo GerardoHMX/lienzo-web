@@ -119,7 +119,7 @@ Las tipografías (Inter y Unbounded, licencia OFL) están en `public/fonts/`: la
 
 La web está en https://tuwebapp.es (Cloudflare) y se publica a mano con `npm run deploy`. `tuwebapp.com` y los `www` redirigen a ella; solo hay que volver a publicar ese worker (`npm run deploy:redireccion`) si cambia.
 
-Cada push a `main` publica también `public/` en GitHub Pages (https://gerardohmx.github.io/lienzo-web/) con `.github/workflows/pages.yml`. Se mantiene hasta que todos los widgets instalados carguen desde el dominio nuevo. Ahí no funciona el worker, por eso la sección de contacto está oculta en `public/index.html`.
+Cada push a `main` publica también `public/` en GitHub Pages (https://gerardohmx.github.io/lienzo-web/) con `.github/workflows/pages.yml`. Se mantiene un tiempo por si queda alguna página guardada que cargue el widget desde ahí; los proyectos ya usan el dominio nuevo. Ahí no funciona el worker, por eso la sección de contacto está oculta en `public/index.html`.
 
 ## Publicar en Cloudflare
 
