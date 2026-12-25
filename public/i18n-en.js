@@ -3,6 +3,7 @@
 window.LW_EN = {
   /* marca, navegación y controles */
   "Tu web a precio de estudiante": "Your website at a student price",
+  "Diseño web económico para negocios · Tu web a precio de estudiante": "Affordable web design for businesses · Your website at a student price",
   "El trato": "The deal",
   "Servicios": "Services",
   "Inspírate": "Get inspired",
