@@ -22,7 +22,6 @@ public/img/, favicon.ico     Favicones e iconos para móvil
 public/_headers              Permite a otros sitios usar las fuentes del widget (Cloudflare)
 public/widget/v1.js          Widget promocional para los demás sitios
 public/widget/demo.html      Página para probarlo y generar su etiqueta
-public/widget/pago-prueba.html  Destino provisional del café mientras no hay enlaces de Stripe
 worker/index.js              Solo atiende /api/*; el resto lo sirve Cloudflare desde public/
 worker/redireccion/index.js  Lleva el .com y los www a tuwebapp.es (wrangler.redireccion.jsonc)
 worker/reenvio/index.js      Reenvía contacto@tuwebapp.es a varios correos (wrangler.reenvio.jsonc)
@@ -69,7 +68,7 @@ Cada aparición, clic y cierre se suma en la API del proyecto `feedback-hub`. El
 
 Sale 8 segundos después de ocultarse la promoción, en su misma esquina, y dura lo mismo. No aparece si la persona ya abrió «Opinar» ni en apps instaladas. Se desactiva en un sitio con `data-coffee="off"`.
 
-Los importes y los enlaces de pago de Stripe están en `COFFEE_PRICES` y `COFFEE_LINKS`, al principio de `v1.js`. **Mientras falte un enlace o alguno sea de prueba (`buy.stripe.com/test_…`), la tarjeta solo se ve en local.** Al poner los tres enlaces de cobro real se activa en todos los sitios a la vez. Antes hay que publicar la API de `feedback-hub`, que debe aceptar el widget `coffee`.
+Los importes y los enlaces de pago de Stripe están en `COFFEE_PRICES` y `COFFEE_LINKS`, al principio de `v1.js`. El importe que se cobra es el del enlace: si cambia uno, hay que crear otro enlace en Stripe y actualizar los dos. Si falta un enlace o es de prueba (`buy.stripe.com/test_…`), la tarjeta solo se ve en local.
 
 ### Opiniones
 

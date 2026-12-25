@@ -41,7 +41,11 @@
   // Enlaces de pago de Stripe para 1, 2 y 3 cafés. El importe se fija en Stripe y debe coincidir.
   // Vacíos o de prueba (buy.stripe.com/test_…), la tarjeta solo se ve en local.
   const COFFEE_PRICES = [0.5, 1, 1.5];
-  const COFFEE_LINKS = ['', '', ''];
+  const COFFEE_LINKS = [
+    'https://buy.stripe.com/dRmcN51aodNAazQ71A0Fi03',
+    'https://buy.stripe.com/9B66oH06k9xkdM2eu20Fi02',
+    'https://buy.stripe.com/cNibJ17yM6l8bDU3Po0Fi01',
+  ];
   const COFFEE_LIVE = COFFEE_LINKS.every(link => /^https:\/\/buy\.stripe\.com\/(?!test_)./.test(link));
   const COFFEE_DELAY = 8000;
 
@@ -462,7 +466,7 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
             style: 'currency', currency: 'EUR', minimumFractionDigits: COFFEE_PRICES[i] % 1 ? 2 : 0,
           });
           cta.replaceChildren(`${text.cta[i]} \u00b7 ${price}`, el('span', 'sr', ` ${TEXT[lang].newTab}`));
-          cta.href = COFFEE_LINKS[i] || new URL(`pago-prueba.html?cafes=${i + 1}`, script.src);
+          cta.href = COFFEE_LINKS[i];
         }
 
         options.forEach((option, i) => option.addEventListener('click', () => { pick(i); hold(); }));
