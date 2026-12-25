@@ -85,7 +85,7 @@
       steps: [first, { t: ['Cuéntame tu idea', 'Tell me your idea'], f: ['idea', 'accion', 'urls'] }, ...last] },
     saber: { t: ['Sé lo que necesito', 'I know what I need'], h: ['Marcas las secciones y funciones que quieres en tu web.', 'Pick the sections and features you want on your website.'],
       steps: [first, { t: ['El tipo de web', 'The type of website'], f: ['tipo'] }, { t: ['¿Qué quieres que tenga?', 'What should it have?'], f: ['secciones', 'contacto', 'funciones', 'estilo'] }, ...last] },
-    sorpresa: { t: ['Sorpréndeme', 'Surprise me'], h: ['Me das carta abierta y te propongo dos diseños.', 'You give me a free hand and I propose two designs.'],
+    sorpresa: { t: ['Sorpréndeme', 'Surprise me'], h: ['Me das carta abierta y te propongo entre 3 y 5 diseños.', 'You give me a free hand and I propose 3 to 5 designs.'],
       steps: [first, { t: ['Tus límites', 'Your limits'], f: ['evitar'] }, ...last] }
   };
 

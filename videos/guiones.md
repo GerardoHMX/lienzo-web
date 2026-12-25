@@ -36,7 +36,7 @@ Estado: **aprobados** el 21 de diciembre de 2026.
 | 0–2 | ¿Cómo se hace tu web? | La línea sale disparada hacia la derecha | senalando-derecha | Barrido |
 | 2–4 | En 4 pasos | Avanza a saltitos con la música | perfil | Pasos |
 | 4–8 | 1. Hablamos · Me cuentas tu idea | Burbujas de mensaje que se llenan | atencion-cliente | Mensajes |
-| 8–12 | 2. Diseño · Te muestro 2 opciones, eliges una | Dos ventanas; una crece y la otra se va | pensando → pulgar-arriba | Clic |
+| 8–12 | 2. Diseño · Te muestro entre 3 y 5 opciones y eliges una | Tres ventanas; una crece y las otras se van | pensando → pulgar-arriba | Clic |
 | 12–16 | 3. Construyo · La pruebo en todas las pantallas | La misma web en teléfono, tableta y computadora | trabajando | Teclas |
 | 16–20 | 4. Lanzamos · La publico y te enseño a usarla | La ventana despega | alegria | Subida y golpe |
 | 20–28 | ¿Y cuánto cuesta? Web personal, desde 60 € · Catálogo digital, desde 100 € · Eventos, desde 150 € · Web de empresa, desde 350 € | Un precio cada compás; cada uno empuja al anterior | senalando-arriba, brazo-extendido | Un toque por precio |

@@ -32,5 +32,6 @@ Hacer un video con HyperFrames.
 
 ## Web y alojamiento
 
-- [ ] Dar de alta tuwebapp.es en Google Search Console y enviar `sitemap.xml`.
+- [x] Dar de alta tuwebapp.es en Google Search Console (24 de diciembre de 2026).
+- [x] Confirmar en Search Console que `sitemap.xml` figura como «Correcto» y que la portada está indexada.
 - [ ] Retirar GitHub Pages cuando pase el margen por las copias en caché del widget (los proyectos se migraron el 24 de diciembre de 2026).

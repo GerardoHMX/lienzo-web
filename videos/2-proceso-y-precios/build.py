@@ -4,7 +4,7 @@ import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__f
 from lib import *
 # Español: python3 build.py · Inglés: python3 build.py en (sale en ../2-proceso-y-precios-en)
 L,D,x=idioma(__file__)
-if L=='en': MINI=MINI_EN
+MINI=x(MINI.replace('<b>Tu negocio','<b style="line-height:1.35">Tu negocio'),MINI_EN)
 DOM=x('tunegocio.es','yourbusiness.com')
 f=Film(120,74);t=f.t
 poses=['senalando-derecha','perfil','atencion-cliente','pensando','pulgar-arriba','trabajando','alegria','senalando-arriba','relajado']
@@ -14,7 +14,7 @@ SUELO=1750  # pies de la mascota en el recorrido
 f.sec('s1',0,8,'<div class="fondo azul"></div><h1 id="t1" class="tit blanco cen" style="top:210px">'+x('<span>¿Cómo se hace</span><br><span>tu web?</span>','<span>How is your</span><br><span>website made?</span>')+'</h1><svg id="camino" viewBox="0 0 1080 120" preserveAspectRatio="none"><path id="raya" d="M-20 60 H1100" pathLength="100" stroke="#ffd23f" stroke-width="18" stroke-linecap="round" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg><p id="t1b" class="tit blanco cen" style="top:610px;font-size:86px">'+x('En 4 pasos','In 4 steps')+'</p><div id="hitos">'+''.join(f'<b id="h{k}">{k}</b>' for k in range(1,5))+'</div>'+pose('m1','senalando-derecha',540,1660,700),1,0)
 # 2. el recorrido: el mundo se desplaza y la mascota camina en el centro
 pasos=[(x('Hablamos','We talk'),x('Me cuentas tu idea','You tell me your idea'),'<div class="chat"><p id="c1" class="yo-no">'+x('Hola, tengo una pastelería','Hi, I run a cake shop')+'</p><p id="c2" class="yo">'+x('¿Qué quieres conseguir con la web?','What should your website achieve?')+'</p><p id="c3" class="yo-no">'+x('¡Que me encarguen tartas!','More cake orders!')+'</p></div>'),
- (x('Diseño','I design'),x('Te muestro 2 opciones y eliges una','I show you 2 options, you pick'),f'<div id="oa" class="ven op" style="left:70px">{nav(x("Opción A","Option A"))}{MINI}</div><div id="ob" class="ven op" style="left:560px">{nav(x("Opción B","Option B"))}{MINI}</div>'),
+ (x('Diseño','I design'),x('Te muestro entre 3 y 5 opciones<br>y eliges una','I show you 3 to 5 options, you pick'),''.join(f'<div id="o{k}" class="ven op" style="left:{l}px">{nav(x("Opción ","Option ")+k.upper())}{MINI}</div>' for k,l in [('a',50),('b',385),('c',720)])),
  (x('Construyo','I build'),x('La pruebo en todas las pantallas','I test it on every screen'),f'<div id="dl" class="dev lap">{MINI}</div><div id="dt" class="dev tab">{MINI}</div><div id="dp" class="dev tel">{MINI}</div>'),
  (x('Lanzamos','We launch'),x('La publico y te enseño a usarla','I publish it and teach you to use it'),f'<div id="cohete" class="ven" style="left:190px;top:620px;width:700px;height:480px">{nav(DOM)}{MINI}</div>')]
 mundo=''.join(f'<div class="panel" style="left:{k*1080}px"><b class="num">{k+1}</b><h2 class="tit cen" style="top:296px;font-size:104px">{a}</h2><p class="sub cen" style="top:430px">{b}</p>{c}</div>' for k,(a,b,c) in enumerate(pasos))
@@ -44,7 +44,8 @@ css='''
 .chat{position:absolute;left:100px;top:620px;width:880px;display:flex;flex-direction:column;gap:22px}
 .chat p{max-width:640px;padding:26px 34px;border-radius:34px;font:700 44px/1.25 InterWeb;border:5px solid #121429}
 .chat .yo-no{align-self:flex-end;background:#fff;border-bottom-right-radius:8px}.chat .yo{align-self:flex-start;background:#2b44ff;color:#fff;border-bottom-left-radius:8px}
-.op{top:610px;width:450px;height:540px}
+.op{top:610px;width:310px;height:540px}.op .barra{padding:0 18px;gap:8px}.op .barra i{width:18px;height:18px}.op .barra span{margin-left:8px;font-size:30px}
+#oc .mini{--a:#fff4e8;--b:#1f7a40;--c:#ff8500;--d:#0f3d1e;--r:6px}
 #ob .mini{--a:#121429;--b:#ff5a4e;--c:#ffd23f;--d:#fff;--r:60px}
 .dev{position:absolute;border:12px solid #121429;background:#121429;overflow:hidden}.dev .mini,.dev3 .mini{top:0}
 .lap{left:90px;top:640px;width:600px;height:410px;border-radius:22px}.tab{left:610px;top:700px;width:290px;height:390px;border-radius:30px}.tel{left:840px;top:780px;width:170px;height:330px;border-radius:30px}
@@ -71,8 +72,8 @@ tl.fromTo('#mundo',{x:1080},{x:0,duration:.5,ease:'power3.out'},t(8)-.05);
 tl.fromTo('#m2',{y:900},{y:0,duration:.4,ease:'back.out(1.4)'},t(8)+.1);
 [['#c1',9],['#c2',10.5],['#c3',12]].forEach(([q,b])=>tl.fromTo(q,{scale:.2,opacity:0,transformOrigin:q=='#c2'?'0% 100%':'100% 100%'},{scale:1,opacity:1,duration:.4,ease:'back.out(1.8)'},t(b)));
 pulso('#m2',9,16);
-tl.fromTo('#oa',{y:1500},{y:0,duration:.4,ease:'power4.out'},t(17)).fromTo('#ob',{y:1500},{y:0,duration:.4,ease:'power4.out'},t(18));
-tl.to('#oa',{x:-800,rotation:-14,duration:.3,ease:'power3.in'},t(20)).to('#ob',{x:-245,scale:1.1,transformOrigin:'50% 0%',duration:.45,ease:'power3.out'},t(20));
+tl.fromTo('#oa',{y:1500},{y:0,duration:.4,ease:'power4.out'},t(17)).fromTo('#ob',{y:1500},{y:0,duration:.4,ease:'power4.out'},t(18)).fromTo('#oc',{y:1500},{y:0,duration:.4,ease:'power4.out'},t(19));
+tl.to('#oa',{x:-800,rotation:-14,duration:.3,ease:'power3.in'},t(20)).to('#oc',{x:800,rotation:14,duration:.3,ease:'power3.in'},t(20)).to('#ob',{left:292,width:495,height:594,duration:.45,ease:'power3.out'},t(20));
 cambia('#m4','#m5',20);hop('#m5',22,40);
 [['#dl',25,{y:1500}],['#dt',26,{y:1400}],['#dp',27,{y:1400}]].forEach(([q,b,o])=>tl.fromTo(q,o,{x:0,y:0,duration:.34,ease:'power4.out'},t(b)-.1));
 pulso('#m6',25,32);
