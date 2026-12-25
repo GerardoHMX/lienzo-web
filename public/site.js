@@ -89,6 +89,7 @@
     if (origTitle == null) origTitle = toEs(document.title);
     document.title = t(origTitle);
     syncControls();
+    syncWa();
     d.classList.remove('i18n-wait');
     if (/[?&]i18n-dump\b/.test(location.search)) {
       const pre = document.createElement('script');
@@ -175,9 +176,50 @@
       try { await navigator.share(d) } catch (e) { if (e.name !== 'AbortError') openMenu(btn, d) }
     } else openMenu(btn, d);
   };
+  /* ---------- contacto directo ----------
+     Los enlaces con data-wa están ocultos en el HTML: aquí reciben el número y el mensaje en el idioma de la página. */
+  const WHATSAPP = '34685855243';
+  // Mensaje según el valor de data-wa; sin valor, el general.
+  const MENSAJES = {
+    '': ['Hola, he visto tu web y quiero preguntarte por una página para ', "Hi, I've seen your website and I'd like to ask about a site for "],
+    negocio: ['Hola, quiero una web para mi negocio. Me dedico a ', "Hi, I'd like a website for my business. What I do is "],
+    renovar: ['Hola, quiero renovar la web que tengo. La dirección es ', "Hi, I'd like to redesign my current website. The address is "],
+    duda: ['Hola, tengo una duda: ', 'Hi, I have a question: ']
+  };
+  const waUrl = (tema = '') => `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(T(...MENSAJES[tema]));
+  const syncWa = () => document.querySelectorAll('[data-wa]').forEach(a => { a.href = waUrl(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false });
+
+  // El botón flotante sobra mientras se ve otro bloque con WhatsApp, y en el pie taparía los enlaces.
+  document.addEventListener('DOMContentLoaded', () => {
+    const fijo = document.querySelector('.wa'), vistos = new Set();
+    if (!fijo) return;
+    const waIo = new IntersectionObserver(es => {
+      es.forEach(e => vistos[e.isIntersecting ? 'add' : 'delete'](e.target));
+      fijo.style.visibility = vistos.size ? 'hidden' : '';
+    });
+    document.querySelectorAll('.chat,.habla,#contacto,footer').forEach(x => waIo.observe(x));
+  });
+
+  /* ---------- estadísticas ----------
+     Solo suma uno a un total diario en FeedbackHub: ni cookies, ni identificadores, ni respuestas. Una vez por página. */
+  const STATS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://feedback-hub.lienzoweb.workers.dev';
+  const counted = new Set();
+  const count = type => {
+    if (counted.has(type)) return;
+    counted.add(type);
+    fetch(STATS + '/v1/event', { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+      body: JSON.stringify({ site: 'tuwebapp.es', widget: 'web', type, theme: 'white', lang }) }).catch(() => {});
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    if (a.href.startsWith('https://wa.me/' + WHATSAPP)) count('whatsapp');
+    else if (/^mailto:contacto@/i.test(a.href)) count('email');
+  });
   const css = document.createElement('style');
   css.textContent = '.shm{position:fixed;z-index:100;min-width:200px;display:grid;padding:6px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(10,14,60,.45)}' +
     '.shm a,.shm button{display:block;width:100%;text-align:left;padding:10px 14px;border:0;border-radius:9px;background:none;color:inherit;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}' +
+    '.wa{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#0b7a4b;color:#fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}.wa[hidden]{display:none}.wa:hover{background:#075c38}.wa:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}.wa svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media print{.wa{display:none}}' +
     '.shm a:hover,.shm button:hover,.shm a:focus-visible,.shm button:focus-visible{background:var(--soft);outline:none}';
   document.head.append(css);
 
@@ -198,5 +240,5 @@
   sysDark.addEventListener('change', syncControls);
   document.addEventListener('DOMContentLoaded', apply);
 
-  window.LW = { lang: () => lang, t, T: (es, en) => lang === 'en' ? en : es, onLang: fn => listeners.push(fn), apply };
+  window.LW = { lang: () => lang, t, T: (es, en) => lang === 'en' ? en : es, onLang: fn => listeners.push(fn), apply, waUrl, count };
 })();

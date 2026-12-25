@@ -110,7 +110,11 @@
   if (st.path) st.i = Math.min(Math.max(0, st.i | 0), steps().length - 1); // el resumen se vuelve a pedir: faltan nombre y correo
   const shown = id => !Q[id].when || Q[id].when(st.a);
   const fields = () => steps().flatMap(s => s.f).filter(shown);
-  const go = (path, i) => { sent = null; st.path = path; st.i = i; save(); history.pushState({ path, i }, ''); render(true) };
+  const go = (path, i) => {
+    if (path && !st.path) LW.count('start');
+    if (path && i === PATHS[path].steps.length) LW.count('summary');
+    sent = null; st.path = path; st.i = i; save(); history.pushState({ path, i }, ''); render(true);
+  };
   history.replaceState({ path: st.path, i: st.i }, '');
   addEventListener('popstate', e => { if (!e.state || !('path' in e.state)) return; sent = null; st.path = e.state.path; st.i = e.state.i; save(); render(true) });
 
@@ -225,6 +229,11 @@
     a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>');
     return a;
   };
+  const whats = () => {
+    const a = el('a', { class: 'path', href: LW.waUrl(), target: '_blank', rel: 'noopener noreferrer' }, el('span', {}, el('strong', {}, LW.T('Prefiero WhatsApp', "I'd rather use WhatsApp")), el('span', {}, LW.T('Me escribes y lo hablamos, sin rellenar nada.', 'Message me and we can talk, with nothing to fill in.'))));
+    a.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24" aria-hidden="true">${IC['Botón de WhatsApp']}</svg>`);
+    return a;
+  };
   // Salir a mitad
   const exit = () => {
     const a = el('a', { class: 'volver', href: 'index.html' });
@@ -249,7 +258,7 @@
           const b = el('button', { type: 'button', class: 'path', onclick: () => go(k, 0) }, el('span', {}, el('strong', {}, L(p.t)), el('span', {}, L(p.h))));
           b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
           return b;
-        }), home()));
+        }), whats(), home()));
     } else if (step) {
       const kids = step.f.map(id => { const f = field(id); f.hidden = !shown(id); return f });
       if (step.consent) {
@@ -280,7 +289,7 @@
         if (sendBtn.disabled) return;
         sendBtn.disabled = true; msg.textContent = LW.T('Enviando…', 'Sending…');
         const correo = st.a.correo.trim(), r = await send();
-        if (r.ok) { sent = { correo, copia: r.copia }; st = { path: null, i: 0, a: {} }; consent = false; save(); history.replaceState({ path: null, i: 0 }, ''); return render(true) }
+        if (r.ok) { LW.count('sent'); sent = { correo, copia: r.copia }; st = { path: null, i: 0, a: {} }; consent = false; save(); history.replaceState({ path: null, i: 0 }, ''); return render(true) }
         sendBtn.disabled = false; mailBtn.hidden = false;
         msg.textContent = r.error === 'rate' ? LW.T('Has hecho varios envíos seguidos. Espera un minuto y vuelve a intentarlo.', 'You have sent several requests in a row. Wait a minute and try again.')
           : LW.T('No he podido enviar tu solicitud. Inténtalo otra vez o envíamela desde tu correo.', "I couldn't send your request. Try again or send it from your own email.");

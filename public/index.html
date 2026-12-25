@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tu web a precio de estudiante">
 <meta property="og:title" content="Tu web a precio de estudiante">
-<meta property="og:description" content="Soy estudiante de informática y creo webs modernas a precios muy económicos para emprendedores, estudiantes y proyectos que empiezan.">
+<meta property="og:description" content="Webs para negocios y proyectos que empiezan, en Málaga y en toda España. Presupuesto cerrado y sin compromiso.">
 <meta property="og:url" content="https://tuwebapp.es/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://tuwebapp.es/img/compartir.jpg?v=3">
@@ -18,6 +18,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tu web a precio de estudiante, con el logo: una W blanca con destellos naranjas">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://tuwebapp.es/#negocio","name":"Tu web a precio de estudiante","url":"https://tuwebapp.es/","image":"https://tuwebapp.es/img/compartir.jpg","logo":"https://tuwebapp.es/img/icon-512.png","description":"Diseño y desarrollo de páginas web para negocios, emprendedores y proyectos que empiezan, en Málaga y en toda España.","email":"contacto@tuwebapp.es","telephone":"+34685855243","priceRange":"Desde 60 €","address":{"@type":"PostalAddress","addressLocality":"Málaga","addressCountry":"ES"},"areaServed":[{"@type":"City","name":"Málaga"},{"@type":"Country","name":"España"}],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"16:00","closes":"23:00"}}
+</script>
 <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
@@ -25,8 +28,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest?v=2">
 <meta name="theme-color" content="#2b44ff">
-<script src="site.js?v=4"></script>
-<script src="i18n-en.js?v=29" defer></script>
+<script src="site.js?v=5"></script>
+<script src="i18n-en.js?v=30" defer></script>
 <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web.css?v=3">
@@ -37,13 +40,32 @@
    COLOUR white / night ink, cobalt #2b44ff dominant fields, coral #ff5a4e support, sun #ffd23f accent
    TYPE Unbounded 800 display + Inter text
    LAYOUT title across the top, windows beneath full width; demos: notes left, window right; phone: stacked */
-.hero{padding-bottom:0}
+.hero{padding-bottom:0;padding-top:0}
 .hero{--gap:clamp(28px,4vw,48px)}
-.hero .top{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) auto minmax(0,1fr);gap:32px;align-items:end}
-.mascota{display:block;width:172px;height:270px;margin-bottom:-3px}
-@media(max-width:1250px){.hero .top{grid-template-columns:minmax(0,1fr)}.mascota{position:absolute;right:0;bottom:0;width:102px;height:160px}.hero .cta{padding-right:118px}}
-@media(max-width:640px){.mascota{width:75px;height:118px;margin-bottom:-1px}.hero .cta{flex-direction:column;align-items:flex-start;padding-right:85px}}
-.hero .lead{font-size:18px;color:var(--mute);max-width:44ch}
+.portada{background:#121429;display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);--lado:max(5vw,16px,(100vw - 1240px)/2)}
+.lema{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,5.5vw,84px) 5vw clamp(36px,5.5vw,84px) var(--lado);color:#fff}
+.lema h1{font-size:clamp(26px,4.4vw,60px)}
+.precio{margin-top:20px;font:600 clamp(19px,1.8vw,24px)/1.2 Unbounded,Inter,sans-serif;color:#FF8500}
+.lema .lead{margin-top:14px;font-size:18px;max-width:44ch;color:#dcdef5}
+.lema .cta{margin-top:26px}.lema .btn{min-height:48px}.lema .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.charla{display:grid;grid-template-columns:minmax(0,350px) auto;justify-content:center;align-content:center;align-items:end;gap:18px;padding:clamp(28px,4vw,56px) var(--lado) clamp(28px,4vw,56px) 3vw}
+.charla img{flex:none}
+.chat{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:22px;background:#fff;color:#121429;box-shadow:0 22px 40px -20px rgba(0,0,0,.6)}
+.chat h2{font-size:19px;font-weight:600}
+.hola{padding:12px 16px;border-radius:16px 16px 16px 4px;background:#eef0ff}
+.op{align-self:flex-end;display:flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:16px 16px 4px 16px;background:#d7f5e3;font-weight:600;text-decoration:none}
+.op:hover{background:#bfecd1}.op:focus-visible,.chat a:focus-visible,.verde:focus-visible{outline-color:var(--blue)}
+.verde{background:#0b7a4b;min-height:48px;padding-inline:10px}.verde:hover{background:#075c38}
+.btn[data-wa] svg{flex:none;width:26px;height:26px}
+.op[hidden],.verde[hidden]{display:none}
+.hora{font-size:14px;color:#50536e}.hora a{font-weight:600}
+.quien{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,380px);gap:28px 56px;align-items:center}
+.quien .sub{margin-top:14px;font-size:17px;max-width:48ch;color:var(--mute)}
+.habla{display:grid;gap:16px;padding:22px 24px;border-radius:18px;background:var(--bg);border:1.5px solid var(--line)}
+.habla dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.habla dt{color:var(--mute)}.habla dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:1000px){.quien{grid-template-columns:auto minmax(0,1fr)}.habla{grid-column:1/-1}}
+@media(max-width:900px){.portada{grid-template-columns:minmax(0,1fr)}.lema{padding-right:max(5vw,16px)}.lema h1{font-size:clamp(26px,8vw,56px)}.charla{padding-inline:max(5vw,16px);padding-top:0}}
+@media(max-width:520px){.charla{grid-template-columns:minmax(0,1fr)}.charla img{display:none}.quien{gap:20px}.quien>img{width:84px;height:149px}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .fan{position:relative;height:clamp(240px,34vw,420px);margin-top:14px;background:var(--blue);border-radius:28px 28px 0 0;overflow:hidden}
 .fan a{position:absolute;bottom:-30px;width:clamp(150px,24vw,300px);aspect-ratio:4/3.4;border-radius:14px;background:var(--win);box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 30px -12px rgba(0,0,30,.45);overflow:hidden;text-decoration:none;transition:filter .2s}
@@ -214,6 +236,8 @@
 .contact dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
 .contact dt{opacity:.75}.contact dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .contact dd a{color:#fff}
+.directo{margin-top:24px}.directo .btn{background:#fff;color:#121429}.directo .btn:hover{background:#eef0ff}.directo .btn[hidden]{display:none}
+.mas summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:light-dark(var(--blue),#9eaaff);cursor:pointer}.mas[open]{display:grid;gap:14px}
 .ok a{color:var(--blue);font-weight:700}
 form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
 label{font-weight:600;font-size:14px;display:grid;gap:6px}
@@ -251,20 +275,41 @@ form{position:relative}
   <button class="tg" type="button" id="mb" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
 </nav>
 
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div class="top">
-      <h1>Tu web, a precio de estudiante</h1>
-      <img class="mascota" src="img/mascota.svg" alt="" width="172" height="270">
-      <div>
-        <p class="lead">Soy estudiante de informática en Málaga y creo webs modernas a precios muy económicos. Tú consigues tu web; yo, proyectos reales para mi portfolio. Pensado para negocios, emprendedores, estudiantes y proyectos que están empezando.</p>
-        <div class="cta"><a class="btn" href="presupuesto.html">Quiero mi web</a><a class="btn alt" href="#trato">Cómo funciona el trato</a></div>
-      </div>
+<header id="top">
+  <div class="portada">
+    <div class="lema">
+      <h1>Webs para negocios y proyectos que empiezan</h1>
+      <p class="precio">A precio de estudiante</p>
+      <p class="lead">Diseño y publico tu web para que te encuentren y te escriban. Presupuesto cerrado y sin compromiso, en Málaga y en toda España.</p>
+      <div class="cta"><a class="btn" href="presupuesto.html">Pide presupuesto</a><a class="btn alt" href="ejemplos.html">Encargos reales que puedes visitar</a></div>
     </div>
+    <div class="charla">
+      <div class="chat">
+        <h2>¿Qué necesitas?</h2>
+        <p class="hola">Hola, elige una y se abre WhatsApp con el mensaje ya escrito.</p>
+        <a class="op" data-wa="negocio" hidden>Una web para mi negocio</a>
+        <a class="op" data-wa="renovar" hidden>Renovar la web que tengo</a>
+        <a class="op" data-wa="duda" hidden>Tengo una duda</a>
+        <a class="btn verde" data-wa hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Escríbeme por WhatsApp</a>
+        <p class="hora">Todos los días, de 16:00 a 23:00. También en <a href="mailto:contacto@tuwebapp.es" target="_blank" rel="noopener">contacto@tuwebapp.es</a></p>
+      </div>
+      <img src="img/mascota-movil.svg" alt="" width="124" height="195">
+    </div>
+  </div>
+  <div class="band hero"><div class="wrap">
     <p class="leyenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5.5 1.2A2 2 0 0 1 19 13.5l-1 5a3 3 0 0 1-3 2.5h-3a4 4 0 0 1-3-1.5L5.5 15a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg><span>Ocho ideas de webs animadas. Pulsa cualquiera para abrirla en la página «Inspírate».</span></p>
     <div class="fan" id="fan" aria-label="Ejemplos de webs animadas"></div>
-  </div>
+  </div></div>
 </header>
+
+<section class="band" id="quien" style="background:var(--soft)">
+  <div class="wrap quien rv">
+    <img src="img/mascota-saludo.svg" alt="" width="112" height="198">
+    <div><h2>Quién hace tu web</h2><p class="sub">Soy estudiante de informática en Málaga. Hablas siempre conmigo: yo la diseño, la programo y la publico.</p></div>
+    <div class="habla"><h3>Habla conmigo</h3><a class="btn verde" data-wa hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Escríbeme por WhatsApp</a>
+      <dl><dt>Correo</dt><dd><a href="mailto:contacto@tuwebapp.es" target="_blank" rel="noopener">contacto@tuwebapp.es</a></dd><dt>Horario</dt><dd>Todos los días, de 16:00 a 23:00</dd></dl></div>
+  </div>
+</section>
 
 <section class="band" id="trato">
   <div class="wrap trato">
@@ -582,12 +627,13 @@ form{position:relative}
 </section>
 
 <!-- Sección oculta hasta publicar en Cloudflare: quita «hidden» para mostrarla. -->
-<section class="band contact" id="contacto" hidden>
+<section class="band contact" id="contacto">
   <div class="wrap">
     <div class="rv">
       <h2>¿Tienes algo entre manos? Cuéntamelo</h2>
       <p class="lead">Una web nueva, renovar la que ya tienes o hacerle cambios: escríbeme y te preparo una propuesta con presupuesto, sin compromiso.</p>
-      <ol class="after"><li>Me cuentas tu idea con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
+      <ol class="after"><li>Me cuentas tu idea por WhatsApp, con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
+      <p class="directo"><a class="btn" data-wa hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Escríbeme por WhatsApp</a></p>
       <dl><dt>Correo</dt><dd><a href="mailto:contacto@tuwebapp.es" target="_blank" rel="noopener">contacto@tuwebapp.es</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>Málaga, y en remoto para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
     </div>
     <form id="f" class="rv" novalidate>
@@ -595,28 +641,30 @@ form{position:relative}
         <label for="fn">Nombre<input id="fn" name="nombre" autocomplete="name" maxlength="80" required></label>
         <label for="fe">Correo<input id="fe" name="correo" type="email" maxlength="120" autocomplete="email" required></label>
       </div>
-      <label for="ft">¿Qué necesitas?<select id="ft" name="necesidad"><optgroup label="Una web nueva"><option>Página de presentación</option><option>Web de empresa</option><option>Tienda online</option><option>Reservas y citas</option><option>Catálogo o menú digital</option><option>Portfolio</option><option>Web personal o CV</option><option>Eventos e inscripciones</option><option>Sistema a medida</option></optgroup><optgroup label="Ya tengo web"><option>Renovar mi web actual</option><option>Cambios o secciones nuevas en una web que me hiciste tú</option></optgroup><option>Aún no lo sé, necesito consejo</option></select></label>
+      <label for="ft">¿Qué necesitas?<select id="ft" name="necesidad"><optgroup label="Una web nueva"><option>Página de presentación</option><option>Web de empresa</option><option>Tienda online</option><option>Reservas y citas</option><option>Catálogo o menú digital</option><option>Portfolio</option><option>Web personal o CV</option><option>Eventos e inscripciones</option><option>Sistema a medida</option></optgroup><optgroup label="Ya tengo web"><option>Renovar mi web actual</option><option>Cambios o secciones nuevas en una web que me hiciste tú</option></optgroup><option selected>Aún no lo sé, necesito consejo</option></select></label>
+      <label for="fm">Cuéntame tu idea<textarea id="fm" name="mensaje" maxlength="2000"></textarea></label>
+      <details class="mas"><summary>Añadir más detalles (opcional)</summary>
       <div class="two">
-        <label for="fp">¿Cómo prefieres pagar?<select id="fp" name="pago"><option>Pago único</option><option>Pago a plazos</option><option>Trabajo urgente</option><option>Mantenimiento mensual</option><option>Colaboración gratuita</option><option>Aún no lo sé</option></select></label>
-        <label for="fx">¿Con animaciones?<select id="fx" name="animaciones"><option>Sin animaciones, algo sencillo</option><option>Sí, me gustaron los ejemplos</option><option>Aún no lo sé, necesito consejo</option></select></label>
+        <label for="fp">¿Cómo prefieres pagar?<select id="fp" name="pago"><option>Pago único</option><option>Pago a plazos</option><option>Trabajo urgente</option><option>Mantenimiento mensual</option><option>Colaboración gratuita</option><option selected>Aún no lo sé</option></select></label>
+        <label for="fx">¿Con animaciones?<select id="fx" name="animaciones"><option>Sin animaciones, algo sencillo</option><option>Sí, me gustaron los ejemplos</option><option selected>Aún no lo sé, necesito consejo</option></select></label>
       </div>
       <label for="fw">Tu web actual, si tienes<input id="fw" name="web_actual" type="url" maxlength="200" inputmode="url" placeholder="https://"></label>
-      <label for="fm">Cuéntame tu idea<textarea id="fm" name="mensaje" maxlength="2000"></textarea></label>
+      </details>
       <label class="chk" for="fc"><input id="fc" name="consentimiento" type="checkbox" value="si" required><span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que use mis datos solo para responder a mi consulta.</span></label>
       <div class="trap" aria-hidden="true"><label for="fh">Website</label><input id="fh" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="renderedAt" id="fr">
-      <button class="btn" type="submit" id="fs">Pedir presupuesto</button>
+      <button class="btn" type="submit" id="fs">Enviar mensaje</button>
       <p class="ok" id="ok" role="status"></p>
       <p class="gdpr">Responsable: titular de esta web (ver <a href="aviso-legal.html">aviso legal</a>). Finalidad: responder a tu consulta y enviarte un presupuesto. No cedo tus datos a terceros. Puedes acceder a ellos, corregirlos o borrarlos escribiéndome. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
     </form>
   </div>
 </section>
 
-<footer class="band" style="padding-block:28px">
+<footer class="band" style="padding-block:14px">
   <span>Tu web a precio de estudiante</span>
-  <div class="fl"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">GitHub</a><button class="lnk" type="button" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
-  <span>Los negocios de «Inspírate» y del antes y después son ficticios.</span>
+  <div class="fl"><a href="mailto:contacto@tuwebapp.es" target="_blank" rel="noopener">contacto@tuwebapp.es</a><a data-wa hidden>WhatsApp</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">GitHub</a><button class="lnk" type="button" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button></div>
 </footer>
+<a class="wa" data-wa hidden aria-label="Escríbeme por WhatsApp" title="Escríbeme por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
 
 <script src="web.js?v=1"></script>
 <script>
@@ -721,12 +769,12 @@ f.addEventListener('submit',async e=>{e.preventDefault();const name=$v('fn'),mai
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
   try{const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(f),signal:ctl.signal});
     const j=await r.json().catch(()=>({}));
-    if(r.ok&&j.ok){f.reset();fr.value=Date.now();say(T(`¡Gracias, ${name}! Tu mensaje ya me ha llegado. Te contestaré a ${mail} lo antes posible.`,`Thanks, ${name}! Your message has arrived. I'll reply to ${mail} as soon as I can.`))}
+    if(r.ok&&j.ok){LW.count('message');f.reset();fr.value=Date.now();say(T(`¡Gracias, ${name}! Tu mensaje ya me ha llegado. Te contestaré a ${mail} lo antes posible.`,`Thanks, ${name}! Your message has arrived. I'll reply to ${mail} as soon as I can.`))}
     else if(r.status===422){say(T('Revisa los datos del formulario: hay algún campo incompleto o no válido.','Please check the form: a field is missing or not valid.'))}
     else throw new Error('envío '+r.status)}
   catch(err){const body=`Nombre: ${name}\nCorreo: ${mail}\nNecesito: ${$v('ft')}\nForma de pago: ${$v('fp')}\nAnimaciones: ${$v('fx')}\nWeb actual: ${$v('fw')||'No tengo'}\n\n${$v('fm')}`;
     say(T('No he podido enviarlo desde aquí. Puedes mandármelo desde tu correo con un clic:','I couldn\'t send it from here. You can send it from your own email in one click:'),`mailto:${MAIL}?subject=${encodeURIComponent('Presupuesto web: '+$v('ft'))}&body=${encodeURIComponent(body)}`)}
-  finally{clearTimeout(timer);fs.disabled=false;fs.textContent=T('Pedir presupuesto','Request a quote')}});
+  finally{clearTimeout(timer);fs.disabled=false;fs.textContent=T('Enviar mensaje','Send message')}});
 /* idioma: refrescar textos generados por código */
 LW.onLang(()=>{filtrar();copyOk.textContent='';ok.textContent='';ok.classList.remove('on');req()});
 }

@@ -34,4 +34,7 @@ Hacer un video con HyperFrames.
 
 - [x] Dar de alta tuwebapp.es en Google Search Console (24 de diciembre de 2026).
 - [x] Confirmar en Search Console que `sitemap.xml` figura como «Correcto» y que la portada está indexada.
+- [ ] Al publicar: desplegar antes FeedbackHub (API y panel) y activar Cloudflare Web Analytics en tuwebapp.es sin excluir a los visitantes de la UE. Privacidad y Cookies ya lo explican.
+- [ ] Pedir una o dos frases a los clientes, con permiso para publicarlas.
+- [ ] Páginas por tipo de cliente para Google, por ejemplo talleres, restaurantes y colegios.
 - [ ] Retirar GitHub Pages cuando pase el margen por las copias en caché del widget (los proyectos se migraron el 24 de diciembre de 2026).

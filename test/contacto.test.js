@@ -48,7 +48,7 @@ test('las opciones del servidor coinciden con las del formulario', () => {
     const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
     for (const [id, key] of [['ft', 'necesidad'], ['fp', 'pago'], ['fx', 'animaciones']]) {
         const select = html.match(new RegExp(`<select id="${id}"[^>]*>([\\s\\S]*?)</select>`))[1];
-        const options = [...select.matchAll(/<option>(.*?)<\/option>/g)].map((m) => m[1]);
+        const options = [...select.matchAll(/<option(?: selected)?>(.*?)<\/option>/g)].map((m) => m[1]);
         assert.deepEqual(options, OPTIONS[key], `opciones de ${key}`);
     }
 });
