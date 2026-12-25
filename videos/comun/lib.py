@@ -17,6 +17,9 @@ def idioma(archivo):
     for a in ['meta.json','package.json']: open(f'{D}/{a}','w').write(open(f'{aqui}/{a}').read().replace(f'"{n}"',f'"{n}-en"'))
     return L,D,lambda es,en:en
 MARCA_EN=('Your website','at a student','price');LLAMADA_EN='Get your quote'
+# segunda línea de la llamada: dirección de la web y dónde está el enlace al publicarlo en redes
+bio=lambda donde:f'<p id="bio"><b>tuwebapp.es</b> · {donde}</p>'
+BIO,BIO_EN='Enlace en la bio','Link in bio'
 def credito(L,pista): return f'Música: «{pista}», Kevin MacLeod (incompetech.com), CC BY 4.0' if L=='es' else f'Music: “{pista}”, Kevin MacLeod (incompetech.com), CC BY 4.0'
 P={'alegria':(972,1158,900),'atencion-cliente':(841,1239,820),'brazo-extendido':(607,1288,960),'confianza':(501,1384,1000),'movil':(759,1191,800),'pensando':(419,1199,900),'perfil':(523,1438,960),'pulgar-arriba':(486,1200,900),'regalo':(454,1224,920),'relajado':(944,1321,860),'saludo':(676,1192,700),'senalando-abajo':(530,1088,900),'senalando-arriba':(588,1245,820),'senalando-derecha':(715,1089,900),'sorprendido':(434,1196,900),'trabajando':(878,1193,760),'trato-cerrado':(637,1203,900)}
 def pose(i,n,cx,bottom,h=None,extra=''):
@@ -43,9 +46,9 @@ class Film:
         s.secs+=f'<section id="{i}" class="clip esc" data-start="{s.t(a)}" data-duration="{round((s.dur if b>=s.beats else s.t(b+1))-s.t(a),3)}" data-track-index="{1+z%2}" data-track-kind="graphics" data-beat style="z-index:{z}">{html}</section>\n'
     def son(s,i,f,b,dur,vol,ms=0):
         s.sfx.append(f'<audio id="{i}" class="clip" src="assets/sfx/{f}.mp3" data-start="{max(0,round(s.t(b)+.033-LEAD[f],3))}" data-duration="{dur}" data-media-start="{ms}" data-track-index="{9+len(s.sfx)%2}" data-volume="{vol}"></audio>\n')
-    def cierre(s,S,credito,marca=('Tu web','a precio de','estudiante'),llamada='Pide tu presupuesto'):
+    def cierre(s,S,credito,marca=('Tu web','a precio de','estudiante'),llamada='Pide tu presupuesto',donde=BIO):
         W='<svg id="logo" viewBox="4 1.5 27 27" aria-hidden="true"><path id="w" d="M6 12 10.4 25 15 16 19.6 25 24 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path id="r1" d="M21.5 8 23.5 3.5" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/><path id="r2" d="M26.4 9.6 29.5 7.8" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/></svg>'
-        s.sec('fin',S,S+8,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+f'<p id="t6" class="blanco marca">'+'<br>'.join(f'<span>{m}</span>' for m in marca)+f'</p><p id="cta" data-var-text="llamada">{llamada}</p><p id="cred" data-var-text="credito">{credito}</p>'+pose('m8','saludo',540,1890,590),20)
+        s.sec('fin',S,S+8,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+f'<p id="t6" class="blanco marca">'+'<br>'.join(f'<span>{m}</span>' for m in marca)+f'</p><p id="cta" data-var-text="llamada">{llamada}</p>{bio(donde)}<p id="cred" data-var-text="credito">{credito}</p>'+pose('m8','saludo',540,1890,520),20)
         for a in [('logo-cae','impact-bass-2',S+1,.8,.18),('destello1','pop',S+1.5,.6,.6),('destello2','pop',S+2,.6,.55),('brillo','sparkle',S+4,1.6,.55)]: s.son(*a)
         return f'''
 // cierre común (idéntico en los tres videos)
@@ -54,7 +57,7 @@ tl.fromTo('#g6',{{clipPath:'circle(0px at 500px 1000px)'}},{{clipPath:'circle(17
   .fromTo('#logo',{{y:-900}},{{y:0,duration:.3,ease:'power3.in'}},t(S+1)-.3).to('#logo',{{scaleY:.82,scaleX:1.1,transformOrigin:'50% 88%',duration:.06}},t(S+1)).to('#logo',{{scaleY:1,scaleX:1,duration:.5,ease:'elastic.out(1,.4)'}},t(S+1)+.06);
 [['#r1',S+1.5],['#r2',S+2]].forEach(([q,b])=>tl.fromTo(q,{{scale:0,transformOrigin:'0% 100%'}},{{scale:1,duration:.4,ease:'back.out(2.6)'}},t(b)));
 tl.fromTo('#t6 span',{{opacity:0,filter:'blur(8px)'}},{{opacity:1,filter:'blur(0px)',duration:.16,stagger:t(.5),ease:'power2.out'}},t(S+2.5))
-  .fromTo('#m8',{{y:900}},{{y:0,duration:.42,ease:'back.out(1.1)'}},t(S+3)-.1).fromTo('#cta',{{scaleX:0}},{{scaleX:1,duration:.3,ease:'back.out(1.6)'}},t(S+4)-.05).fromTo('#cred',{{opacity:0}},{{opacity:1,duration:.3}},t(S+1.8));
+  .fromTo('#m8',{{y:900}},{{y:0,duration:.42,ease:'back.out(1.1)'}},t(S+3)-.1).fromTo('#cta',{{scaleX:0}},{{scaleX:1,duration:.3,ease:'back.out(1.6)'}},t(S+4)-.05).fromTo('#bio',{{opacity:0,y:24}},{{opacity:1,y:0,duration:.25,ease:'power2.out'}},t(S+4.5)).fromTo('#cred',{{opacity:0}},{{opacity:1,duration:.3}},t(S+1.8));
 hop('#m8',S+4,30);hop('#m8',S+6,30);}}
 '''
 CSS='''
@@ -78,7 +81,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#2b44ff}
 #logo{position:absolute;left:320px;top:290px;width:440px;height:440px;overflow:visible}
 .marca{position:absolute;left:0;right:0;top:748px;text-align:center;font:800 80px/1.06 Unbounded;letter-spacing:-.02em}.marca span{display:inline-block}
 #cta{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:1034px;padding:22px 40px 24px;border-radius:99px;background:#ffd23f;color:#121429;font:700 46px/1 InterWeb;white-space:nowrap;transform-origin:50% 50%}
-#cred{position:absolute;left:190px;top:1150px;width:700px;text-align:center;font:600 28px/1.3 InterWeb;color:#fff}
+#bio{position:absolute;left:0;right:0;top:1146px;text-align:center;font:700 40px/1.15 InterWeb;color:#fff;white-space:nowrap}#bio b{color:#ffd23f}
+#cred{position:absolute;left:190px;top:1206px;width:700px;text-align:center;font:600 28px/1.3 InterWeb;color:#fff}
 .cont{position:absolute;left:0;right:0;height:1920px}
 /* web de ejemplo dentro de una ventana: todo se mide con el tamaño de su pantalla, para que nunca se desborde */
 .mini{position:absolute;left:0;right:0;top:78px;bottom:0;container-type:size;background:var(--a);--a:#fff;--b:#2b44ff;--c:#ffd23f;--d:#121429;--r:24px;color:var(--d);overflow:hidden}

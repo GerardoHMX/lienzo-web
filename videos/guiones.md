@@ -10,7 +10,7 @@ Estado: **aprobados** el 21 de diciembre de 2026.
 - Efectos de sonido solo cuando algo ocurre en pantalla.
 - Nada importante arriba, abajo ni a la derecha, donde las aplicaciones ponen sus botones.
 - La mascota cambia de pose en el golpe, con un pequeño salto o estirón; nunca aparece sin más.
-- Cierre común de 4 segundos: la «W» cae, sus destellos saltan y se escribe «Tu web a precio de estudiante». Queda sitio para «Pide tu presupuesto. Enlace en la bio» cuando haya dominio.
+- Cierre común de 4 segundos: la «W» cae, sus destellos saltan y se escribe «Tu web a precio de estudiante». Debajo, «Pide tu presupuesto» y «tuwebapp.es · Enlace en la bio».
 - Todos los datos salen de la web. No aparece Motobox ni nombres de alumnos.
 
 ## 1. Tu página a precio de estudiante (24 s)

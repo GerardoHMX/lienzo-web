@@ -4,8 +4,8 @@
 
 Empezar con un botón de compra en modo de pruebas.
 
-- [ ] Crear una cuenta de Stripe y usar el modo de pruebas (tarjetas falsas, sin dinero real).
-- [ ] Hacer un botón «Comprar» con un enlace de pago de Stripe, sin programar.
+- [x] Crear una cuenta de Stripe. La tarjeta del café ya cobra con enlaces de pago reales.
+- [ ] Hacer un botón «Comprar» de muestra con un enlace de pago de Stripe, en modo de pruebas.
 - [ ] Crear una tienda de demostración para los ejemplos, con carrito y pago de prueba.
 - [ ] Añadir los pagos en línea a la pregunta «¿Qué puedo incluir en mi web?».
 
@@ -26,6 +26,11 @@ Hacer un video con HyperFrames.
   2. Proceso y precios.
   3. El trato y el servicio.
 - [ ] Preparar más poses: saltando, señalando hacia arriba, sorprendida, pensando, pulgar arriba y dando la mano.
-- [ ] Añadir el cierre «Pide tu presupuesto. Enlace en la bio» cuando haya dominio. Los publican compañeros de clase.
+- [x] Añadir el cierre «Pide tu presupuesto. tuwebapp.es · Enlace en la bio» a los seis videos, en español e inglés. Los publican compañeros de clase.
 - [ ] Pueden salir los proyectos propios, el torneo y la rifa.
 - [ ] Separar brazos, piernas y ojos si la mascota va a caminar, parpadear o moverse por partes.
+
+## Web y alojamiento
+
+- [ ] Dar de alta tuwebapp.es en Google Search Console y enviar `sitemap.xml`.
+- [ ] Retirar GitHub Pages cuando pase el margen por las copias en caché del widget (los proyectos se migraron el 24 de diciembre de 2026).

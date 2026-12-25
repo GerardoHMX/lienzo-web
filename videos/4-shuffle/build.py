@@ -51,7 +51,7 @@ N4=n
 sec('p4',40,FIN+1,zona('z4',f'<h2 class="tit4 blanco">{h4}</h2>'),12,5)
 
 CRED=credito(L,'Electrodoodle')
-jsfin=f.cierre(FIN,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
+jsfin=f.cierre(FIN,CRED,*x((),(MARCA_EN,LLAMADA_EN,BIO_EN)))
 
 # sonido: aterrizaje, cada cambio de texto y lo que pasa en pantalla
 for a in [('aterriza','impact-bass-1',1,.8,.2),('t1','whoosh',2,.55,.4),('t1b','pop',4,.5,.45),

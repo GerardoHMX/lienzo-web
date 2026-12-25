@@ -25,7 +25,7 @@ f.sec('s3',40,58,'<div class="fondo amarilloF"></div><h2 id="t3" class="tit cen"
 # 4. a tu ritmo
 f.sec('s4',58,66,'<div class="fondo suave"></div><h2 id="t4" class="tit cen" style="top:220px;font-size:76px">'+x('<span>¿No puedes</span><br><span>pagarlo todo</span><br><span>ahora?</span>','<span>Can’t pay</span><br><span>it all</span><br><span>right now?</span>')+'</h2><div id="barra4">'+''.join(f'<i id="q{k}"><b>{k+1}</b></i>' for k in range(6))+'</div><p id="t4b" class="sub cen" style="top:770px"><b style="font-family:Unbounded;font-size:64px;color:#2b44ff">'+x('A tu ritmo</b><br>hasta 6 meses, sin intereses','At your own pace</b><br>up to 6 months, interest-free')+'</p>'+pose('m11','relajado',540,1690,640),4,0)
 CRED=credito(L,'Ether Disco')
-jsfin=f.cierre(66,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
+jsfin=f.cierre(66,CRED,*x((),(MARCA_EN,LLAMADA_EN,BIO_EN)))
 for a in [('raya','whoosh',2,.55,.5),('p1','pop',4,.5,.35),('p2','pop',5,.5,.32),('p3','pop',6,.5,.35),('p4','pop',7,.5,.32),
  ('paso1','whoosh-short',8,.55,.45),('chat1','notification',9,.6,.35),('chat2','notification',10.5,.6,.3),('chat3','notification',12,.6,.35),
  ('paso2','whoosh',16,.55,.45),('opcion','click',20,.35,.7),('paso3','whoosh-short',24,.55,.45),('d1','click-soft',25,.35,.7),('d2','click-soft',26,.35,.7),('d3','click-soft',27,.35,.7),

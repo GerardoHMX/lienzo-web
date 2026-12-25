@@ -39,7 +39,7 @@ f.sec('s6',40,48,'<div class="fondo" style="background:#121429"></div>'+cen('t60
 # 7. ¿trato hecho?
 f.sec('s7',48,56,'<div class="fondo amarilloF"></div>'+cen('t7',x('<span>¿Trato</span> <span>hecho?</span>','<span>Is it</span> <span>a deal?</span>'),250,x(100,92))+venn('v7',800,280,390,690,TU,YO,x('¡Sí!','Yes!'),64)+pose('m7','trato-cerrado',1080-ancho('trato-cerrado',620)/2,PIES+20,620),7,0)
 CRED=credito(L,'Aurea Carmina')
-jsfin=f.cierre(56,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
+jsfin=f.cierre(56,CRED,*x((),(MARCA_EN,LLAMADA_EN,BIO_EN)))
 for a in [('golpe1','impact-bass-1',1,.8,.18),('tu','whoosh',4,.55,.45),('yo','whoosh-short',8,.55,.45),('choque','impact-bass-1',12,.9,.24),('lente','pop',12.5,.5,.4),
  ('regalo','whoosh-short',20,.55,.4),('abre','pop',24,.5,.5)]+[(f'it{k}','whoosh-short' if k%2 else 'whoosh',24+k*4,.55,.35) for k in range(1,4)]+[
  (f'color{k}','click-soft',25+k,.35,.7) for k in range(3)]+[('tel','pop',29,.5,.4)]+[(f'tecla{k}','key-press',32.5+k*.2,.25,.5) for k in range(5)]+[('resultado','pop',33.75,.5,.45),('sello','impact-bass-1',37,.8,.22),

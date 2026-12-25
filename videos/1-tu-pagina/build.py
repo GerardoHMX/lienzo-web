@@ -1,7 +1,7 @@
 # Genera index.html: los tiempos se escriben en golpes de la música (115 por minuto)
 # Español: python3 build.py · Inglés: python3 build.py en (sale en ../1-tu-pagina-en)
 import re,sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','comun'))
-from lib import idioma,credito,MARCA_EN,LLAMADA_EN
+from lib import idioma,credito,bio,MARCA_EN,LLAMADA_EN,BIO,BIO_EN
 L,D,x=idioma(__file__)
 DOM=x('tunegocio.es','yourbusiness.com');MARCA=x(('Tu web','a precio de','estudiante'),MARCA_EN);LLAMADA=x('Pide tu presupuesto',LLAMADA_EN);CRED=credito(L,'Disco con Tutti')
 FONDO=r'<div (?:id="[^"]*" )?class="fondo[^"]*"(?: style="[^"]*")?></div>'
@@ -27,7 +27,7 @@ body+=sec('s3',12,28,''.join(f'<div id="g{k}" class="fondo" style="background:{c
 body+=sec('s4',28,36,'<div class="fondo coralF"></div><div id="g4" class="fondo azul"></div><p id="t4a" class="tit blanco" style="top:300px;font-size:92px">'+x('Desde','From')+'</p><p id="num" class="blanco">'+x('<span id="n">0</span> €','€<span id="n">0</span>')+'</p><p id="t4c" class="sub blanco" style="top:800px">'+x('Web personal o CV','Personal site or CV')+'</p>'+pose('m6','senalando-arriba',500,1880,900),4)
 body+=sec('s5',36,40,'<div class="fondo" style="background:#eef0ff"></div><h2 id="t5" class="tit" style="font-size:96px">'+x('Hecha a<br>tu medida','Tailored<br>to you')+'</h2><div id="v5" class="ven" style="top:590px;height:800px">'+nav(DOM)+'<div id="web"><div class="w-n"><b>'+x('Tu negocio','Your business')+'</b><i></i><i></i></div><div class="w-h"><b>'+x('Hola,<br>soy yo','Hi, it’s<br>me')+'</b><span></span></div><div class="w-c"><i></i><i></i><i></i></div></div></div>'+pose('m7','pulgar-arriba',720,1890,620),5)
 W='<svg id="logo" viewBox="4 1.5 27 27" aria-hidden="true"><path id="w" d="M6 12 10.4 25 15 16 19.6 25 24 12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path id="r1" d="M21.5 8 23.5 3.5" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/><path id="r2" d="M26.4 9.6 29.5 7.8" stroke="#ff8500" stroke-width="2.7" stroke-linecap="round"/></svg>'
-body+=sec('s6',40,48,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+'<p id="t6" class="blanco marca">'+'<br>'.join(f'<span>{m}</span>' for m in MARCA)+'</p><p id="cta" data-var-text="llamada">'+LLAMADA+'</p><p id="cred" data-var-text="credito">'+CRED+'</p>'+pose('m8','saludo',540,1890,590),6)
+body+=sec('s6',40,48,'<div id="g6" class="fondo" style="background:#015273"></div>'+W+'<p id="t6" class="blanco marca">'+'<br>'.join(f'<span>{m}</span>' for m in MARCA)+'</p><p id="cta" data-var-text="llamada">'+LLAMADA+'</p>'+bio(x(BIO,BIO_EN))+'<p id="cred" data-var-text="credito">'+CRED+'</p>'+pose('m8','saludo',540,1890,520),6)
 au=f'<audio id="musica" class="clip" src="assets/bgm/disco-con-tutti.mp3" data-start="0" data-duration="{DUR}" data-track-index="8" data-volume="1" data-fade-out="1.4"></audio>\n'
 def sfx(i,f,b,lead,dur,vol,ms=0): return f'<audio id="{i}" class="clip" src="assets/sfx/{f}.mp3" data-start="{max(0,round(t(b)+.033-lead,3))}" data-duration="{dur}" data-media-start="{ms}" data-track-index="{9 if len(sfxs)%2==0 else 10}" data-volume="{vol}"></audio>\n'
 sfxs=[]
@@ -65,7 +65,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#2b44ff}
 .marca{position:absolute;left:0;right:0;top:748px;text-align:center;font:800 80px/1.06 Unbounded;letter-spacing:-.02em}.marca span{display:inline-block}
 #cta{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:1034px;padding:22px 40px 24px;border-radius:99px;background:#ffd23f;color:#121429;font:700 46px/1 InterWeb;white-space:nowrap;transform-origin:50% 50%}
 .cont{position:absolute;left:0;right:0;height:1920px}
-#cred{position:absolute;left:190px;top:1150px;width:700px;text-align:center;font:600 28px/1.3 InterWeb;color:#fff}
+#bio{position:absolute;left:0;right:0;top:1146px;text-align:center;font:700 40px/1.15 InterWeb;color:#fff;white-space:nowrap}#bio b{color:#ffd23f}
+#cred{position:absolute;left:190px;top:1206px;width:700px;text-align:center;font:600 28px/1.3 InterWeb;color:#fff}
 '''
 js='''
 const B=60/115,t=b=>b*B,tl=gsap.timeline({paused:true});
@@ -115,7 +116,7 @@ tl.fromTo('#g6',{clipPath:'circle(0px at 500px 1000px)'},{clipPath:'circle(1700p
   .fromTo('#logo',{y:-900},{y:0,duration:.3,ease:'power3.in'},t(41)-.3).to('#logo',{scaleY:.82,scaleX:1.1,transformOrigin:'50% 88%',duration:.06},t(41)).to('#logo',{scaleY:1,scaleX:1,duration:.5,ease:'elastic.out(1,.4)'},t(41)+.06);
 [['#r1',41.5],['#r2',42]].forEach(([s,b])=>tl.fromTo(s,{scale:0,transformOrigin:'0% 100%'},{scale:1,duration:.4,ease:'back.out(2.6)'},t(b)));
 tl.fromTo('#t6 span',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.16,stagger:t(.5),ease:'power2.out'},t(42.5))
-  .fromTo('#m8',{y:900},{y:0,duration:.42,ease:'back.out(1.1)'},t(43)-.1).fromTo('#cta',{scaleX:0},{scaleX:1,duration:.3,ease:'back.out(1.6)'},t(44)-.05).fromTo('#cred',{opacity:0},{opacity:1,duration:.3},t(41.8));
+  .fromTo('#m8',{y:900},{y:0,duration:.42,ease:'back.out(1.1)'},t(43)-.1).fromTo('#cta',{scaleX:0},{scaleX:1,duration:.3,ease:'back.out(1.6)'},t(44)-.05).fromTo('#bio',{opacity:0,y:24},{opacity:1,y:0,duration:.25,ease:'power2.out'},t(44.5)).fromTo('#cred',{opacity:0},{opacity:1,duration:.3},t(41.8));
 hop('#m8',44,30);hop('#m8',46,30);
 window.__timelines=window.__timelines||{};window.__timelines.main=tl;
 '''

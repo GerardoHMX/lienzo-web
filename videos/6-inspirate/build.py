@@ -91,7 +91,7 @@ sec('e4',64,88,'<div class="fondo amarilloF"></div>'+telefono('tel4',chat)+f'<di
 sec('e5',88,101,'<div class="fondo suave"></div>'+mascota('m5',0)+zona('z5',za,ZONA_H,'<h2 class="gr" style="font-size:92px">'+x('<span class="ren">Inspírate</span><span class="ren azulT">con 8 ideas</span></h2><p class="sub2">En la web, sección Inspírate</p>','<span class="ren">Get inspired</span><span class="ren azulT">by 8 ideas</span></h2><p class="sub2">On the website, “Get inspired” section</p>')+'')+telefono('tel5','<div style="position:absolute;inset:0;background:#2b44ff"></div>'),6,1)
 
 CRED=credito(L,'Deliberate Thought')
-jsfin=f.cierre(100,CRED,*x((),(MARCA_EN,LLAMADA_EN)))
+jsfin=f.cierre(100,CRED,*x((),(MARCA_EN,LLAMADA_EN,BIO_EN)))
 # sonido sutil: cambios de texto, cortes, burbujas
 son=[('cae','click-soft',1,.37,.25),('corte2','whoosh-short',8,.55,.25),('sube2','click-soft',9,.37,.22),('entra','whoosh',15.5,.55,.3)]
 son+=[(f'demo{j}','click-soft' if j%2 else 'whoosh-short',16+j*6,.37 if j%2 else .5,.2) for j in range(1,8)]

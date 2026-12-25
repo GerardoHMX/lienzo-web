@@ -78,7 +78,7 @@ for j,(i,a,html,_) in enumerate(pant):
     f.secs+=f'<section id="p_{i}" class="clip esc" data-start="{round(a,3)}" data-duration="{round(b-a,3)}" data-track-index="{4+j%2}" data-track-kind="graphics" style="z-index:60"><div class="zona{claro}" id="z_{i}">{html}</div></section>\n'
 f.secs+=f'<section id="llamada" class="clip esc" data-start="0" data-duration="{round(FIN+.45,3)}" data-track-index="3" data-track-kind="graphics" style="z-index:50"><div id="ven" style="left:{LEFT}px;top:{TOP}px;width:{CELDA}px;height:{CELDA}px"><img id="hoja" src="assets/sprite/videollamada.svg" alt="" style="width:{CELDA*4}px;height:{CELDA*2}px"></div></section>\n'
 
-jsfin=f.cierre(S,G['credito'],G['marca'],G['llamada'])
+jsfin=f.cierre(S,G['credito'],G['marca'],G['llamada'],BIO if L=='es' else BIO_EN)
 # sonido: un toque suave en cada cambio de pantalla, alternando dos sonidos
 for j,(i,a,_,_) in enumerate(pant[1:]): f.son(f's_{i}','pop' if j%2 else 'click-soft',a*2,.5 if j%2 else .37,.22 if j%2 else .32)
 f.son('aterriza','impact-bass-1',1,.8,.35)
