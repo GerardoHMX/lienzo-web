@@ -19,6 +19,7 @@ public/videos/                Videos para compartir (versión web, 720 px) y sus
 videos/N-*/build.py           Genera cada video: python3 build.py (español) o python3 build.py en (inglés)
 public/img/compartir.jpg     Imagen al compartir el enlace (1200 × 630)
 public/img/, favicon.ico     Favicones e iconos para móvil
+public/sitemap.xml, robots.txt  Páginas que debe encontrar Google; añade aquí las nuevas
 public/_headers              Permite a otros sitios usar las fuentes del widget (Cloudflare)
 public/widget/v1.js          Widget promocional para los demás sitios
 public/widget/demo.html      Página para probarlo y generar su etiqueta
