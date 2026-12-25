@@ -33,6 +33,7 @@ const DATOS = {
     fecha: ['La necesita', 'La necesitas', 'You need it'],
     dinero: ['Inversión', 'Inversión', 'Budget'],
     pago: ['Forma de pago', 'Forma de pago', 'Payment'],
+    descuento: ['Descuento del 10 %', 'Descuento del 10 %', '10% discount'],
     extras: ['Extras', 'Extras', 'Extras'],
 };
 

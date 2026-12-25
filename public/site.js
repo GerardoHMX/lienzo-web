@@ -196,6 +196,8 @@
     const waIo = new IntersectionObserver(es => {
       es.forEach(e => vistos[e.isIntersecting ? 'add' : 'delete'](e.target));
       fijo.style.visibility = vistos.size ? 'hidden' : '';
+      // «Opinar» (widget/v1.js) también se aparta del formulario y del pie
+      d.toggleAttribute('data-al-final', [...vistos].some(x => x.matches('#contacto,footer')));
     });
     document.querySelectorAll('.chat,.habla,#contacto,footer').forEach(x => waIo.observe(x));
   });

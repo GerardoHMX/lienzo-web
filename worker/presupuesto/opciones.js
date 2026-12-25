@@ -119,6 +119,9 @@ export const OPCIONES = {
         ['Colaboración gratuita', 'Free collaboration'],
         ['Aún no lo sé', 'Not sure yet'],
     ],
+    descuento: [
+        ['Sí, con una línea en el pie', 'Yes, with a line in the footer'],
+    ],
     extras: [
         ['Correo con tu dominio', 'Email with your domain'],
         ['Estadísticas de visitas', 'Visitor statistics'],
@@ -142,7 +145,7 @@ export const LIMITES = {
 
 /* Preguntas de cada camino. */
 export const CAMINOS = {
-    idea: ['dedicas', 'quien', 'idea', 'accion', 'urls', 'tengo', 'actual', 'material', 'fecha', 'dinero', 'pago', 'extras', 'nombre', 'correo', 'whatsapp', 'nota'],
-    saber: ['dedicas', 'quien', 'tipo', 'secciones', 'contacto', 'funciones', 'estilo', 'tengo', 'actual', 'material', 'fecha', 'dinero', 'pago', 'extras', 'nombre', 'correo', 'whatsapp', 'nota'],
-    sorpresa: ['dedicas', 'quien', 'evitar', 'tengo', 'actual', 'material', 'fecha', 'dinero', 'pago', 'extras', 'nombre', 'correo', 'whatsapp', 'nota'],
+    idea: ['dedicas', 'quien', 'idea', 'accion', 'urls', 'tengo', 'actual', 'material', 'fecha', 'dinero', 'pago', 'descuento', 'extras', 'nombre', 'correo', 'whatsapp', 'nota'],
+    saber: ['dedicas', 'quien', 'tipo', 'secciones', 'contacto', 'funciones', 'estilo', 'tengo', 'actual', 'material', 'fecha', 'dinero', 'pago', 'descuento', 'extras', 'nombre', 'correo', 'whatsapp', 'nota'],
+    sorpresa: ['dedicas', 'quien', 'evitar', 'tengo', 'actual', 'material', 'fecha', 'dinero', 'pago', 'descuento', 'extras', 'nombre', 'correo', 'whatsapp', 'nota'],
 };

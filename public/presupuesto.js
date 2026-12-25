@@ -65,11 +65,13 @@
       o('Pago único', 'One-time payment', '30 % de anticipo al empezar y el resto al recibir la web', '30% deposit to start and the rest when you get the website'),
       o('A tu ritmo', 'At your own pace', 'Un primer pago al empezar y el resto a plazos, máximo 6 meses', 'A first payment to start and the rest in instalments, 6 months at most'),
       o('Trabajo urgente', 'Rush job', '50 % de anticipo y un 30 % de recargo por urgencia', '50% deposit and a 30% rush surcharge'),
-      o('Colaboración gratuita', 'Free collaboration', 'Para proyectos benéficos o si me invitas a formar parte del tuyo', 'For good causes, or if you invite me to join your project'),
+      o('Colaboración gratuita', 'Free collaboration', 'Para proyectos benéficos o si me invitas a formar parte del tuyo. Lleva «Web hecha por tuwebapp.es» en el pie, salvo que acordemos otra cosa', 'For good causes, or if you invite me to join your project. It carries “Website by tuwebapp.es” in the footer, unless we agree otherwise'),
       o('Aún no lo sé', 'Not sure yet', 'Lo vemos con el presupuesto', 'We decide with the quote')] },
     extras: { kind: 'opts', q: ['¿Te interesa algún extra?', 'Interested in any extras?'], opts: [
       o('Correo con tu dominio', 'Email with your domain', '30 €, un solo pago', '€30, one time'), o('Estadísticas de visitas', 'Visitor statistics', '30 €, un solo pago', '€30, one time'),
       o('Mantenimiento', 'Maintenance', 'Desde 50 € al mes', 'From €50 a month')] },
+    descuento: { kind: 'opts', wide: true, q: ['¿Quieres un 10 % de descuento?', 'Would you like a 10% discount?'], hint: ['Opcional. Si no lo marcas, tu web no lleva nada mío.', "Optional. If you don't tick it, your website carries nothing of mine."], when: a => !(a.pago || []).includes('Colaboración gratuita'), opts: [
+      o('Sí, con una línea en el pie', 'Yes, with a line in the footer', '«Web hecha por tuwebapp.es» durante 12 meses. Descuento máximo de 40 €, sobre el precio de crear la web', '“Website by tuwebapp.es” for 12 months. Discount of up to €40, on the price of building the website')] },
     nombre: { kind: 'line', type: 'text', auto: 'name', q: ['Tu nombre', 'Your name'], ph: ['Nombre', 'Name'], max: 80, req: true },
     correo: { kind: 'line', type: 'email', auto: 'email', q: ['Tu correo', 'Your email'], ph: ['nombre@correo.es', 'name@email.com'], max: 120, req: true },
     whatsapp: { kind: 'line', type: 'tel', auto: 'tel', q: ['Tu WhatsApp', 'Your WhatsApp'], ph: ['Opcional: 600 000 000', 'Optional: +34 600 000 000'], max: 30 },
@@ -78,7 +80,7 @@
   const first = { t: ['Empecemos por ti', "Let's start with you"], f: ['dedicas', 'quien'] };
   const last = [
     { t: ['Lo que ya tienes', 'What you already have'], f: ['tengo', 'actual', 'material', 'fecha'] },
-    { t: ['Presupuesto y pago', 'Budget and payment'], f: ['dinero', 'pago', 'extras'] },
+    { t: ['Presupuesto y pago', 'Budget and payment'], f: ['dinero', 'pago', 'descuento', 'extras'] },
     { t: ['¿A quién le envío la propuesta?', 'Who should I send the proposal to?'], f: ['nombre', 'correo', 'whatsapp', 'nota'], consent: true }];
   const PATHS = {
     idea: { t: ['Tengo una idea', 'I have an idea'], h: ['Me la cuentas con tus palabras. No hace falta saber de informática.', 'Tell me in your own words. No technical knowledge needed.'],
@@ -105,6 +107,8 @@
   const fromPlan = { unico: 'Pago único', plazos: 'A tu ritmo', urgente: 'Trabajo urgente', gratis: 'Colaboración gratuita' }[qs.get('pago')];
   if (fromPlan) st.a.pago = [fromPlan];
   if (qs.get('extra') === 'mantenimiento') st.a.extras = [...new Set([...(st.a.extras || []), 'Mantenimiento'])];
+
+  if (qs.get('descuento') === 'si') st.a.descuento = ['Sí, con una línea en el pie'];
 
   const steps = () => st.path ? PATHS[st.path].steps : [];
   if (st.path) st.i = Math.min(Math.max(0, st.i | 0), steps().length - 1); // el resumen se vuelve a pedir: faltan nombre y correo
@@ -175,8 +179,7 @@
       put(on ? cur.filter(x => x !== op.v) : q.one || op.alone ? [op.v] : [...cur.filter(x => !solo.includes(x)), op.v]);
       btns.forEach((b, k) => b.setAttribute('aria-pressed', String(st.a[id].includes(q.opts[k].v))));
       if (other) { other.hidden = !st.a[id].includes('Otro'); if (!other.hidden) other.querySelector('input').focus() }
-      const dep = app.querySelector('[data-id=actual]');
-      if (dep) dep.hidden = !shown('actual');
+      app.querySelectorAll('[data-id]').forEach(n => { n.hidden = !shown(n.dataset.id) });
     } }, el('span', {}, L(op.t)), op.h && el('small', {}, L(op.h))));
     return group(el('div', { class: 'ops' + (q.wide ? ' wide' : '') }, btns), other);
   };

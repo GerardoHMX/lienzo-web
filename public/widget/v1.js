@@ -8,6 +8,8 @@
      data-when      selector CSS: solo se muestra mientras algo de la página lo cumpla
      data-delay     ms antes de aparecer           (5000)
      data-duration  ms visible                     (15000)
+     data-promo     on | off                       (on)
+                    off: sin tarjeta de promoción ni de café; queda solo «Opinar».
      data-coffee    on | off                       (on)
                     tarjeta «Invítame a un café», unos segundos después de la promoción.
                     En público solo sale si COFFEE_LINKS tiene enlaces de cobro real.
@@ -62,6 +64,7 @@
     duration: ms(data.duration, 15000),
     site: data.site || defaultSite(),
     feedback: oneOf(data.feedback, ['off', 'on', 'auto', 'manual']),
+    promo: oneOf(data.promo, ['on', 'off']),
     coffee: oneOf(data.coffee, ['on', 'off']),
     when: data.when || '',
   };
@@ -733,7 +736,7 @@ button.cta{width:100%;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:p
     }
 
     // En una app instalada no se muestra publicidad.
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return autoOpen();
+    if (config.promo === 'off' || matchMedia('(display-mode: standalone)').matches || navigator.standalone) return autoOpen();
 
     const coffee = config.coffee === 'on' && (COFFEE_LIVE || LOCAL);
     schedule(config.delay, showPromo, promoEnd => {

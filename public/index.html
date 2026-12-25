@@ -28,8 +28,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest?v=2">
 <meta name="theme-color" content="#2b44ff">
-<script src="site.js?v=5"></script>
-<script src="i18n-en.js?v=30" defer></script>
+<script src="site.js?v=6"></script>
+<script src="i18n-en.js?v=32" defer></script>
 <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web.css?v=3">
@@ -129,6 +129,11 @@
 .care .badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);margin-bottom:10px}
 .care h3{font-size:22px;font-weight:800;margin-bottom:6px}
 .care p{color:var(--mute)}
+.care>.pie-demo{flex:1 1 100%}
+.pie-demo small{color:var(--mute);font-size:14px}
+.pie-demo p{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px;padding:14px 18px;border-radius:12px;background:#121429;color:#dfe3ff;font-size:14px}
+.pie-demo p span:last-child{margin-left:auto}
+@media(max-width:560px){.pie-demo p span:last-child{margin-left:0;flex-basis:100%}}
 .servicios{display:grid;grid-template-columns:172px minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
 .servicios>div>:first-child{margin-top:0}
 .saludo{display:block;width:172px;height:304px}
@@ -320,7 +325,7 @@ form{position:relative}
         <div><h3>Tú ganas</h3><p>Una web profesional, hecha a tu medida, a un precio que puedes pagar.</p></div>
         <div><h3>Yo gano</h3><p>Un proyecto real para mi portfolio y, si quedas contento, una carta de recomendación.</p></div>
       </div>
-      <p class="nopub"><strong>Tu web no me hace publicidad.</strong> No lleva mi nombre, logos, firmas ni enlaces a esta web: es 100 % tuya. Solo la muestro en mi propio portfolio.</p>
+      <p class="nopub"><strong>Tu web no me hace publicidad.</strong> No lleva mi nombre, logos, firmas ni enlaces a esta web, salvo que tú quieras: con una línea en el pie te hago un <a href="#descuento">10 % de descuento</a>. Los proyectos gratuitos sí la llevan, salvo que acordemos otra cosa. Tu web es 100 % tuya y solo la muestro en mi propio portfolio.</p>
       <p class="ver"><a class="btn alt" href="ejemplo-presupuesto.html">Ver un ejemplo de presupuesto</a></p>
     </div>
     <svg class="venn rv" viewBox="0 0 380 240" role="img" aria-label="Tú y yo ganamos: tu web en el centro">
@@ -487,7 +492,7 @@ form{position:relative}
         <span class="badge">Proyectos especiales</span>
         <h3>Gratis</h3>
         <p class="pitch">¿Tu proyecto ayuda a otros o quieres que forme parte de él? Cuéntame tu idea.</p>
-        <ul><li>Para asociaciones y proyectos benéficos</li><li>O si me invitas a formar parte de tu emprendimiento</li><li>Hablamos y acordamos por escrito qué aporta cada uno</li><li>Elijo unos pocos proyectos, según el tiempo que tenga</li></ul>
+        <ul><li>Para asociaciones y proyectos benéficos</li><li>O si me invitas a formar parte de tu emprendimiento</li><li>Hablamos y acordamos por escrito qué aporta cada uno</li><li>Tu web lleva «Web hecha por tuwebapp.es» en el pie, salvo que acordemos otra cosa</li><li>Elijo unos pocos proyectos, según el tiempo que tenga</li></ul>
         <p class="ideal"><strong>Ideal si</strong> tienes una buena causa o buscas a alguien que se sume a tu proyecto con la parte web. El dominio y el alojamiento de pago, si hacen falta, van aparte.</p>
         <a class="btn alt" href="presupuesto.html?pago=gratis">Cuéntame tu proyecto</a>
       </article>
@@ -511,6 +516,11 @@ form{position:relative}
       <p><strong>Incluido gratis en todas las webs:</strong> doy de alta tu web en Google Search Console, envío el mapa del sitio y compruebo que Google la encuentra.</p>
     </div>
     </div>
+    </div>
+    <div class="care rv" id="descuento">
+      <div><span class="badge">Opcional</span><h3>10 % de descuento por una línea en el pie</h3><p>Si tu web dice «Web hecha por tuwebapp.es» en el pie durante 12 meses, te descuento un 10 % del precio de crearla, con un máximo de 40 €. Después la quito gratis cuando me lo pidas.</p></div>
+      <a class="btn" href="presupuesto.html?descuento=si">Quiero el descuento</a>
+      <div class="pie-demo"><small>Así se vería en el pie de tu web:</small><p><span>© Tu negocio</span><span>Aviso legal</span><span>Web hecha por <u>tuwebapp.es</u></span></p></div>
     </div>
     <div class="care rv" id="ejemplo-presupuesto">
       <div><h3>Sin sorpresas: mira cómo es un presupuesto</h3><p>Qué incluye, qué no, cuándo se entrega y qué pasa si pides algo más a mitad del proyecto.</p></div>
@@ -544,7 +554,8 @@ form{position:relative}
       <details><summary>¿Puedo publicar mi web sin comprar un dominio?</summary><p>Sí. La publico con una dirección gratuita del proveedor de alojamiento, del tipo tunegocio.proveedor.com. Funciona igual y es buena opción para empezar o probar una idea. Un dominio propio da más confianza y es más fácil de recordar; puedes añadirlo más adelante sin rehacer la web.</p></details>
       <details data-k="hosting precio price"><summary>¿Y el alojamiento, cuánto cuesta?</summary><p>Muchas veces, nada. El alojamiento es el servicio que mantiene tu web en línea, y una página de presentación, un portfolio, un CV o un catálogo sencillo suelen funcionar con un plan gratuito: solo pagarías el dominio, si quieres uno propio. Una tienda online, un sistema de reservas o una web a medida pueden necesitar un alojamiento de pago. En esos casos, dominio y alojamiento juntos suelen costar entre 60 y 120 € al año, es decir, de 5 a 10 € al mes. Lo pagas directamente al proveedor, y antes de empezar te digo qué necesita tu web.</p></details>
       <details><summary>¿Me puedes crear un correo con mi dominio?</summary><p>Sí. Si tienes dominio propio, te creo un correo como hola@tunegocio.es, que da más confianza que uno gratuito. Lo configuro para que tus mensajes no lleguen a spam y lo dejo listo en tu teléfono y tu computadora. Cuesta 30 € una sola vez. El buzón puede ser gratis o costar unos euros al mes por persona, según el proveedor que elijas; ese coste lo pagas tú directamente al proveedor.</p></details>
-      <details><summary>¿La web será mía?</summary><p>Sí, 100 % tuya. Al completar el pago te entrego todo el código, y no lleva mi nombre, firmas ni enlaces. Solo la muestro en mi propio portfolio.</p></details>
+      <details><summary>¿La web será mía?</summary><p>Sí, 100 % tuya. Al completar el pago te entrego todo el código, y no lleva mi nombre, firmas ni enlaces, salvo que elijas el <a href="#descuento">descuento por una línea en el pie</a> o sea un proyecto gratuito. Solo la muestro en mi propio portfolio.</p></details>
+      <details data-k="rebaja oferta publicidad firma discount"><summary>¿Cómo funciona el descuento del 10 %?</summary><p>Es opcional. Si el pie de tu web dice «Web hecha por tuwebapp.es», con un enlace, pagas menos:</p><ul><li><strong>Cuánto:</strong> un 10 % del precio de crear la web, con un máximo de 40 €. No cuenta para los extras ni el mantenimiento.</li><li><strong>Cómo se ve:</strong> una línea de texto pequeña en el pie. Sin logos, ventanas ni anuncios.</li><li><strong>Cuánto tiempo:</strong> 12 meses desde que se publica. Después la quito gratis cuando me lo pidas.</li><li><strong>Si la quitas antes:</strong> me pagas el descuento que te hice.</li></ul><p>Lo dejamos por escrito en el presupuesto. Si pagas tu web y no pides el descuento, no lleva nada mío. Los proyectos gratuitos llevan esta línea, salvo que acordemos otra cosa.</p></details>
       <details data-k="mijas costa del sol reunión presencial cerca near meeting"><summary>¿Trabajas con negocios de Málaga?</summary><p>Sí. Estoy en Málaga y hago webs para negocios de la ciudad y de la provincia, como la de <a href="ejemplos.html">Motobox, un taller de motos de Mijas</a>. Si quieres, quedamos en persona para hablar de tu proyecto; el resto lo hacemos por videollamada, WhatsApp y correo.</p><p>También trabajo en remoto con clientes del resto de España, con los mismos precios y condiciones.</p></details>
       <details><summary>¿Cómo nos comunicamos durante el proyecto?</summary><p>Casi todo es en remoto, así que da igual en qué parte de España estés. Si estás en Málaga, también podemos quedar en persona. Para dudas rápidas podemos hablar por WhatsApp.</p><p>Mientras desarrollo tu web, este es mi horario:</p><ul><li><strong>Horario:</strong> de lunes a domingo, de 16:00 a 23:00 (hora peninsular española).</li><li><strong>Respuesta:</strong> dentro de ese horario puedo tardar hasta 1 hora.</li><li><strong>Fuera de horario:</strong> escríbeme cuando quieras. Todos los mensajes tienen respuesta, y te contesto cuando vuelva a empezar el horario.</li><li><strong>Exámenes o días libres:</strong> te aviso antes y te digo cuándo vuelvo a contestar.</li></ul><p>Los acuerdos quedan siempre por correo: te envío un resumen y me respondes que lo has recibido y que estás de acuerdo. Así los dos tenemos claro lo que se ha decidido, y empiezo esa parte cuando me lo confirmas.</p></details>
       <details><summary>¿Qué pasa si tardo en enviarte los textos o las fotos?</summary><p>No pasa nada, pero la fecha de entrega se mueve los mismos días. El plazo empieza a contar cuando tengo el anticipo y todo tu material, también en los trabajos urgentes. En el presupuesto te digo qué necesito y para cuándo.</p><p>Si te falta algo, dímelo al principio: puedo proponerte textos o imágenes y te digo antes si cambia el precio.</p></details>
@@ -634,7 +645,7 @@ form{position:relative}
       <p class="lead">Una web nueva, renovar la que ya tienes o hacerle cambios: escríbeme y te preparo una propuesta con presupuesto, sin compromiso.</p>
       <ol class="after"><li>Me cuentas tu idea por WhatsApp, con el formulario o por correo.</li><li>Te contacto para entender bien qué necesitas.</li><li>Te envío una propuesta con el precio según la forma de pago que elijas.</li></ol>
       <p class="directo"><a class="btn" data-wa hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>Escríbeme por WhatsApp</a></p>
-      <dl><dt>Correo</dt><dd><a href="mailto:contacto@tuwebapp.es" target="_blank" rel="noopener">contacto@tuwebapp.es</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>Málaga, y en remoto para toda España</dd><dt>GitHub</dt><dd><a href="https://github.com/GerardoHMX" target="_blank" rel="noopener noreferrer">github.com/GerardoHMX</a></dd></dl>
+      <dl><dt>Correo</dt><dd><a href="mailto:contacto@tuwebapp.es" target="_blank" rel="noopener">contacto@tuwebapp.es</a></dd><dt>Cuándo</dt><dd>Todos los días, de 16:00 a 23:00</dd><dt>Dónde</dt><dd>Málaga, y en remoto para toda España</dd></dl>
     </div>
     <form id="f" class="rv" novalidate>
       <div class="two">
@@ -779,5 +790,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();const name=$v('fn'),mai
 LW.onLang(()=>{filtrar();copyOk.textContent='';ok.textContent='';ok.classList.remove('on');req()});
 }
 </script>
+<script src="widget/v1.js" data-site="tuwebapp.es" data-theme="white" data-promo="off" data-feedback="on" data-when="html:not([data-al-final])" defer></script>
 </body>
 </html>

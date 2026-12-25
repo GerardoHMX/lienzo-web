@@ -79,6 +79,13 @@ test('la copia no repite nada escrito por el cliente', () => {
     assert.ok(en.html.includes('Online shop') && en.html.includes('At your own pace') && !en.html.includes('Tienda'));
 });
 
+test('el descuento llega a los dos correos solo si se pide', () => {
+    const con = { descuento: ['Sí, con una línea en el pie'] };
+    assert.ok(correoSolicitud(datos(con), SITIO).text.includes('Descuento del 10 %: Sí, con una línea en el pie'));
+    assert.ok(correoCopia(datos(con, { idioma: 'en' }), SITIO).text.includes('10% discount: Yes, with a line in the footer'));
+    assert.ok(!correoSolicitud(datos(), SITIO).text.includes('Descuento'));
+});
+
 test('nombres y teléfonos', () => {
     assert.equal(primerNombre('José Luis'), 'José');
     assert.equal(primerNombre('http://spam.com'), '');

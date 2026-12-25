@@ -67,7 +67,7 @@ Cada aparición, clic y cierre se suma en la API del proyecto `feedback-hub`. El
 
 ### Invítame a un café
 
-Sale 8 segundos después de ocultarse la promoción, en su misma esquina, y dura lo mismo. No aparece si la persona ya abrió «Opinar» ni en apps instaladas. Se desactiva en un sitio con `data-coffee="off"`.
+Sale 8 segundos después de ocultarse la promoción, en su misma esquina, y dura lo mismo. No aparece si la persona ya abrió «Opinar» ni en apps instaladas. Se desactiva en un sitio con `data-coffee="off"`. Con `data-promo="off"` no sale ninguna de las dos tarjetas: así lo usa tuwebapp.es, que solo muestra «Opinar».
 
 Los importes y los enlaces de pago de Stripe están en `COFFEE_PRICES` y `COFFEE_LINKS`, al principio de `v1.js`. El importe que se cobra es el del enlace: si cambia uno, hay que crear otro enlace en Stripe y actualizar los dos. Si falta un enlace o es de prueba (`buy.stripe.com/test_…`), la tarjeta solo se ve en local.
 
@@ -154,7 +154,19 @@ Requiere un dominio en Cloudflare con Email Routing y los destinos verificados. 
 
 `public/presupuesto.html` tiene tres caminos («Tengo una idea», «Sé lo que necesito» y «Sorpréndeme»). Las preguntas y opciones, en español e inglés, están al principio de `public/presupuesto.js`. Al terminar envía la solicitud al worker, que te la manda a ti y, si `RESEND_FROM` está configurado (dominio verificado), envía una copia al cliente en su idioma. La copia solo lleva su nombre y las opciones marcadas, no los textos que escribió. En GitHub Pages, o si el envío falla, abre el correo del visitante con el resumen escrito.
 
-Las opciones se repiten en `worker/presupuesto/opciones.js`; `npm test` comprueba que coinciden. Los botones de precios lo abren con `?pago=unico|plazos|urgente|gratis` o `?extra=mantenimiento`.
+Las opciones se repiten en `worker/presupuesto/opciones.js`; `npm test` comprueba que coinciden. Los botones de precios lo abren con `?pago=unico|plazos|urgente|gratis` o `?extra=mantenimiento`, y el del descuento con `?descuento=si`.
+
+## Descuento por la línea en el pie
+
+10 % del precio de crear la web, con un máximo de 40 €, si el cliente lo pide. Sin extras ni mantenimiento. La línea se mantiene 12 meses; si la quita antes, devuelve el descuento. Anota la fecha de publicación en su presupuesto. En el pie de la web del cliente:
+
+```html
+<a href="https://tuwebapp.es/" rel="sponsored noopener" target="_blank">Web hecha por tuwebapp.es</a>
+```
+
+Los proyectos gratuitos llevan la misma línea, salvo que se acuerde lo contrario por escrito.
+
+`sponsored` es necesario: Google trata como pagado un enlace a cambio de un descuento.
 
 ## Cambiar las opciones del formulario
 
