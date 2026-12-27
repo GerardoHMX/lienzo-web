@@ -643,7 +643,7 @@ window.LW_EN = {
   "Tabla periódica": "Periodic table",
   "Guía para que los niños se cepillen los dientes, con voz y personajes.": "A guide that helps children brush their teeth, with voice and characters.",
   "Hora de cepillarse": "Time to brush",
-  "Aplicación para estudiar con pausas, música y una mascota.": "An app for studying with breaks, music and a mascot.",
+  "Temporizador para estudiar con ocho mascotas, música y pausas activas. Se prueba en la propia página.": "A study timer with eight mascots, music and active breaks. You can try it right on the page.",
   "Recordatorio de medicinas con tres diseños: claro, oscuro y de videojuego.": "A medicine reminder with three designs: light, dark and video game.",
   "Ver ejemplos reales": "See real examples",
   "Ejemplos reales · Tu web a precio de estudiante": "Real examples · Your website at a student price",
