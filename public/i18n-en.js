@@ -620,7 +620,6 @@ window.LW_EN = {
   "Dime cuál en tu presupuesto y lo adapto a tu negocio, tu proyecto o tu idea.": "Tell me which one in your quote request and I'll adapt it to your business, your project or your idea.",
 
   /* ejemplos reales */
-  "Cliente": "Client",
   "Web para un taller de motocicletas: servicios, marcas, motos de ocasión y cita previa.": "Website for a motorcycle workshop: services, brands, used motorcycles and appointments.",
   "Encargo": "Commissioned",
   "Torneo de fútbol sala del Colegio San Francisco de Asís: partidos, eliminatorias, resultados y clasificación.": "Futsal tournament for Colegio San Francisco de Asís: matches, knockouts, results and standings.",
@@ -648,9 +647,7 @@ window.LW_EN = {
   "Ver ejemplos reales": "See real examples",
   "Ejemplos reales · Tu web a precio de estudiante": "Real examples · Your website at a student price",
   "Proyectos reales que puedes visitar": "Real projects you can visit",
-  "Todos están publicados. Pulsa cualquiera para abrir su web.": "They are all live. Click any of them to open its website.",
-  "Proyectos propios": "My own projects",
-  "Los hago por mi cuenta para aprender y probar ideas. Muestran otras cosas que tu web podría hacer.": "I build them on my own to learn and try out ideas. They show other things your website could do.",
+  "Todos están publicados. Los que llevan la etiqueta «Encargo» los hice para otras personas; el resto, por mi cuenta, para aprender y probar ideas.": "They are all live. I built the ones tagged “Commissioned” for other people, and the rest on my own, to learn and try out ideas.",
   "¿El siguiente es el tuyo?": "Is yours next?",
   "Cuéntame qué necesitas y te preparo un presupuesto cerrado, sin compromiso.": "Tell me what you need and I will prepare a fixed quote, no strings attached.",
   "Ejemplos": "Examples",
