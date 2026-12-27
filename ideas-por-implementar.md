@@ -38,3 +38,7 @@ Hacer un video con HyperFrames.
 - [ ] Pedir una o dos frases a los clientes, con permiso para publicarlas.
 - [ ] Páginas por tipo de cliente para Google, por ejemplo talleres, restaurantes y colegios.
 - [ ] Retirar GitHub Pages cuando pase el margen por las copias en caché del widget (los proyectos se migraron el 24 de diciembre de 2026).
+
+## Presupuesto y contrato
+
+- [ ] Preparar un machote de presupuesto que también sirva como contrato. Partir de `public/ejemplo-presupuesto.html` e incluir el descuento por la línea en el pie (12 meses desde la publicación) y la línea en los proyectos gratuitos. Pedir a un gestor o abogado que lo revise antes de usarlo.
