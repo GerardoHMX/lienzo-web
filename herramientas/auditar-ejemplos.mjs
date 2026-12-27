@@ -36,7 +36,8 @@ async function leer(url) {
 }
 
 const sinComentarios = t => t.replace(/<!--[\s\S]*?-->/g, '');
-const enlaces = t => [...sinComentarios(t).matchAll(/<a\b[^>]*?\bhref=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)]
+// Una ruta traducida, «${t('clave', 'legal/')}», cuenta como su valor en español.
+const enlaces = t => [...sinComentarios(t).replace(/\$\{t\('[^']*', '([^']*)'\)\}/g, '$1').matchAll(/<a\b[^>]*?\bhref=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)]
   .map(([, href, dentro]) => ({ href, texto: dentro.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() }));
 
 // Un apartado legal cuenta si hay un enlace con su nombre y el destino responde.
@@ -65,8 +66,9 @@ async function auditar(s) {
   const [aviso, privacidad, cookies] = await Promise.all(
     [/aviso legal|legal notice/i, /privacidad|privacy/i, /cookies/i].map(p => legal(propios, p)));
   // La página legal ofrece el tema y enlaza a su versión en inglés, que debe responder en ese idioma.
-  const ingles = aviso && /<a\b[^>]*href="([^"]+)"[^>]*hreflang="en"/.exec(aviso.texto)?.[1];
-  const enIngles = ingles ? await leer(new URL(ingles, aviso.url).href) : null;
+  // Se busca por el enlace de cookies: el Transcriptor tiene otro «Aviso legal» en la propia portada.
+  const ingles = cookies && /<a\b[^>]*href="([^"]+)"[^>]*hreflang="en"/.exec(cookies.texto)?.[1];
+  const enIngles = ingles ? await leer(new URL(ingles, cookies.url).href) : null;
   const conCorreo = todo.filter(p => (p.texto.match(CORREO) ?? []).length);
   const conNombre = todo.filter(p => (p.texto.match(NOMBRE) ?? []).length);
   return {
@@ -76,7 +78,7 @@ async function auditar(s) {
     enlace: propios.some(p => enlaces(p.texto).some(a => /^https:\/\/tuwebapp\.es(\/|$)/.test(a.href))),
     nombre: s.conNombre ? conNombre.length > 0 : conNombre.length === 0,
     ingles: /<html lang="en"/.test(enIngles?.texto ?? ''),
-    tema: Boolean(aviso) && [aviso, enIngles].every(p => /<button id="tema"/.test(p?.texto ?? '')),
+    tema: Boolean(cookies) && [cookies, enIngles].every(p => /<button id="tema"/.test(p?.texto ?? '')),
     correo: conCorreo.length === 0,
     conNombre, conCorreo,
   };
