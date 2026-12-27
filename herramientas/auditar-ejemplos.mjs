@@ -36,17 +36,18 @@ async function leer(url) {
 }
 
 const sinComentarios = t => t.replace(/<!--[\s\S]*?-->/g, '');
-const enlaces = t => [...sinComentarios(t).matchAll(/<a\b[^>]*?\bhref=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+const enlaces = t => [...sinComentarios(t).matchAll(/<a\b[^>]*?\bhref=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)]
   .map(([, href, dentro]) => ({ href, texto: dentro.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() }));
 
 // Un apartado legal cuenta si hay un enlace con su nombre y el destino responde.
+// Los pies escritos con JavaScript llevan rutas como «${base}legal/», relativas a la página y no al archivo.
 async function legal(paginas, patron) {
   for (const p of paginas) {
     for (const a of enlaces(p.texto)) {
       // Los enlaces largos o a los ajustes de macOS («Privacidad y seguridad») no son apartados legales.
       if (a.texto.length > 60 || /privacidad y seguridad/i.test(a.texto) || !patron.test(a.texto)) continue;
       let destino;
-      try { destino = new URL(a.href, p.url); } catch { continue; }
+      try { destino = new URL(a.href.replace(/\$\{[^}]*\}/g, ''), a.href.includes('${') ? paginas[0].url : p.url); } catch { continue; }
       if (!destino.protocol.startsWith('http')) continue;
       const r = await leer(destino.href.split('#')[0]);
       const ancla = decodeURIComponent(destino.hash.slice(1));

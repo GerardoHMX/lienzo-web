@@ -28,9 +28,7 @@ Si un sitio empieza a guardar algo nuevo o a usar otro servicio, hay que actuali
 
 ## Estado
 
-Al empezar, el 27 de diciembre de 2026, solo cumplía Hora de cepillarse. Las correcciones de los otros 12 están hechas en local. **Quedan pendientes de publicar**; después, `npm run auditar` debe dar 13 de 13.
-
-Orden de publicación: primero `feedback-hub` (API y panel) y tuwebapp.es, para que la rifa ya esté registrada; después, los demás.
+Al empezar, el 27 de diciembre de 2026, solo cumplía Hora de cepillarse. Ese mismo día se corrigieron y publicaron los demás: **cumplen los 13**.
 
 ## Mejoras posibles
 
