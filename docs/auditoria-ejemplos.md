@@ -10,7 +10,8 @@ Qué debe cumplir cada sitio de `public/ejemplos.html`, cómo está hoy y qué f
 2. **Aviso legal, Privacidad y Cookies.** Tres enlaces en el pie, que pueden llevar a una sola página con tres apartados.
 3. **Enlace a la web principal.** Un enlace fijo a https://tuwebapp.es en el pie. El widget no basta: desaparece a los 15 segundos y no sale en apps instaladas.
 4. **Nombre.** El nombre del autor solo aparece en Torneo Al-Ándalus. En los demás se quita del pie, de `<meta name="author">` y de los datos de muestra.
-5. **Correo.** El contacto público es siempre contacto@tuwebapp.es. No afecta a la identidad de git.
+5. **Idioma y tema.** La página legal está en español e inglés (`legal/en/`) y tiene un botón de tema claro u oscuro, que solo guarda la elección si se cambia.
+6. **Correo.** El contacto público es siempre contacto@tuwebapp.es. No afecta a la identidad de git.
 
 ## Dónde está cada cosa
 
@@ -18,7 +19,7 @@ Qué debe cumplir cada sitio de `public/ejemplos.html`, cómo está hoy y qué f
 |---|---|
 | Textos legales de 11 sitios | `herramientas/textos-legales.mjs`. Se cambian ahí, se generan con `npm run legales` y se publica cada sitio |
 | Textos de Hojea, en español e inglés | `hojea/landing/privacidad.ts` |
-| Textos de Hora de cepillarse | `cepillado/public/conoce/legal/index.html` |
+| Textos de Hora de cepillarse | `cepillado/public/conoce/legal/index.html` y `en/index.html` |
 | Permiso para Google Analytics en Torneo | `TorneoEscolar-main/js/ui/consent.js`. Sin permiso no se carga; la decisión dura 12 meses |
 | Sitios que pueden usar las estadísticas y «Opinar» | `feedback-hub/comun/datos.js` |
 
