@@ -32,6 +32,7 @@ worker/contacto/email.js     Asunto, texto y HTML del correo
 worker/presupuesto/          Lo mismo para el asistente: opciones, validación y los dos correos
 worker/comun/enviar.js       Envío con Resend o Cloudflare Email
 test/                        Pruebas (npm test)
+herramientas/auditar-ejemplos.mjs  Revisa los sitios de Ejemplos (npm run auditar); reglas y pendientes en docs/auditoria-ejemplos.md
 wrangler.jsonc               Configuración de Cloudflare
 ```
 
@@ -87,7 +88,7 @@ Con `data-feedback="manual"` no hay botón flotante: el sitio pone el suyo y abr
 
 En `gerardohmx.github.io` todos los sitios comparten dominio: sus service workers deben dejar fuera `/lienzo-web/` para no guardar una versión vieja del widget.
 
-En MedTime, Torneo Escolar y Cepillado solo se pide la nota (`RATING_ONLY` en `v1.js` y `SOLO_NOTA` en `feedback-hub`).
+En MedTime, Torneo Escolar, Rifa Escolar y Cepillado solo se pide la nota (`RATING_ONLY` en `v1.js` y `SOLO_NOTA` en `feedback-hub`).
 
 ### Cómo se ve en los sitios
 

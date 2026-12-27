@@ -1,0 +1,41 @@
+# Compendio y auditoría de los sitios de Ejemplos
+
+Qué debe cumplir cada sitio de `public/ejemplos.html`, cómo está hoy y qué falta. Motobox queda fuera.
+
+`npm run auditar` revisa los sitios **publicados** y repite la tabla. Al añadir un ejemplo, añádelo también a `herramientas/auditar-ejemplos.mjs`.
+
+## Reglas
+
+1. **Widgets.** La página enlazada carga `https://tuwebapp.es/widget/v1.js`: promoción, café y «Opinar».
+2. **Aviso legal, Privacidad y Cookies.** Tres enlaces en el pie, que pueden llevar a una sola página con tres apartados.
+3. **Enlace a la web principal.** Un enlace fijo a https://tuwebapp.es en el pie. El widget no basta: desaparece a los 15 segundos y no sale en apps instaladas.
+4. **Nombre.** El nombre del autor solo aparece en Torneo Al-Ándalus. En los demás se quita del pie, de `<meta name="author">` y de los datos de muestra.
+5. **Correo.** El contacto público es siempre contacto@tuwebapp.es. No afecta a la identidad de git.
+
+## Dónde está cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Textos legales de 11 sitios | `herramientas/textos-legales.mjs`. Se cambian ahí, se generan con `npm run legales` y se publica cada sitio |
+| Textos de Hojea, en español e inglés | `hojea/landing/privacidad.ts` |
+| Textos de Hora de cepillarse | `cepillado/public/conoce/legal/index.html` |
+| Permiso para Google Analytics en Torneo | `TorneoEscolar-main/js/ui/consent.js`. Sin permiso no se carga; la decisión dura 12 meses |
+| Sitios que pueden usar las estadísticas y «Opinar» | `feedback-hub/comun/datos.js` |
+
+En todos, el responsable es Tu web a precio de estudiante, contacto@tuwebapp.es (decidido el 27 de diciembre de 2026). Los enlaces al código en GitHub se mantienen.
+
+Si un sitio empieza a guardar algo nuevo o a usar otro servicio, hay que actualizar su texto legal.
+
+## Estado
+
+Al empezar, el 27 de diciembre de 2026, solo cumplía Hora de cepillarse. Las correcciones de los otros 12 están hechas en local. **Quedan pendientes de publicar**; después, `npm run auditar` debe dar 13 de 13.
+
+Orden de publicación: primero `feedback-hub` (API y panel) y tuwebapp.es, para que la rifa ya esté registrada; después, los demás.
+
+## Mejoras posibles
+
+- Servir las tipografías desde el propio sitio en Historia de nuestro planeta, Tabla periódica, Búho Focus y Rifa, para no enviar la IP a Google.
+- Las seis páginas antiguas de Historia de nuestro planeta no llevan widget; la portada sí.
+- Los términos de la rifa siguen redactados en nombre del instituto.
+
+Los textos legales son una base práctica, no asesoría: conviene que los revise un profesional, sobre todo Torneo (menores) y MedTime (salud).
