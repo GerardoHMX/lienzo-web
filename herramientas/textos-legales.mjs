@@ -235,7 +235,7 @@ const TXT = {
       `<b>Stripe</b>, solo si nos invitas a un café: el pago se hace en su página. No recibimos el número de tu tarjeta, pero vemos datos del pago, como el importe o el correo. ${ext('https://stripe.com/es/privacy', 'Privacidad de Stripe')}.`,
     ],
     fuera: 'Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En sus políticas explican las garantías que aplican.',
-    menores: 'Menores', menoresP: 'En España, los menores de 14 años necesitan el permiso de sus padres o tutores para enviarnos datos, por ejemplo una opinión.',
+    menores: 'Menores', sinNombre: 'No escribas tu nombre ni otros datos personales en el comentario de una opinión.',
     derechos: 'Tus derechos', derechosP: `Puedes pedir acceso a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o llevártelos a otro servicio, y retirar tu consentimiento, escribiendo a ${CORREO}.`,
     opinionesP: `Las opiniones no llevan nombre. Si quieres retirar la tuya, dinos en qué página y qué día la enviaste, e intentaremos encontrarla. También puedes reclamar ante la ${ext('https://www.aepd.es', 'Agencia Española de Protección de Datos')}.`,
     cookies: 'Cookies y almacenamiento', cookiesP: 'No usamos cookies propias, de publicidad ni de seguimiento.', guarda: 'En tu navegador se guarda lo necesario para funcionar:',
@@ -267,7 +267,7 @@ const TXT = {
       `<b>Stripe</b>, only if you buy us a coffee: you pay on its page. We do not receive your card number, but we see payment details such as the amount or email. ${ext('https://stripe.com/privacy', 'Stripe privacy')}.`,
     ],
     fuera: 'These providers may process data outside the European Economic Area. Their policies explain the safeguards they apply.',
-    menores: 'Minors', menoresP: 'In Spain, children under 14 need permission from their parents or guardians to send us data, for example feedback.',
+    menores: 'Minors', sinNombre: 'Do not write your name or other personal data in a feedback comment.',
     derechos: 'Your rights', derechosP: `You can ask to access, correct or delete your data, object to its use, restrict it or take it to another service, and withdraw your consent, by writing to ${CORREO}.`,
     opinionesP: `Feedback carries no name. If you want to withdraw yours, tell us on which page and what day you sent it, and we will try to find it. You can also complain to the ${ext('https://www.aepd.es', 'Spanish Data Protection Agency')}.`,
     cookies: 'Cookies and storage', cookiesP: 'We do not use cookies of our own, for advertising or for tracking.', guarda: 'Your browser stores what is needed to work:',
@@ -290,8 +290,9 @@ function pagina(base, l) {
   const t = TXT[l];
   const s = l === 'en' ? { ...base, ...base.en } : base;
   const analitica = Boolean(base.cookies);
+  const soloNota = base.soloNota || analitica; // «Opinar» sin comentario
   const volver = (l === 'en' ? '../' : '') + (base.volver ?? '../');
-  const datos = [t.ip, ...(s.datos ?? []), t.totales, t.opinion(base.soloNota || analitica), t.correo];
+  const datos = [t.ip, ...(s.datos ?? []), t.totales, t.opinion(soloNota), t.correo];
   const resumen = [...(s.resumen ?? []), ...(analitica ? [] : [t.sinCookies]), t.tarjetas];
   const idiomas = [['es', 'Español', l === 'es' ? './' : '../'], ['en', 'English', l === 'es' ? 'en/' : './']]
     .map(([x, nombre, href]) => `<a href="${href}" hreflang="${x}" lang="${x}" aria-label="${nombre}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('');
@@ -376,15 +377,13 @@ ${parrafos(s.uso)}
 <p>Tu web a precio de estudiante, ${CORREO}.</p>
 ${s.local ? `<h3>${t.local}</h3>\n<p>${s.local}</p>\n` : ''}<h3>${t.tratamos}</h3>
 ${tabla(t.tablaDatos, t.cabDatos, datos)}
-<p>${t.abuso}${s.extra ? ` ${s.extra}` : ''}</p>
+<p>${t.abuso}${soloNota ? '' : ` ${t.sinNombre}`}${s.extra ? ` ${s.extra}` : ''}</p>
 <h3>${t.interviene}</h3>
 <ul>
 ${[t.github, ...s.terceros, ...t.comunes].map(x => `<li>${x}</li>`).join('\n')}
 </ul>
 <p>${t.fuera}</p>
-<h3>${t.menores}</h3>
-<p>${s.ninos ? `${s.ninos} ` : ''}${t.menoresP}</p>
-<h3>${t.derechos}</h3>
+${s.ninos ? `<h3>${t.menores}</h3>\n<p>${s.ninos}</p>\n` : ''}<h3>${t.derechos}</h3>
 <p>${t.derechosP}</p>
 <p>${t.opinionesP}</p></section>
 
