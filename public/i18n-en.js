@@ -644,7 +644,7 @@ window.LW_EN = {
   "Guía para que los niños se cepillen los dientes, con voz y personajes.": "A guide that helps children brush their teeth, with voice and characters.",
   "Hora de cepillarse": "Time to brush",
   "Aplicación para estudiar con pausas, música y una mascota.": "An app for studying with breaks, music and a mascot.",
-  "Recordatorio de medicinas con aspecto de videojuego.": "A medicine reminder that looks like a video game.",
+  "Recordatorio de medicinas con tres diseños: claro, oscuro y de videojuego.": "A medicine reminder with three designs: light, dark and video game.",
   "Ver ejemplos reales": "See real examples",
   "Ejemplos reales · Tu web a precio de estudiante": "Real examples · Your website at a student price",
   "Proyectos reales que puedes visitar": "Real projects you can visit",
