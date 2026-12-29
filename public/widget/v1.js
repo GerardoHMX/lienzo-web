@@ -70,7 +70,7 @@
   };
 
   // Posibles datos de salud o de menores: solo nota, sin comentario. La API también lo exige.
-  const RATING_ONLY = ['MedTime', 'TorneoEscolar', 'rifaEscolar', 'cepillado-familia.web.app'].includes(config.site);
+  const RATING_ONLY = ['MedTime', 'TorneoEscolar', 'rifaEscolar', 'cepillado-familia.web.app', 'verbo-rush'].includes(config.site);
   const AUTO_DELAY = 20000;
   const DAY = 86400000;
 

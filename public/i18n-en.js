@@ -632,6 +632,7 @@ window.LW_EN = {
   "Ecualizador para Mac": "Equalizer for Mac",
   "Presentación y descarga de una calculadora científica. Se instala en el Mac.": "Launch and download page for a scientific calculator. It installs on your Mac.",
   "Calculadora gráfica para Mac": "Graphing calculator for Mac",
+  "Lecciones y juegos para aprender los verbos en inglés, con voz y medallas. Se prueba en la propia página.": "Lessons and games for learning English verbs, with voice and medals. You can try it on the page itself.",
   "Marcador, turnos, dados y clasificaciones para jugar en familia. Se instala en el móvil y en el Mac.": "Scoreboard, turns, dice and rankings for family game nights. It installs on your phone and your Mac.",
   "Mesa de Juegos": "Mesa de Juegos (Game Table)",
   "Presentación y descarga de una aplicación que convierte tus llamadas en texto, con permiso de los participantes.": "Launch and download page for an app that turns your calls into text, with the participants' permission.",

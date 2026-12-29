@@ -208,6 +208,26 @@ const SITIOS = [
     terceros: [VERSIONES, COMPARTIR, '<b>La voz</b> la pone tu dispositivo o tu navegador, y algunos usan un servicio en internet para crearla. En ese caso, ese servicio recibe el texto que se lee en voz alta, que puede incluir el nombre de la medicina. Puedes desactivar la voz automática en los ajustes.'],
     guardado: [['mis-medicinas/v1', 'Medicinas, citas, tomas, fotos y ajustes', 'Hasta que lo borres'], COPIA('medtime-v1', 'de la app')],
   },
+  {
+    nombre: 'Verbo Rush', archivo: 'verbo-rush/public/conoce/legal/index.html', color: '#2f5a00', fecha: { es: '29 de diciembre de 2026', en: 'December 29, 2026' },
+    en: {
+      que: 'a game for learning English verbs',
+      resumen: ['There are no accounts: the nickname and progress never leave your device.', 'The microphone is optional, and we never record or receive your voice.'],
+      uso: ['The content is educational. It may contain mistakes and does not replace a course or a teacher. The levels, from A1 to B2, are approximate.'],
+      propiedad: 'The drawings are Microsoft Fluent Emoji (MIT license) and the typefaces, Saira and Saira Condensed (OFL license).',
+      local: 'The nickname, avatar, settings, streak, medals and progress are stored only on your device. We do not receive them and cannot see them. The app does not load the cards or the “Feedback” button: they are only on the presentation page.',
+      terceros: [EN.COMPARTIR, '<b>Your browser’s speech recognition</b> only works if you turn on the microphone. Some browsers send your voice to their maker’s servers, such as Google or Apple, to recognize it. Verbo Rush does not store recordings. You can turn it off in Profile.', '<b>The voice that reads the verbs</b> comes from your device or browser, and some use an internet service to create it. In that case, that service receives the word or sentence being read.'],
+      ninos: 'The game is also meant for children from the age of 8. We ask them for no personal data: a nickname is enough, and it is better if it is not their real name. To turn on the microphone, you must be 14 or over or have an adult’s permission. On the presentation page, feedback is only a rating, with no text.',
+      guardado: [['verbo-rush:progress', 'Nickname, avatar, settings, streak, medals and progress', EN.BORRES], ['verbo-rush:backup', 'A copy of the progress, only if it could not be read', EN.BORRES], EN.COPIA('workbox-precache-…', 'App')],
+    }, que: 'un juego para aprender los verbos en inglés', app: true, soloNota: true,
+    resumen: ['No hay cuentas: el apodo y el progreso no salen de tu dispositivo.', 'El micrófono es opcional, y nunca grabamos ni recibimos tu voz.'],
+    uso: ['El contenido es educativo. Puede tener errores y no sustituye un curso ni a un profesor. Los niveles, de A1 a B2, son aproximados.'],
+    propiedad: 'Los dibujos son Fluent Emoji de Microsoft (licencia MIT) y las tipografías, Saira y Saira Condensed (licencia OFL).',
+    local: 'El apodo, el avatar, los ajustes, la racha, las medallas y el progreso se guardan solo en tu dispositivo. No los recibimos ni podemos verlos. La app no carga las tarjetas ni el botón «Opinar»: solo están en la página de presentación.',
+    terceros: [COMPARTIR, '<b>El reconocimiento de voz de tu navegador</b> solo funciona si activas el micrófono. Algunos navegadores envían tu voz a los servidores de su fabricante, como Google o Apple, para reconocerla. Verbo Rush no guarda grabaciones. Puedes desactivarlo en Perfil.', '<b>La voz que lee los verbos</b> la pone tu dispositivo o tu navegador, y algunos usan un servicio en internet para crearla. En ese caso, ese servicio recibe la palabra o la frase que se lee.'],
+    ninos: 'El juego también está pensado para niños desde 8 años. No les pedimos datos personales: basta con un apodo, y es mejor que no sea su nombre real. Para activar el micrófono hay que tener 14 años o más, o el permiso de un adulto. En la página de presentación, la opinión es solo una nota, sin texto.',
+    guardado: [['verbo-rush:progress', 'Apodo, avatar, ajustes, racha, medallas y progreso', 'Hasta que lo borres'], ['verbo-rush:backup', 'Una copia del progreso, solo si no se pudo leer', 'Hasta que lo borres'], COPIA('workbox-precache-…', 'de la app')],
+  },
 ];
 
 // Textos comunes a todos los sitios.
@@ -354,7 +374,7 @@ footer{margin-top:24px;padding-block:24px 40px;border-top:1px solid var(--linea)
 <header><div><a class="volver" href="${volver}">← ${s.nombre}</a><div class="idiomas" role="group" aria-label="${t.idioma}">${idiomas}</div><button id="tema" type="button" data-oscuro="${t.oscuro}" data-claro="${t.claro}" hidden></button></div></header>
 <main>
 <h1>${t.titulo}</h1>
-<p class="sub">${t.fecha}: ${FECHA[l]}.${s.app ? t.app : ''}</p>
+<p class="sub">${t.fecha}: ${(s.fecha ?? FECHA)[l]}.${s.app ? t.app : ''}</p>
 <div class="resumen"><h2>${t.resumen}</h2><ul>
 ${resumen.map(x => `<li>${x}</li>`).join('\n')}
 </ul></div>
@@ -424,7 +444,10 @@ ${tabla(t.tablaGuardado, t.cabGuardado, [...s.guardado, t.tema])}
   return html.replace(/(<main>[\s\S]*<\/main>)/, m => m.replaceAll('href="../', 'href="../../'));
 }
 
-for (const s of SITIOS) {
+// Con un nombre solo se genera ese sitio: npm run legales -- "Verbo Rush"
+const solo = process.argv[2];
+if (solo && !SITIOS.some(s => s.nombre === solo)) { console.error(`No hay ningún sitio llamado ${solo}`); process.exit(1); }
+for (const s of SITIOS.filter(s => !solo || s.nombre === solo)) {
   if (!existsSync(resolve(RAIZ, s.archivo.split('/')[0]))) { console.error(`Falta la carpeta de ${s.nombre}`); process.exitCode = 1; continue; }
   for (const [l, archivo] of [['es', s.archivo], ['en', s.archivo.replace(/index\.html$/, 'en/index.html')]]) {
     const destino = resolve(RAIZ, archivo);
