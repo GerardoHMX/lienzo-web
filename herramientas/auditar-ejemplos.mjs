@@ -23,6 +23,7 @@ const SITIOS = [
   { nombre: 'Hora de cepillarse', url: 'https://cepillado-familia.web.app/conoce/', otras: ['../', 'legal/'] },
   { nombre: 'Búho Focus', url: `${GH}app-focus/conoce/`, otras: ['../'] },
   { nombre: 'Verbo Rush', url: `${GH}verbo-rush/conoce/`, otras: ['../'] },
+  { nombre: '+Activo', url: `${GH}mas-activo/` },
   // El widget va en un marco aislado para que no pueda leer las medicinas guardadas.
   { nombre: 'MedTime', url: `${GH}MedTime/conoce/`, otras: ['../'], scripts: ['../widget.html'] },
 ];

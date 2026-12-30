@@ -17,7 +17,7 @@ Qué debe cumplir cada sitio de `public/ejemplos.html`, cómo está hoy y qué f
 
 | Qué | Dónde |
 |---|---|
-| Textos legales de 12 sitios | `herramientas/textos-legales.mjs`. Se cambian ahí, se generan con `npm run legales` (o `npm run legales -- "Nombre"` para uno solo) y se publica cada sitio |
+| Textos legales de 13 sitios | `herramientas/textos-legales.mjs`. Se cambian ahí, se generan con `npm run legales` (o `npm run legales -- "Nombre"` para uno solo) y se publica cada sitio |
 | Textos de Hojea, en español e inglés | `hojea/landing/privacidad.ts` |
 | Textos de Hora de cepillarse | `cepillado/public/conoce/legal/index.html` y `en/index.html` |
 | Permiso para Google Analytics en Torneo | `TorneoEscolar-main/js/ui/consent.js`. Sin permiso no se carga; la decisión dura 12 meses |
@@ -32,6 +32,8 @@ Si un sitio empieza a guardar algo nuevo o a usar otro servicio, hay que actuali
 Al empezar, el 27 de diciembre de 2026, solo cumplía Hora de cepillarse. Ese mismo día se corrigieron y publicaron los demás: **cumplen los 13**.
 
 El 29 de diciembre de 2026 se añadió Verbo Rush. Como lo usan niños, «Opinar» solo pide la nota.
+
+El 30 de diciembre de 2026 se añadió +Activo. Como trata de ejercicio y salud, «Opinar» solo pide la nota.
 
 ## Mejoras posibles
 
