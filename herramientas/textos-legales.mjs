@@ -237,7 +237,7 @@ const SITIOS = [
       local: 'Your nickname, goal, settings, the routines you do, how you felt and your medals are stored only on your device. We do not receive them and cannot see them. The images to share are created on your device and only go where you send them; they show your nickname only if you ask for it. The app does not load the cards or the “Feedback” button: they are only on the presentation page.',
       terceros: [EN.COMPARTIR, '<b>Your device or browser</b> only provides the voice if one of the app’s own recordings cannot be played. Some use an internet service to create it, and that service then receives the sentence being read.'],
       ninos: 'Anyone under 18 should use the app with an adult. We ask them for no personal data: a nickname is enough, and it is better if it is not their real name. On the presentation page, feedback is only a rating, with no text.',
-      guardado: [['fitness-app (database)', 'Nickname, settings, completed routines and medals', EN.BORRES], ['sesion-en-curso', 'The routine you left halfway, so you can resume it', 'Until you finish or discard it'], ['mas-activo:idioma', 'The language of the presentation page, only if you choose it', EN.BORRES], EN.COPIA('workbox-precache-…', 'App')],
+      guardado: [['fitness-app (database)', 'Nickname, settings, completed routines and medals', EN.BORRES], ['mas-activo:sesion', 'The routine you left halfway, so you can resume it', 'Until you finish or discard it'], ['mas-activo:idioma', 'The language of the presentation page, only if you choose it', EN.BORRES], EN.COPIA('workbox-precache-…', 'App')],
     },
     que: 'una app gratuita con rutinas guiadas para moverte en casa', app: true, soloNota: true,
     resumen: ['No hay cuentas: tu apodo, tus ajustes y tu avance no salen de tu dispositivo, salvo que compartas una imagen.'],
@@ -245,7 +245,7 @@ const SITIOS = [
     local: 'Tu apodo, tu objetivo, tus ajustes, las rutinas que haces, cómo te sentiste y tus medallas se guardan solo en tu dispositivo. No los recibimos ni podemos verlos. Las imágenes para compartir se crean en tu dispositivo y solo van a donde tú las envíes; llevan tu apodo solo si lo pides. La app no carga las tarjetas ni el botón «Opinar»: solo están en la página de presentación.',
     terceros: [COMPARTIR, '<b>Tu dispositivo o tu navegador</b> pone la voz solo si una grabación de la app no se puede reproducir. Algunos usan un servicio en internet para crearla, y entonces ese servicio recibe la frase que se lee.'],
     ninos: 'Quien sea menor de edad debe usar la app con una persona adulta. No les pedimos datos personales: basta con un apodo, y es mejor que no sea su nombre real. En la página de presentación, la opinión es solo una nota, sin texto.',
-    guardado: [['fitness-app (base de datos)', 'Apodo, ajustes, rutinas hechas y medallas', 'Hasta que lo borres'], ['sesion-en-curso', 'La rutina que dejaste a medias, para retomarla', 'Hasta que la termines o la descartes'], ['mas-activo:idioma', 'El idioma de la página de presentación, solo si lo eliges', 'Hasta que lo borres'], COPIA('workbox-precache-…', 'de la app')],
+    guardado: [['fitness-app (base de datos)', 'Apodo, ajustes, rutinas hechas y medallas', 'Hasta que lo borres'], ['mas-activo:sesion', 'La rutina que dejaste a medias, para retomarla', 'Hasta que la termines o la descartes'], ['mas-activo:idioma', 'El idioma de la página de presentación, solo si lo eliges', 'Hasta que lo borres'], COPIA('workbox-precache-…', 'de la app')],
   },
 ];
 
@@ -334,7 +334,7 @@ function pagina(base, l) {
   const datos = [t.ip, ...(s.datos ?? []), t.totales, t.opinion(soloNota), t.correo];
   const resumen = [...(s.resumen ?? []), ...(analitica ? [] : [t.sinCookies]), t.tarjetas];
   const idiomas = [['es', 'Español', l === 'es' ? './' : '../'], ['en', 'English', l === 'es' ? 'en/' : './']]
-    .map(([x, nombre, href]) => `<a href="${href}" hreflang="${x}" lang="${x}" aria-label="${nombre}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('');
+    .map(([x, nombre, href]) => `<a href="${href}" hreflang="${x}" lang="${x}" aria-label="${x.toUpperCase()}, ${nombre}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('');
   const html = `<!DOCTYPE html>
 <html lang="${l}">
 <head>
