@@ -247,6 +247,27 @@ const SITIOS = [
     ninos: 'Quien sea menor de edad debe usar la app con una persona adulta. No les pedimos datos personales: basta con un apodo, y es mejor que no sea su nombre real. En la página de presentación, la opinión es solo una nota, sin texto.',
     guardado: [['fitness-app (base de datos)', 'Apodo, ajustes, reto, rutinas hechas y medallas', 'Hasta que lo borres'], ['mas-activo:sesion', 'La rutina que dejaste a medias, para retomarla', 'Hasta que la termines o la descartes'], ['mas-activo:idioma', 'El idioma de la página de presentación, solo si lo eliges', 'Hasta que lo borres'], COPIA('workbox-precache-…', 'de la app')],
   },
+  {
+    nombre: 'Al Filo', archivo: 'ai-Filo/web/public/conoce/legal/index.html', color: '#8f3803', fecha: { es: '2 de enero de 2027', en: 'January 2, 2027' },
+    en: {
+      que: 'a game of dilemmas told as a manga. It is in Spanish',
+      resumen: ['There are no accounts: your game and what you write stay on your device.', 'If you challenge someone, your decisions travel inside the link and never reach our server.'],
+      uso: ['The stories and characters are fiction. The game invites you to think: it does not say what is right, and it does not replace professional help. If something is weighing on you, the game menu has “¿Necesitas hablar?”, with helplines.'],
+      propiedad: 'The stories, characters and illustrations are part of the project. The sounds are our own, except for the hallway murmur, which is based on a public domain recording (CC0). The typefaces are Barlow Condensed and Comic Neue (OFL license).',
+      local: 'Your decisions, what you write, your settings, the age confirmation and the challenges you receive are stored only on your device. When you challenge someone, the link carries only your two decisions: not your name, nor what you wrote. That part of the link never reaches our server, but anyone who has the link can see it. The game does not load the cards or the “Feedback” button: they are only on the presentation page.',
+      terceros: [EN.COMPARTIR],
+      ninos: 'Al Filo is meant for people aged 14 or over, and the game asks when you enter. We ask for no name or other personal data. On the presentation page, feedback is only a rating, with no text.',
+      guardado: [['al-filo:1', 'Settings, age confirmation, unfinished games, what you write and the challenges received', EN.BORRES]],
+    },
+    que: 'un juego de dilemas contados como un manga', app: true, soloNota: true,
+    resumen: ['No hay cuentas: tu partida y lo que escribes se quedan en tu dispositivo.', 'Si retas a alguien, tus decisiones viajan dentro del enlace y no llegan a nuestro servidor.'],
+    uso: ['Las historias y los personajes son ficción. El juego invita a pensar: no dice qué está bien ni sustituye la ayuda de un profesional. Si algo te pesa, en el menú del juego tienes «¿Necesitas hablar?», con teléfonos de ayuda.'],
+    propiedad: 'Las historias, los personajes y las ilustraciones forman parte del proyecto. Los sonidos son propios, salvo el murmullo del pasillo, que parte de una grabación de dominio público (CC0). Las tipografías son Barlow Condensed y Comic Neue (licencia OFL).',
+    local: 'Tus decisiones, lo que escribes, los ajustes, la confirmación de edad y los retos que recibes se guardan solo en tu dispositivo. Al retar a alguien, el enlace lleva solo tus dos decisiones: ni tu nombre ni lo que escribiste. Esa parte del enlace no llega a nuestro servidor, pero cualquiera que tenga el enlace puede verla. El juego no carga las tarjetas ni el botón «Opinar»: solo están en la página de presentación.',
+    terceros: [COMPARTIR],
+    ninos: 'Al Filo está pensado para personas de 14 años o más, y el juego lo pregunta al entrar. No pedimos tu nombre ni otros datos personales. En la página de presentación, la opinión es solo una nota, sin texto.',
+    guardado: [['al-filo:1', 'Ajustes, confirmación de edad, partidas a medias, lo que escribes y los retos recibidos', 'Hasta que lo borres']],
+  },
 ];
 
 // Textos comunes a todos los sitios.

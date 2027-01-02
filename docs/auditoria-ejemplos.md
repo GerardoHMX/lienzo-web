@@ -35,6 +35,8 @@ El 29 de diciembre de 2026 se añadió Verbo Rush. Como lo usan niños, «Opinar
 
 El 30 de diciembre de 2026 se añadió +Activo. Como trata de ejercicio y salud, «Opinar» solo pide la nota.
 
+El 2 de enero de 2027 se añadió Al Filo. Como pueden jugar menores desde 14 años, «Opinar» solo pide la nota. Su sitio publicado está en el repositorio `al-filo-juego`.
+
 ## Mejoras posibles
 
 - Servir las tipografías desde el propio sitio en Historia de nuestro planeta, Tabla periódica, Búho Focus y Rifa, para no enviar la IP a Google.

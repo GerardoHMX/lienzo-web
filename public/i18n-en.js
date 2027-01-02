@@ -644,6 +644,7 @@ window.LW_EN = {
   "Guía de cepillado para toda la familia, con voz, medallas y una postal cada mes.": "A toothbrushing guide for the whole family, with voice, medals and a new postcard every month.",
   "Hora de cepillarse": "Time to brush",
   "Temporizador para estudiar con ocho mascotas, música y pausas activas. Se prueba en la propia página.": "A study timer with eight mascots, music and active breaks. You can try it right on the page.",
+  "Dilemas contados como un manga, con sonido y retos para comparar lo que decide cada quien. Se juega en la propia página.": "Dilemmas told as a manga, with sound and challenges to compare what each person decides. In Spanish. You can play it right on the page.",
   "Rutinas cortas para moverte en casa, con dos personajes que te guían, respiraciones y medallas. Se prueba en la propia página.": "Short routines to move at home, with two characters to guide you, breathing exercises and medals. You can try it right on the page.",
   "Recordatorio de medicinas con tres diseños: claro, oscuro y de videojuego.": "A medicine reminder with three designs: light, dark and video game.",
   "Ver ejemplos reales": "See real examples",

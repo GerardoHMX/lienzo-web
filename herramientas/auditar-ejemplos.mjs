@@ -24,6 +24,7 @@ const SITIOS = [
   { nombre: 'Búho Focus', url: `${GH}app-focus/conoce/`, otras: ['../'] },
   { nombre: 'Verbo Rush', url: `${GH}verbo-rush/conoce/`, otras: ['../'] },
   { nombre: '+Activo', url: `${GH}mas-activo/` },
+  { nombre: 'Al Filo', url: `${GH}al-filo-juego/conoce/`, otras: ['../'] },
   // El widget va en un marco aislado para que no pueda leer las medicinas guardadas.
   { nombre: 'MedTime', url: `${GH}MedTime/conoce/`, otras: ['../'], scripts: ['../widget.html'] },
 ];
